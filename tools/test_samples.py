@@ -171,7 +171,7 @@ def build(makefile, headers, wanted, image):
         for f, text in {'Makefile': own, 'main.c': code, **headers}.items(): (d / f).write_text(text)
         d = WORK / 'listening' / name; shutil.rmtree(d, ignore_errors=True); shutil.copytree(WORK / 'build' / name, d)
         (d / 'Makefile').write_text(re.sub(r'^(LIBS\s*:=\s*)', r'\g<1>-Wl,--wrap=CON_Init ', own, flags=re.M)); (d / 'listener.c').write_text(LISTENER.replace('RESULT', 's32' if returns else 'void').replace('RETURN', 'return 0;' if returns else ''))
-    each = lambda folder, more: f'for d in {" ".join(wanted)}; do (echo "== {folder}/$d"; make --no-print-directory -C {folder}/$d {more} && test -s {folder}/$d/program.dol) > {folder}/$d/log 2>&1 & done; wait; cat {folder}/*/log; for d in {" ".join(wanted)}; do test -s {folder}/$d/program.dol || exit 1; done'
+    each = lambda folder, more: f'for d in {" ".join(wanted)}; do (echo "== {folder}/$d"; make --no-print-directory -C {folder}/$d {more} && test -s {folder}/$d/program.dol) > {folder}/$d/log 2>&1 & done; wait; for d in {" ".join(wanted)}; do cat {folder}/$d/log; done; for d in {" ".join(wanted)}; do test -s {folder}/$d/program.dol || exit 1; done'
     r = subprocess.run(['docker', 'run', '--rm', '-v', f'{WORK}:/work', '-w', '/work', image, 'sh', '-c', each('build', '') + '; ' + each('listening', '')], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if r.returncode or 'warning:' in r.stdout: sys.exit(r.stdout + '\nA program does not build without errors and warnings.')
 
