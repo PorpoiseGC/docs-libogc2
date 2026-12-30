@@ -44,7 +44,7 @@ These compile without an error, and then do something else.
 
 `ogc/libversion.h` is in both libraries, but only libogc2 defines `_LIBOGC2_REVISION_`. Put the differences in one header:
 
-```c
+```c both.h
 #include <gccore.h>
 #include <network.h>
 #include <ogc/libversion.h>

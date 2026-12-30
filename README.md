@@ -7,6 +7,7 @@ These docs describe **[libogc2 r2527.dfcb7e4](https://github.com/extremscorner/l
 These are not the official docs. The libogc2 project does not maintain them.
 
 - [Getting started](docs/getting-started.md): get the library and build a program.
+- [Read controllers](docs/controllers.md), [save on a memory card](docs/memory-cards.md), [run threads](docs/threads.md): whole programs for one task each.
 - [API reference](docs/api/README.md): every public header, made from the comments in the headers.
 - [Differences from libogc](docs/api/differences.md): what is new, changed or gone, by header.
 - [Coming from libogc](docs/coming-from-libogc.md): how to move a program over.
@@ -28,6 +29,17 @@ To document a newer version, change `commit`, `version` and `date` in `library.j
 Many functions have no comment in the headers. Add a file named after the page to `written/`, such as `written/dvd.md`, with a `###` heading for each function. The generator puts your text on the page. It stops if the function is gone, or if the headers describe it now.
 
 The tools are the same in [docs-libogc](https://github.com/PorpoiseGC/docs-libogc). Change both.
+
+## Test the programs
+
+Every program in `docs/` is tested. A code block that starts with ```` ```c NAME.c ```` is a whole program, and `tests/samples.py` has a test with the same name. The test tool builds the program with the Makefile from Getting started, runs it in Dolphin, presses the buttons, and compares the text on the TV:
+
+```sh
+python3 tools/test_samples.py
+python3 tools/test_samples.py save list
+```
+
+You need Docker, ImageMagick and [gcdev](https://github.com/PorpoiseGC/gcdev) in the folder next to this one. A program without a test stops the tool. `tests/claims.c` checks what the pages say about the library outside the programs.
 
 ## Licence
 

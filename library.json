@@ -13,10 +13,17 @@
     "date": "2026-10-15",
     "headers": "gc"
   },
-  "guides": [
-    "getting-started",
-    "coming-from-libogc"
-  ],
+  "guides": {
+    "Start": [
+      "getting-started",
+      "coming-from-libogc"
+    ],
+    "Do one task": [
+      "controllers",
+      "memory-cards",
+      "threads"
+    ]
+  },
   "groups": {
     "Graphics and video": [
       "ogc/gx.h",
@@ -135,5 +142,6 @@
       "modplay/modplay.h",
       "modplay/semitonetab.h"
     ]
-  }
+  },
+  "image": "ghcr.io/extremscorner/libogc2:latest"
 }

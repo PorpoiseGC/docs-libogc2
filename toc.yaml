@@ -9,6 +9,11 @@ sections:
         pages:
             getting-started: "Getting started"
             coming-from-libogc: "Coming from libogc"
+    "Do one task":
+        pages:
+            controllers: "Read controllers"
+            memory-cards: "Save on a memory card"
+            threads: "Run threads"
     "API reference":
         side: API
         pages:
