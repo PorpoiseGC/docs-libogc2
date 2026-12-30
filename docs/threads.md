@@ -4,7 +4,7 @@ What is different from [Threads in libogc](https://gamecube.guide/libogc/threads
 
 ## Check for errors
 
-The `LWP_` functions return positive error numbers. In libogc they are negative, so a check with `< 0` compiles and misses every error. `!= 0` works with both:
+The `LWP_` functions return positive error numbers. In libogc most are -1, so a check with `< 0` compiles and misses every error. `!= 0` works with both:
 
 ```c
 if (LWP_CreateThread(&thread, count_primes, (void *)500000, NULL, STACK_SIZE, PRIORITY) != 0)

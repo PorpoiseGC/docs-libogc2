@@ -12,6 +12,14 @@ docker pull ghcr.io/extremscorner/libogc2:latest
 
 Without Docker, install devkitPPC with [devkitPro's instructions](https://devkitpro.org/wiki/Getting_Started), then add [libogc2's own package source](https://github.com/extremscorner/pacman-packages).
 
+## Get the official reference
+
+libogc2 has its own reference, made from the same headers. Install the package `libogc2-docs`, and open `/opt/devkitpro/libogc2/gamecube/share/doc/libogc2/html/index.html`:
+
+```sh
+sudo dkp-pacman -S libogc2-docs
+```
+
 ## Change the Makefile
 
 Only the first line is different:

@@ -97,3 +97,7 @@ python3 tools/check_prose.py
 The first command also finds pages that `library.json` does not list. The second one checks the wording. An error stops it. A warning is a question: keep the sentence if it is right. Do not reword a sentence only to silence the script.
 
 Then read the page as someone who has only the page. Repair each sentence that you had to read twice, and each place where you had to guess.
+
+## Claims about a library
+
+When a page says that a library does something wrong or unexpected, a test in `tests/` must show it. Reading the source is not enough. If the test does not show it, the page does not say it.

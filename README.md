@@ -1,6 +1,6 @@
 # libogc2 docs
 
-[libogc2](https://github.com/extremscorner/libogc2) is Extrems' C library for GameCube and Wii homebrew. It began as the same code as [libogc](https://github.com/devkitPro/libogc) and has changed a lot since.
+[libogc2](https://github.com/extremscorner/libogc2) is Extrems' C library for GameCube and Wii homebrew. It began as the same code as [libogc](https://github.com/devkitPro/libogc) and has changed a lot since. Its official reference is in the package `libogc2-docs`. These docs are not official.
 
 These docs describe **[libogc2 r2527.dfcb7e4](https://github.com/extremscorner/libogc2/tree/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c)**, of 2026-12-23, compared with [libogc v3.2.1](https://github.com/devkitPro/libogc/tree/959871c08ed80d1a63b258bc207218623ea1b0e5), of 2026-10-15.
 

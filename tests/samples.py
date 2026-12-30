@@ -1,3 +1,4 @@
+import re
 """One test for each program in docs/ and tests/, by name. `save:again` is a second test of the program `save`. See tools/test_samples.py."""
 import struct
 
@@ -136,6 +137,13 @@ def rate(gc): gc.see('60 frames in a second')
 def rate_pal(gc): gc.see('50 frames in a second')
 rate_pal.region = 'PAL'
 
-TESTS = {'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
+def faults(gc):
+    text = gc.see('ready for a press', 60) and gc.on_tv()
+    for _ in range(14): gc.hold('A'); gc.wait(.15); gc.release('A'); gc.wait(.15)
+    gc.see('end of faults', 10); text += gc.on_tv()
+    for line in ('K width 320: right 0 wrong 1920 missed 1920', '2J width 320: right 38400 wrong 38400 missed 38400', 'thread without memory 11', ' 0 us later: connected 1, press again 0', 'icon speed 0004, should be 0005', 'second call while writing (1): -1', '12000 us later: connected 1, press again 0'): gc.expect(line in text, f'not true: {line}. The TV shows:\n{text}')
+    after, white, red = re.search(r'after 0m (\w+), after 39m (\w+), never reset (\w+)', text).groups(); gc.expect(white != red and (after == red), 'the color codes work in another way')
+def volume(gc): gc.see('playing'); gc.wait(.5); top = loud(gc.sound(.5)[0]); gc.expect(top > 7000, f'volume 256 is {top} loud')
+TESTS = {'faults': faults, 'volume': volume, 'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
          'save:no-card': save_no_card, 'list:no-card': list_no_card, 'worker': worker, 'worker:stop': worker_stop, 'lock': lock, 'jobs': jobs, 'jobs:stop': jobs_stop, 'claims': claims, 'timed': timed, 'both': both,
          'ball': ball, 'cube': cube, 'sound': sound, 'files': files, 'files:no-card': files_no_card, 'discs': discs, 'discs:none': disc_none, 'disc-data': disc_data, 'disc-change': disc_change, 'disc-data:none': disc_none, 'network': network, 'network:none': network_none, 'memory': memory, 'rate': rate, 'rate:pal': rate_pal}

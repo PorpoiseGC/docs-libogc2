@@ -4,6 +4,8 @@ libogc2 began as the same code as libogc, and most of a small program compiles f
 
 libogc2 says that it is largely compatible with libogc 2.1.0 and older. libogc has changed a lot since, above all in 3.0.0, so a newer program needs more work.
 
+libogc2's author suggests comparing the [GameCube examples](https://github.com/extremscorner/gamecube-examples/compare/v20210525...master) before and after their move.
+
 ## Change the Makefile
 
 Change [the first line of the Makefile](getting-started.md#change-the-makefile), and run `make clean`. Never link a library that was built for the other library, because types have other sizes. Use packages named `libogc2-*`. The plain C libraries in `ppc-*`, such as zlib, work with both.

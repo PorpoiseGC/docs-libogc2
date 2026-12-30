@@ -12,7 +12,7 @@ The text is drawn over the frame that is on the TV. If the program crashes befor
 
 After `SYS_STDIO_Report(true)`, `printf` can also go to a USB Gecko. Choose the slot with [`SYS_EnableGecko`](api/system.md#sys_enablegecko). [Swiss](https://github.com/emukidid/swiss-gc) can choose it for you, with the environment variable `USBGECKO_CHANNEL`. In libogc these messages go only to the debug port of the console, and to Dolphin's log.
 
-The crash screen is not sent to a USB Gecko unless you have called [`CON_EnableGecko`](api/consol.md#con_enablegecko). libogc always sends it to Slot B.
+Read the crash screen from the TV. libogc also sends it to a USB Gecko in Slot B.
 
 ## Turn addresses into lines
 

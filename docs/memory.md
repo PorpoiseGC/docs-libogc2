@@ -1,6 +1,6 @@
 # Memory
 
-What is different from [Memory in libogc](https://gamecube.guide/libogc/memory/): a function for memory that you never give back, and support for more memory. The rules for the cache are the same.
+What is different from [Memory in libogc](https://gamecube.guide/libogc/memory/): a function for memory that you never give back, and two smaller ones. The rules for the cache are the same.
 
 ## Get memory for good
 
@@ -18,6 +18,5 @@ It returns `NULL` when there is not enough. [`SYS_AllocArenaMem1Lo`](api/system.
 
 | What | libogc | libogc2 |
 | --- | --- | --- |
-| A console with more main memory | Not supported | Up to 64 MB |
 | A memory expansion for the sound memory | | [`AR_GetExpansionSize`](api/aram.md#ar_getexpansionsize) returns its size |
 | Check an address for the hardware | | [`SYS_IsDMAAddress`](api/system.md#sys_isdmaaddress) |
