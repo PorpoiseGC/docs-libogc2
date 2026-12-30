@@ -1,10 +1,3 @@
-# A counter that saves
-
-A whole program that loads a number from the memory card in Slot A. A adds one and saves, Y deletes the file, and START leaves.
-
-Save it as `main.c`, beside `screen.h` and the Makefile from [Getting started](getting-started.md#build-a-program). [Saving](saving.md) explains each part.
-
-```c save.c
 #include "screen.h"
 #include <malloc.h>
 #include <stddef.h>
@@ -170,6 +163,3 @@ int main(void)
 	}
 	return 0;
 }
-```
-
-Reference: [`ATTRIBUTE_ALIGN`](api/machine-processor.md#attribute_align), [`CARD_ProbeEx`](api/card.md#card_probeex), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`CARD_Mount`](api/card.md#card_mount), [`CARD_Unmount`](api/card.md#card_unmount), [`CARD_Open`](api/card.md#card_open), [`CARD_Read`](api/card.md#card_read), [`CARD_Close`](api/card.md#card_close), [`CARD_GetStatus`](api/card.md#card_getstatus), [`CARD_SetStatus`](api/card.md#card_setstatus), [`CARD_Create`](api/card.md#card_create), [`CARD_Write`](api/card.md#card_write), [`CARD_Delete`](api/card.md#card_delete), [`PAD_Init`](api/pad.md#pad_init), [`CARD_Init`](api/card.md#card_init), [`SYS_MainLoop`](api/system.md#sys_mainloop), [`PAD_ScanPads`](api/pad.md#pad_scanpads), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)

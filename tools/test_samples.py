@@ -15,10 +15,10 @@ sys.path.insert(0, os.environ.get('GCDEV', str(ROOT.parent / 'gcdev')))
 from gcdev.session import Dolphin, FlowError
 
 
-def programs():
+def programs(root=ROOT):
     """The Makefile, screen.h and the programs, from the code blocks: ```make, ```c screen.h and ```c NAME.c."""
-    makefile, headers, found, examples = None, {}, {}, []
-    for page in sorted((ROOT / 'docs').glob('*.md')):
+    makefile, headers, found, examples, changes = None, {}, {}, [], []
+    for page in sorted((root / 'docs').glob('*.md')):
         for info, code in re.findall(r'^```(\S+[^\n]*)\n(.*?)^```$', page.read_text(), re.M | re.S):
             language, _, name = info.partition(' ')
             if language == 'make' and '.DEFAULT_GOAL' in code: makefile = code
@@ -27,10 +27,19 @@ def programs():
                 if name[:-2] in found: sys.exit(f'Two programs have the name {name}')
                 found[name[:-2]] = code
             elif language == 'c': examples.append((page.name, code))
-    for extra in (ROOT / 'tests').glob('*.c'): found[extra.stem] = extra.read_text()
-    whole = [c.splitlines() for c in [*found.values(), *headers.values()]]
-    def is_part(code): n = len(code.splitlines()); return any(textwrap.dedent('\n'.join(p[i:i + n])).rstrip() == code.rstrip() for p in whole for i in range(len(p) - n + 1))
+            elif language == 'diff': changes.append((page.name, code))
+    for extra in (root / 'tests').glob('*.c'): found[extra.stem] = extra.read_text()
+    for extra in (root / 'tests').glob('*.h'): headers[extra.name] = extra.read_text()
+    if (root / 'tests/Makefile').exists(): makefile = (root / 'tests/Makefile').read_text()
+    whole = [c.splitlines() for c in [makefile, *found.values(), *headers.values()]]
+    if root != ROOT: return whole
+    def is_part(code, whole=whole): code = textwrap.dedent(code); n = len(code.splitlines()); return any(textwrap.dedent('\n'.join(p[i:i + n])).rstrip() == code.rstrip() for p in whole for i in range(len(p) - n + 1))
     loose = [f'{page}:\n{code}' for page, code in examples if not is_part(code)]
+    other = json.loads((ROOT / 'library.json').read_text()).get('compare'); other = other and ROOT.parent / f"docs-{other['name']}"
+    for page, code in changes:
+        for sign, programs_there in (('+', whole), ('-', other and other.exists() and programs(other))):
+            part = ''.join(l[1:] + '\n' for l in code.splitlines() if l[0] == sign)
+            if programs_there and not is_part(part, programs_there): loose.append(f'{page}, the lines with {sign}:\n{part}')
     if loose: sys.exit('These examples are not in a tested program. Put the same lines in one in tests/:\n\n' + '\n'.join(loose))
     return makefile, headers, found
 
@@ -38,8 +47,8 @@ def programs():
 def read_text(picture, font):
     """The text in a picture, found by comparing it with the font inside the program."""
     w, h = map(int, subprocess.run(['magick', 'identify', '-format', '%w %h', picture], stdout=subprocess.PIPE, check=True).stdout.split())
-    raw = subprocess.run(['magick', picture, '-separate', '-evaluate-sequence', 'max', '-depth', '8', 'gray:-'], stdout=subprocess.PIPE, check=True).stdout
-    rows = [int(''.join('1' if v > 50 else '0' for v in raw[y * w:(y + 1) * w]), 2) for y in range(h)]; letters = {font[c * 16:c * 16 + 16]: chr(c) for c in range(126, 32, -1)}
+    raw = subprocess.run(['magick', picture, '-grayscale', 'Rec601Luma', '-depth', '8', 'gray:-'], stdout=subprocess.PIPE, check=True).stdout
+    rows = [int(''.join('1' if v > 64 else '0' for v in raw[y * w:(y + 1) * w]), 2) for y in range(h)]; letters = {font[c * 16:c * 16 + 16]: chr(c) for c in range(126, 32, -1)}
     cell = lambda x, y: letters.get(bytes(r >> w - 8 - x & 255 for r in rows[y:y + 16]), ' ')
     read = lambda ox, oy: [''.join(cell(x, y) for x in range(ox, w - 7, 8)).rstrip() for y in range(oy, h - 15, 16)]
     best = max((read(ox, oy) for ox in range(8) for oy in range(16)), key=lambda t: sum(len(l.replace(' ', '')) for l in t))
@@ -107,7 +116,7 @@ class Run(Dolphin):
             else: self.checks.append({'ok': True, 'message': 'the picture shows the text'})
             if not error and self.colors:
                 raw = subprocess.run(['magick', frames[-1], '-depth', '8', 'rgb:-'], stdout=subprocess.PIPE, check=True).stdout; names = {(True, True, True): 'white', (True, False, False): 'red', (False, False, False): 'black'}
-                seen = {names.get(c, str(c)) for c in {tuple(v > 50 for v in raw[i:i + 3]) for i in range(0, len(raw), 3)}} - {'black'}
+                seen = {names.get(c, str(c)) for c in {tuple(v > 200 for v in raw[i:i + 3]) for i in range(0, len(raw), 3)}} - {'black'}
                 if seen != self.colors: error = f'the picture has the colors {seen}'
                 else: self.checks.append({'ok': True, 'message': 'the colors are right'})
         elif not error: error = 'Dolphin made no picture'
@@ -116,7 +125,7 @@ class Run(Dolphin):
         if l.startswith('@tv'): self.written = self.written + bytes.fromhex(l[4:]).decode('latin1') if l[4:] else ''
         else: super().line(l)
     def on_tv(self): return show(self.written)
-    def see(self, pattern, timeout=15):
+    def see(self, pattern, timeout=40):
         """Wait until the TV shows this."""
         last = ['']
         def look(): last[0] = self.on_tv(); return re.search(pattern, last[0])

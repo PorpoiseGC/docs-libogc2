@@ -1,69 +1,21 @@
 # Controllers
 
-Read buttons, sticks and triggers, make a controller rumble, and support up to four players. The [controller reference](api/pad.md) lists every function.
+What is different from [Controllers in libogc](https://gamecube.guide/libogc/controllers/): the sticks also work as buttons, and more kinds of controllers work.
 
-Call `PAD_Init` once when the program starts, and `PAD_ScanPads` once in each frame, as in [The main loop](main-loop.md). The number in the calls below is the port. Ports count from 0, so port 1 on the console is 0.
+## Keep buttons in a u32
 
-## React to a button
+[`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld) and [`PAD_ButtonsUp`](api/pad.md#pad_buttonsup) return a `u32`. In libogc they return a `u16`. A `u16` variable compiles without a warning, and loses the stick directions below.
 
-`PAD_ButtonsDown` has the buttons that went down since the frame before. `PAD_ButtonsHeld` has the buttons that are down now:
+## Use a stick as buttons
 
-```c
-if (PAD_ButtonsDown(0) & PAD_BUTTON_A)
-	coins++;
-shield = PAD_ButtonsHeld(0) & PAD_BUTTON_B;
-```
-
-Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_ButtonsHeld`](api/pad.md#pad_buttonsheld)
-
-The buttons are `PAD_BUTTON_A`, `B`, `X`, `Y` and `START`, and `PAD_TRIGGER_Z`, `L` and `R`. The D-pad is `PAD_BUTTON_UP`, `DOWN`, `LEFT` and `RIGHT`.
-
-To keep the buttons in a variable, use a `u32`. A `u16` loses the [stick directions](#move-through-a-menu).
-
-## Move with a stick
-
-`PAD_StickX` and `PAD_StickY` return a number from -128 to 127. Right and up are positive. A stick that nobody touches seldom returns exactly 0, so ignore small numbers:
-
-```c
-#define DEAD_ZONE 15
-
-static int without_drift(int value)
-{
-	return value > -DEAD_ZONE && value < DEAD_ZONE ? 0 : value;
-}
-```
-
-On the screen `y` grows downwards, so subtract it:
-
-```c
-x += without_drift(PAD_StickX(0)) / 16;
-y -= without_drift(PAD_StickY(0)) / 16;
-```
-
-Reference: [`PAD_StickX`](api/pad.md#pad_stickx), [`PAD_StickY`](api/pad.md#pad_sticky)
-
-`PAD_SubStickX` and `PAD_SubStickY` do the same for the yellow C-stick.
-
-## Read a trigger
-
-A trigger has two parts. `PAD_TriggerL` and `PAD_TriggerR` return how far it is pulled, from 0 to 255. `PAD_TRIGGER_L` and `PAD_TRIGGER_R` are the clicks at the end:
-
-```c
-int speed = PAD_TriggerR(0) / 32;
-if (PAD_ButtonsDown(0) & PAD_TRIGGER_R)
-	printf("\x1b[9;0H  The right trigger is all the way in\n");
-```
-
-Reference: [`PAD_TriggerR`](api/pad.md#pad_triggerr), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
-
-## Move through a menu
-
-libogc2 also reports each direction of a stick as a button. A push past half way counts as one press, so the stick and the D-pad work in the same way:
+Each direction of a stick is also a button. A push past half way counts as one press, so a menu needs no code of its own for the stick:
 
 ```c
 #define UP   (PAD_BUTTON_UP | PADEX_STICK_UP)
 #define DOWN (PAD_BUTTON_DOWN | PADEX_STICK_DOWN)
 ```
+
+Reference: [`PAD_BUTTON_UP`](api/pad.md#other-constants), [`PADEX_STICK_UP`](api/pad.md#other-constants), [`PAD_BUTTON_DOWN`](api/pad.md#other-constants), [`PADEX_STICK_DOWN`](api/pad.md#other-constants)
 
 ```c
 u32 pressed = PAD_ButtonsDown(0);
@@ -75,66 +27,12 @@ if ((pressed & DOWN) && row < 2)
 
 Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
 
-The C-stick has `PADEX_SUBSTICK_UP` and the other three directions.
+The C-stick has [`PADEX_SUBSTICK_UP`](api/pad.md#other-constants) and the other three directions.
 
-## Make a controller rumble
+## A press counts once
 
-The motor runs until you stop it, so count the frames. `rumble` is an `int` that keeps its value between frames:
-
-```c
-if (PAD_ButtonsDown(0) & PAD_BUTTON_A) {
-	rumble = 20;
-	PAD_ControlMotor(0, PAD_MOTOR_RUMBLE);
-} else if (rumble > 0 && --rumble == 0) {
-	PAD_ControlMotor(0, PAD_MOTOR_STOP);
-}
-```
-
-Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`PAD_ControlMotor`](api/pad.md#pad_controlmotor)
-
-A motor needs time to start, so players may not feel less than 12 frames. Also stop the motor when the game pauses and before the program ends.
-
-`PAD_ControlMotor` does nothing for a WaveBird, which has no motor, and nothing for an empty port.
-
-## Support more players
-
-Call the same functions with another port:
-
-```c
-for (int port = 0; port < PAD_CHANMAX; port++) {
-	if (PAD_ButtonsDown(port) & PAD_BUTTON_A)
-		score[port]++;
-}
-```
-
-Reference: [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown)
-
-An empty port has no buttons down, so you do not have to check it first.
-
-## Ask for a missing controller
-
-`PAD_ScanPads` returns one bit for each port that has a controller. Bit 0 is port 1. Show the message only after half a second, because all ports are empty in the first frames, while libogc2 asks each one what is there:
-
-```c
-u32 connected = PAD_ScanPads();
-missing = connected & 1 ? 0 : missing + 1;
-if (missing > 30)
-	printf("\x1b[2;0H  Plug a controller into port 1\x1b[K\n");
-```
-
-Reference: [`PAD_ScanPads`](api/pad.md#pad_scanpads)
-
-`missing` is an `int` that counts frames and keeps its value between them.
+When a controller has no new data, libogc2 clears [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown). libogc keeps the answer from the scan before, so one press can count twice there. You do not need the extra comparison that the libogc page describes.
 
 ## Use other controllers
 
-Bongos, wheels, mice and the N64 controller also work through `PAD_ScanPads`. Look for the names with `Barrel`, `Steering` and `Mouse` in the [reference](api/pad.md). For the Wii Remote, use [`wiiuse/wpad.h`](api/wiiuse-wpad.md).
-
-## If a press gets lost
-
-- **`PAD_ScanPads` runs twice in a frame.** The second call clears `PAD_ButtonsDown`. Call it in one place only.
-- **The program waits for something else,** such as a memory card. A press that begins and ends in that time is not seen. Do slow work in [a thread](threads.md).
-
-## If a stick pulls to one side
-
-A controller takes its center from where the stick is when the console finds it. Let go of the stick, and hold X, Y and START for three seconds to set the center again.
+Bongos, wheels, mice and the N64 controller also work through [`PAD_ScanPads`](api/pad.md#pad_scanpads). Look for the names with `Barrel`, `Steering` and `Mouse` in the [reference](api/pad.md).

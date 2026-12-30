@@ -35,6 +35,16 @@ static void timed(void)
 
 static void *sleeper(void *queue) { LWP_ThreadSleep(*(lwpq_t *)queue); return NULL; }
 
+static mqbox_t box; static volatile int sent;
+static void *sender(void *unused) { for (int i = 0; i < 2; i++) { MQ_Send(box, (mqmsg_t)"job", MQ_MSG_BLOCK); sent++; } return NULL; }
+static void queues(void)
+{
+	lwp_t thread; mqmsg_t message; MQ_Init(&box, 1); LWP_CreateThread(&thread, sender, NULL, NULL, 0, 80); usleep(50 * 1000);
+	int before = sent; MQ_Receive(box, &message, MQ_MSG_BLOCK); LWP_JoinThread(thread, NULL);
+	printf("  full queue: sent %d, then %d\n", before, sent);
+	struct timespec limit = { 0, 100 * 1000 * 1000 }; printf("  timed send: %s\n", MQ_TimedSend(box, (mqmsg_t)"job", &limit) ? "sent" : "gave up");
+}
+
 int main(void)
 {
 	start_screen();
@@ -47,7 +57,7 @@ int main(void)
 
 	sem_t sem; LWP_SemInit(&sem, 0, 1); LWP_SemPost(sem);
 	printf("  semaphore over its limit: %s\n", LWP_SemPost(sem) != 0 ? "error" : "accepted");
-	timed(); cards();
+	timed(); queues(); cards();
 	printf("  end of claims\n");
 	while (SYS_MainLoop()) VIDEO_WaitVSync();
 	return 0;

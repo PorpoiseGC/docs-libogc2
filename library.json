@@ -19,18 +19,19 @@
       "coming-from-libogc"
     ],
     "The basics": [
-      "main-loop",
       "text",
+      "drawing",
       "controllers",
+      "sound",
       "saving"
     ],
     "Go further": [
-      "time",
-      "threads"
-    ],
-    "Sample programs": [
-      "sample-counter",
-      "sample-primes"
+      "files",
+      "network",
+      "discs",
+      "memory",
+      "threads",
+      "debugging"
     ]
   },
   "groups": {

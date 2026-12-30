@@ -1,10 +1,4 @@
-# Count in the background
-
-A whole program that counts prime numbers in a thread. The main thread goes on drawing, and shows how many frames have passed. START leaves, also while the thread still works.
-
-Save it as `main.c`, beside `screen.h` and the Makefile from [Getting started](getting-started.md#build-a-program). [Threads](threads.md) explains each part.
-
-```c worker.c
+// The program works the same with both libraries. It checks that what the docs of libogc say is also true for libogc2.
 #include "screen.h"
 
 #define STACK_SIZE (32 * 1024)
@@ -52,6 +46,3 @@ int main(void)
 	LWP_JoinThread(thread, NULL);
 	return 0;
 }
-```
-
-Reference: [`PAD_Init`](api/pad.md#pad_init), [`LWP_CreateThread`](api/lwp.md#lwp_createthread), [`SYS_MainLoop`](api/system.md#sys_mainloop), [`VIDEO_WaitVSync`](api/video.md#video_waitvsync), [`PAD_ScanPads`](api/pad.md#pad_scanpads), [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), [`LWP_JoinThread`](api/lwp.md#lwp_jointhread)

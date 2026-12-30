@@ -1,4 +1,4 @@
-// A test program with the examples of docs/main-loop.md. tools/test_samples.py checks that each example there is in a program like this one.
+// The program works the same with both libraries. It checks that what the docs of libogc say is also true for libogc2.
 #include "screen.h"
 #include <stdlib.h>
 

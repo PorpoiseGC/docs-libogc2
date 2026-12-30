@@ -11,18 +11,19 @@ sections:
             coming-from-libogc: "Coming from libogc"
     "The basics":
         pages:
-            main-loop: "The main loop"
             text: "Text"
+            drawing: "Drawing"
             controllers: "Controllers"
+            sound: "Sound"
             saving: "Saving"
     "Go further":
         pages:
-            time: "Time"
+            files: "Files on an SD card"
+            network: "Network"
+            discs: "Discs"
+            memory: "Memory"
             threads: "Threads"
-    "Sample programs":
-        pages:
-            sample-counter: "A counter that saves"
-            sample-primes: "Count in the background"
+            debugging: "Debugging"
     "API reference":
         side: API
         pages:

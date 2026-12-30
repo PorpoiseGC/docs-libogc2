@@ -6,12 +6,7 @@ libogc2 says that it is largely compatible with libogc 2.1.0 and older. libogc h
 
 ## Change the Makefile
 
-```diff
--include $(DEVKITPPC)/gamecube_rules
-+include $(DEVKITPRO)/libogc2/gamecube_rules
-```
-
-Then run `make clean`. Never link a library that was built for the other one, because types have other sizes. Use packages named `libogc2-*`. The plain C libraries in `ppc-*`, such as zlib, work with both.
+Change [the first line of the Makefile](getting-started.md#change-the-makefile), and run `make clean`. Never link a library that was built for the other one, because types have other sizes. Use packages named `libogc2-*`. The plain C libraries in `ppc-*`, such as zlib, work with both.
 
 ## What the compiler finds
 
@@ -20,11 +15,11 @@ Then run `make clean`. Never link a library that was built for the other one, be
 | [`if_config`](api/network.md#if_config) | Five arguments. The last is the number of tries | Four |
 | [Reset callback](api/system.md#resetcallback) | `void f(u32 irq, void *ctx)` | `void f(void)` |
 | [`IRQ_Request`](api/irq.md#irq_request) | A handler and a pointer of your own | A handler only |
-| `guVecNormalize` | Changes the vector you give it | Takes a source and a result. They may be the same: `guVecNormalize(&v, &v)` |
-| Memory card work area | `CARD_WORKAREA_SIZE` | `CARD_WORKAREA` |
+| [`guVecNormalize`](api/gu.md#other-constants) | Changes the vector you give it | Takes a source and a result. They may be the same: `guVecNormalize(&v, &v)` |
+| [Memory card work area](saving.md#name-the-work-area) | [`CARD_WORKAREA_SIZE`](https://gamecube.guide/libogc/api/card/) | [`CARD_WORKAREA`](api/card.md#other-constants) |
 | [`CARD_GetBlockCount`](api/card.md#card_getblockcount) | Fills in a `u32` | Fills in a `u16` |
-| Disc reads with a priority | `DVD_ReadPrio` | [`DVD_ReadAbsPrio`](api/dvd.md#dvd_readabsprio) |
-| SD card interfaces | `&__io_gcsda` | [`get_io_gcsda()`](api/sdcard-gcsd.md). The old name gives a warning |
+| Disc reads with a priority | [`DVD_ReadPrio`](https://gamecube.guide/libogc/api/dvd/#dvd_readprio) | [`DVD_ReadAbsPrio`](api/dvd.md#dvd_readabsprio) |
+| SD card interfaces | `&__io_gcsda` | [`get_io_gcsda()`](api/sdcard-gcsd.md#get_io_gcsda). The old name gives a warning |
 | Network | `net_*` and standard sockets | `net_*` only |
 
 ## What to check yourself
@@ -35,12 +30,12 @@ These compile without an error, and then do something else.
 | --- | --- | --- |
 | [`LWP_CreateThread`](api/lwp.md#lwp_createthread) and similar | Below 0 is an error | Anything but 0 is an error |
 | [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), `Held` and `Up` | `u16` | `u32`. A `u16` loses the extra buttons |
-| Text position, `\x1b[4;10H` | Rows and columns count from 1 | From 0 |
-| `\x1b[K` and `\x1b[2J` | Work with any text area | Clear the wrong place unless the text area is as wide as the framebuffer |
-| `\x1b[0m` in a text | Resets the color | Does nothing. Use `\x1b[39m` |
+| [Text position](text.md#put-text-in-one-place), `\x1b[4;10H` | Rows and columns count from 1 | From 0 |
+| [`\x1b[K` and `\x1b[2J`](text.md#clear-text) | Work with any text area | Clear the wrong place unless the text area is as wide as the framebuffer |
+| [`\x1b[0m`](text.md#reset-the-color) in a text | Resets the color | Does nothing. Use `\x1b[39m` |
 | [`sec_t`](api/disc_io.md#sec_t), a sector number | 32 bits | 64 bits. Check your `printf` formats |
 | [`FEATURE_*`](api/disc_io.md#other-constants) flags | | The same names with other values. Use the names, not numbers |
-| `MAX_VOLUME` in [`asndlib.h`](api/asndlib.md) | 255 | 256. It does not fit in a `u8` |
+| [`MAX_VOLUME`](api/asndlib.md#voice-volume) in [`asndlib.h`](api/asndlib.md) | 255 | 256. It does not fit in a `u8` |
 | [`AESND_PlayVoice`](api/aesndlib.md#aesnd_playvoice) frequency | `f32` | `u32`. A fraction is lost |
 
 ## Support both
@@ -65,4 +60,4 @@ These compile without an error, and then do something else.
 #endif
 ```
 
-Reference: [`if_config`](api/network.md#if_config)
+Reference: [`if_config`](api/network.md#if_config), [`CARD_WORKAREA`](api/card.md#other-constants), [`CARD_WORKAREA_SIZE`](https://gamecube.guide/libogc/api/card/)

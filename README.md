@@ -6,13 +6,13 @@ These docs describe **[libogc2 r2527.dfcb7e4](https://github.com/extremscorner/l
 
 These are not the official docs. The libogc2 project does not maintain them.
 
+**The user docs contain only what is different from libogc.** For everything else, read the [docs of libogc](https://gamecube.guide/libogc/), which are also right for libogc2.
+
 - [Getting started](docs/getting-started.md): get the library and build a program.
-- **The basics:** [the main loop](docs/main-loop.md), [text](docs/text.md), [controllers](docs/controllers.md) and [saving](docs/saving.md).
-- **Go further:** [time](docs/time.md) and [threads](docs/threads.md).
-- **Sample programs:** [a counter that saves](docs/sample-counter.md) and [count in the background](docs/sample-primes.md).
+- [Coming from libogc](docs/coming-from-libogc.md): a list of what to change in a program that you have.
+- **By subject:** [text](docs/text.md), [drawing](docs/drawing.md), [controllers](docs/controllers.md), [sound](docs/sound.md), [saving](docs/saving.md), [files on an SD card](docs/files.md), [network](docs/network.md), [discs](docs/discs.md), [memory](docs/memory.md), [threads](docs/threads.md) and [debugging](docs/debugging.md).
 - [API reference](docs/api/README.md): every public header, made from the comments in the headers.
 - [Differences from libogc](docs/api/differences.md): what is new, changed or gone, by header.
-- [Coming from libogc](docs/coming-from-libogc.md): how to move a program over.
 
 ## Regenerate
 
@@ -34,7 +34,7 @@ The tools are the same in [docs-libogc](https://github.com/PorpoiseGC/docs-libog
 
 ## Test the examples
 
-Every C example in `docs/` is tested. A code block that starts with ```` ```c NAME.c ```` is a whole program. Any other C example must be a part of a program, in `docs/` or in `tests/`, line for line. `tests/samples.py` has a test with the name of each program. The test tool builds the program with the Makefile from Getting started, runs it in Dolphin, presses the buttons, and compares the text on the TV:
+Every C example in `docs/` is tested. It must be a part of a program in `tests/`, line for line. In a comparison, the lines with `+` must be in a program here, and the lines with `-` in a program of docs-libogc, if that folder is next to this one. `tests/samples.py` has a test with the name of each program. The test tool builds the program with `tests/Makefile`, runs it in Dolphin, presses the buttons, and compares the text on the TV:
 
 ```sh
 python3 tools/test_samples.py
