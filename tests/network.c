@@ -5,17 +5,13 @@
 
 static char ip[16], mask[16], gateway[16];
 
-static s32 connect_to(const char *name, u16 port)
+static s32 connect_to(const char *ip, u16 port)
 {
-	struct hostent *host = net_gethostbyname(name);
-	if (!host)
-		return -1;
-
 	struct sockaddr_in address;
 	memset(&address, 0, sizeof address);
 	address.sin_family = AF_INET;
 	address.sin_port = htons(port);
-	memcpy(&address.sin_addr, host->h_addr_list[0], sizeof address.sin_addr);
+	address.sin_addr.s_addr = inet_addr(ip);
 
 	s32 connection = net_socket(AF_INET, SOCK_STREAM, IPPROTO_IP);
 	if (connection < 0)
@@ -43,11 +39,11 @@ static bool send_all(s32 connection, const char *data, int length)
 
 static void load_page(void)
 {
-	static const char request[] = "GET / HTTP/1.0\r\nHost: example.com\r\n\r\n";
+	static const char request[] = "GET / HTTP/1.0\r\n\r\n";
 	char part[512];
 	s32 length;
 
-	s32 connection = connect_to("example.com", 80);
+	s32 connection = connect_to("192.168.1.20", 8000);
 	if (connection < 0) {
 		printf("  No connection: error %d\n", (int)connection);
 		return;
@@ -68,7 +64,8 @@ int main(void)
 		printf("  There is no network\n");
 	else
 		printf("  The address of this console is %s\n", ip);
-	load_page();
+	if (ip[0])
+		load_page();
 
 	while (SYS_MainLoop())
 		VIDEO_WaitVSync();

@@ -96,5 +96,45 @@ def timed(gc): gc.see('Waiting'); gc.see('No job came in a second')
 
 def both(gc): gc.see('work area 40960, result of the network call 4 bytes')
 
+# Drawing and 3D
+def near(a, b, by=28): return all(abs(x - y) <= by for x, y in zip(a, b))
+def is_color(gc, x, y, color, what): got = gc.picture()(x, y); gc.expect(near(got, color), f'{what} has the color {got}, not {color}')
+def ball(gc):
+    gc.wait(2); yellow, blue, green = (255, 214, 49), (20, 24, 60), (46, 139, 87)
+    is_color(gc, .5, .5, yellow, 'the ball'); is_color(gc, .1, .1, blue, 'the sky'); is_color(gc, .1, .95, green, 'the ground'); is_color(gc, .477, .468, blue, 'the corner of the ball')
+    gc.stick(1, 0); gc.wait(.5); gc.stick(0, 0); gc.wait(.5); p = gc.picture(); gc.expect(near(p(.5, .5), blue), 'the ball did not leave'); gc.expect(any(near(p(x / 100, .5), yellow) for x in range(55, 100)), 'the ball is not on the right')
+    gc.stick(0, 1); gc.wait(.3); gc.stick(0, 0); gc.wait(.5); p = gc.picture(); gc.expect(any(near(p(x / 100, y / 100), yellow) for x in range(55, 100) for y in range(1, 45)), 'the ball did not go up'); leave(gc)
+def cube(gc):
+    colors = [(0xE4, 0x57, 0x2E), (0x17, 0xBE, 0xBB), (0xFF, 0xC9, 0x14), (0x2E, 0x8B, 0x57), (0x7D, 0x5B, 0xA6), (0xF2, 0xF2, 0xF2)]; seen = set(); gc.wait(1.5)
+    for _ in range(14):
+        p = gc.picture(); here = {i for i, c in enumerate(colors) for x in range(25, 76, 2) for y in range(20, 81, 3) if near(p(x / 100, y / 100), c, 20)}; gc.expect(1 <= len(here) <= 3, f'{len(here)} sides show at once'); seen |= here; gc.wait(.45)
+    is_color(gc, .02, .02, (20, 24, 60), 'the background'); gc.expect(len(seen) == 5 and 4 in seen, f'these sides were seen: {sorted(seen)}'); leave(gc)   # from above, never the bottom
+
+
+# Sound, files, discs, the network, memory and debugging
+def loud(s): return max(map(abs, s), default=0)
+def sound(gc):
+    ready(gc, 'A: beep'); gc.expect(loud(gc.sound(.5)[0]) < 50, 'there is sound before a press')
+    gc.hold('A'); s, rate = gc.sound(2); gc.release('A'); on = [i for i, v in enumerate(s) if abs(v) > 500]; gc.expect(on, 'the beep makes no sound')
+    part = s[on[0]:on[-1]]; long = len(part) / rate; pitch = sum(a < 0 <= b for a, b in zip(part, part[1:])) / long; gc.expect(.45 < long < .55 and 430 < pitch < 450, f'the beep takes {long:.2f} s at {pitch:.0f} Hz')
+    gc.hold('B'); gc.sound(.5); gc.release('B'); s, rate = gc.sound(2); step = rate // 20; gc.expect(len(s) > rate and all(loud(s[i:i + step]) > 1000 for i in range(0, len(s) - step, step)), 'the hum has gaps')
+    gc.hold('X'); gc.sound(.7); gc.release('X'); gc.expect(loud(gc.sound(.7)[0]) < 50, 'the hum goes on after X'); leave(gc)
+def files(gc): gc.see(r'(?i)Hello\n(.*\n)*\s*data\.d/'); gc.see('(?i)hello.txt')
+files.sd = {'one.txt': b'1', 'data/': b''}
+def files_no_card(gc): gc.see('There is no SD card')
+DISC = {'hello.txt': b'Hello from the disc\n'}
+def discs(gc): gc.see(r'The disc is called ?\n\s*Hello from the disc')      # this disc has Joliet names, so no label
+def disc_data(gc): gc.see('The game code is GTSE00')
+def disc_none(gc): gc.wait(8); gc.expect(gc.alive() and not gc.on_tv().strip(), 'the program does not wait for a disc: ' + gc.on_tv())
+discs.disc = disc_data.disc = DISC
+def network(gc): gc.see(r'The address of this console is 192\.168\.1\.21\n\s*HTTP/1\.0 200 OK\n\n<p>It works</p>')
+network.web = True
+def network_none(gc): gc.see('There is no network', 60)
+def memory(gc): at = int(gc.see(r'The memory for levels is at 0x([0-9a-f]{8})')[1], 16); gc.expect(at % 32 == 0 and 0x81000000 < at < 0x81700000, f'the memory is at {at:x}')
+def rate(gc): gc.see('60 frames in a second')
+def rate_pal(gc): gc.see('50 frames in a second')
+rate_pal.region = 'PAL'
+
 TESTS = {'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
-         'save:no-card': save_no_card, 'list:no-card': list_no_card, 'worker': worker, 'worker:stop': worker_stop, 'lock': lock, 'jobs': jobs, 'jobs:stop': jobs_stop, 'claims': claims, 'timed': timed, 'both': both}
+         'save:no-card': save_no_card, 'list:no-card': list_no_card, 'worker': worker, 'worker:stop': worker_stop, 'lock': lock, 'jobs': jobs, 'jobs:stop': jobs_stop, 'claims': claims, 'timed': timed, 'both': both,
+         'ball': ball, 'cube': cube, 'sound': sound, 'files': files, 'files:no-card': files_no_card, 'discs': discs, 'discs:none': disc_none, 'disc-data': disc_data, 'disc-data:none': disc_none, 'network': network, 'network:none': network_none, 'memory': memory, 'rate': rate, 'rate:pal': rate_pal}

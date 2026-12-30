@@ -2,12 +2,8 @@
 #include "screen.h"
 #include <iso9660.h>
 
-static u8 sector[2048] ATTRIBUTE_ALIGN(32);
-
 int main(void)
 {
-	dvdcmdblk command;
-
 	start_screen();
 	printf("\n\n");
 	DVD_Init();
@@ -25,13 +21,6 @@ int main(void)
 		fclose(file);
 	}
 	ISO9660_Unmount("dvd");
-
-	if (DVD_Mount() < 0)
-		printf("  There is no disc\n");
-	else if (DVD_ReadAbsPrio(&command, sector, sizeof sector, 0, 2) < 0)
-		printf("  The disc cannot be read\n");
-	else
-		printf("  The game code is %.6s\n", (char *)sector);
 
 	while (SYS_MainLoop())
 		VIDEO_WaitVSync();

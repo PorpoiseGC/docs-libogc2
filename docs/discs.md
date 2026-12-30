@@ -1,6 +1,19 @@
 # Discs
 
-What is different from [Discs in libogc](https://gamecube.guide/libogc/discs/): the name of the function that reads, and many more functions for the drive.
+What is different from [Discs in libogc](https://gamecube.guide/libogc/discs/): files need less code, the function that reads has another name, and there are many more functions for the drive.
+
+## Read files
+
+You do not need the functions `disc_is_in` and `read_sectors` from libogc's page. The drive works as it is:
+
+```c
+if (!ISO9660_Mount("dvd", &__io_gcdvd))
+	printf("  The disc has no files that we can read\n");
+else
+	printf("  The disc is called %s\n", ISO9660_GetVolumeLabel("dvd"));
+```
+
+Reference: [`ISO9660_Mount`](api/iso9660.md#iso9660_mount), [`__io_gcdvd`](https://gamecube.guide/libogc/api/dvd/), [`ISO9660_GetVolumeLabel`](api/iso9660.md#iso9660_getvolumelabel)
 
 ## Read raw data
 
