@@ -35,6 +35,9 @@ These compile without an error, and then do something else.
 | --- | --- | --- |
 | [`LWP_CreateThread`](api/lwp.md#lwp_createthread) and similar | Below 0 is an error | Anything but 0 is an error |
 | [`PAD_ButtonsDown`](api/pad.md#pad_buttonsdown), `Held` and `Up` | `u16` | `u32`. A `u16` loses the extra buttons |
+| Text position, `\x1b[4;10H` | Rows and columns count from 1 | From 0 |
+| `\x1b[K` and `\x1b[2J` | Work with any text area | Clear the wrong place unless the text area is as wide as the framebuffer |
+| `\x1b[0m` in a text | Resets the color | Does nothing. Use `\x1b[39m` |
 | [`sec_t`](api/disc_io.md#sec_t), a sector number | 32 bits | 64 bits. Check your `printf` formats |
 | [`FEATURE_*`](api/disc_io.md#other-constants) flags | | The same names with other values. Use the names, not numbers |
 | `MAX_VOLUME` in [`asndlib.h`](api/asndlib.md) | 255 | 256. It does not fit in a `u8` |
@@ -61,3 +64,5 @@ These compile without an error, and then do something else.
 #define CARD_WORKAREA CARD_WORKAREA_SIZE
 #endif
 ```
+
+Reference: [`if_config`](api/network.md#if_config)

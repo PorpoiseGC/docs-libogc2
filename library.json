@@ -18,10 +18,19 @@
       "getting-started",
       "coming-from-libogc"
     ],
-    "Do one task": [
+    "The basics": [
+      "main-loop",
+      "text",
       "controllers",
-      "memory-cards",
+      "saving"
+    ],
+    "Go further": [
+      "time",
       "threads"
+    ],
+    "Sample programs": [
+      "sample-counter",
+      "sample-primes"
     ]
   },
   "groups": {

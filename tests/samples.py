@@ -1,22 +1,36 @@
-"""One test for each program in docs/, by name. `save:again` is a second test of the program `save`. See tools/test_samples.py."""
+"""One test for each program in docs/ and tests/, by name. `save:again` is a second test of the program `save`. See tools/test_samples.py."""
 import struct
 
 
-def leave(gc): gc.hold('START'); gc.ends()
+def leave(gc): gc.wait(.2); gc.hold('START'); gc.ends()
 def ready(gc, text): gc.see(text); gc.wait(1)                     # the controller takes a moment to be found
 
 
 def hello(gc): ready(gc, 'Hello, GameCube! Press START to leave'); leave(gc)
 
 
+# The basics
+def loop(gc): ready(gc, '60 frames in a second'); gc.see(r'Updates: \d{2,}'); leave(gc)
+def loop_pal(gc): ready(gc, '50 frames in a second'); gc.see(r'Updates: \d{2,}'); leave(gc)
+loop_pal.region = 'PAL'
+
+def text(gc):
+    ready(gc, r'^  Lives: 3\n  Game over\n(.*\n)*.*\d\d columns, \d\d rows'); gc.see(r'\n {9,10}Score: 0'); gc.press('A'); gc.see(r'Score: 5$|Score: 5\n')
+    gc.press('B'); gc.see(r'^\s*Score: 5\s*$'); leave(gc)
+
+def text_color(gc): ready(gc, 'Game over'); leave(gc)
+text_color.colors = {'red', 'white'}   # in the last picture
+
+
 # Controllers
 def buttons(gc):
-    ready(gc, r'A was pressed 0 times\n\s*B is not held\n\s*Stick:\s+0,\s+0\n\s*Left trigger:\s+0')
-    for n in range(1, 4): gc.press('A'); gc.see(f'A was pressed {n} times')
-    gc.hold('B'); gc.see('B is held'); gc.release('B'); gc.see('B is not held')
-    gc.stick(1, 0); gc.see(r'Stick:\s+([89]\d|1\d\d),\s+0\b'); gc.stick(0, -1); gc.see(r'Stick:\s+0,\s+-([89]\d|1\d\d)')
-    gc.stick(.05, 0); gc.see(r'Stick:\s+0,\s+0\b')                # drift
-    gc.trigger('L', .5); gc.see(r'Left trigger: 1[123]\d'); gc.trigger('L', 0); gc.see(r'Left trigger:\s+0'); leave(gc)
+    ready(gc, r'Coins: 0\n\s*Shield: off\n\s*Position: 0, 0\n\s*Speed: 0')
+    for n in range(1, 4): gc.press('A'); gc.see(f'Coins: {n}\\b')
+    gc.hold('B'); gc.see('Shield: on'); gc.release('B'); gc.see('Shield: off')
+    gc.stick(.05, 0); gc.wait(.3); gc.see(r'Position: 0, 0\b')    # drift
+    gc.stick(1, 0); gc.see(r'Position: \d{2,}, 0\b'); gc.stick(0, 1); gc.see(r'Position: \d+, -\d{2,}'); gc.stick(0, 0)   # up is smaller
+    gc.trigger('R', .5); gc.see(r'Speed: [34]\b'); gc.trigger('R', 0); gc.see('Speed: 0'); gc.expect('all the way' not in gc.on_tv(), 'half a pull is no click')
+    gc.press('R'); gc.see('The right trigger is all the way in'); leave(gc)
 
 def menu(gc):
     ready(gc, r'> New game'); gc.press('D_DOWN'); gc.see('> Continue'); gc.stick(0, -1); gc.see('> Options')
@@ -27,8 +41,13 @@ def menu(gc):
 
 def rumble(gc): ready(gc, 'Rumble: off'); gc.press('A'); gc.see('Rumble: on'); gc.see('Rumble: off'); leave(gc)
 
-def ports(gc): ready(gc, r'Port 1: controller\n\s*Port 2: empty\s*\n\s*Port 3: controller\n\s*Port 4: empty'); leave(gc)
+def players(gc): ready(gc, 'Scores: 0 0 0 0'); gc.press('A'); gc.see('Scores: 1 1 0 0'); leave(gc)   # both controllers get the same buttons here
+players.settings = {'SIDevice0': 6, 'SIDevice1': 6, 'SIDevice2': 0, 'SIDevice3': 0}
+
+def ports(gc): ready(gc, 'Connected: 1 0 1 0'); gc.wait(1); gc.expect('Plug' not in gc.on_tv(), 'the message shows although a controller is there'); leave(gc)
 ports.settings = {'SIDevice0': 6, 'SIDevice1': 0, 'SIDevice2': 6, 'SIDevice3': 0}
+def ports_empty(gc): gc.see('Plug a controller into port 1'); gc.see('Connected: 0 0 1 0')
+ports_empty.settings = {'SIDevice0': 0, 'SIDevice1': 0, 'SIDevice2': 6, 'SIDevice3': 0}
 
 
 # Memory cards
@@ -51,7 +70,11 @@ for test in (save, save_again, save_list, save_delete, list_empty): test.card = 
 save_no_card.settings = list_no_card.settings = {'SlotA': 255}
 
 
-# Threads
+# Time and threads
+def clock(gc):
+    ms = int(gc.see(r'Loading took (\d+) ms')[1]); gc.expect(250 <= ms < 275, f'250 ms took {ms} ms')
+    gc.see(r'20\d\d-[01]\d-[0-3]\d [0-2]\d:[0-5]\d'); gc.see(r'\n\s*0 seconds'); gc.see('3 seconds'); leave(gc)
+
 def worker(gc):
     gc.see(r'Working\. \d+ frames so far'); gc.see('There are 41538 primes below 500000', 40)
     gc.expect(int(gc.see(r'Working\. (\d+) frames')[1]) > 20, 'the main thread did not go on drawing'); gc.wait(.5); leave(gc)
@@ -70,5 +93,5 @@ def claims(gc):
 
 def both(gc): gc.see('work area 40960, result of the network call 4 bytes')
 
-TESTS = {'hello': hello, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
+TESTS = {'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
          'save:no-card': save_no_card, 'list:no-card': list_no_card, 'worker': worker, 'worker:stop': worker_stop, 'lock': lock, 'jobs': jobs, 'jobs:stop': jobs_stop, 'claims': claims, 'both': both}

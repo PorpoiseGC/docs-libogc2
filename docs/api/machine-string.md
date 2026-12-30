@@ -1,4 +1,4 @@
-<!-- Made by tools/generate.mjs. Do not edit: change the headers, or written/. -->
+<!-- Made by tools/generate.mjs from https://github.com/extremscorner/libogc2/blob/HEAD/include/machine/string.h . Do not edit: change the headers, or written/. -->
 
 # machine/string.h
 

@@ -9,11 +9,20 @@ sections:
         pages:
             getting-started: "Getting started"
             coming-from-libogc: "Coming from libogc"
-    "Do one task":
+    "The basics":
         pages:
-            controllers: "Read controllers"
-            memory-cards: "Save on a memory card"
-            threads: "Run threads"
+            main-loop: "The main loop"
+            text: "Text"
+            controllers: "Controllers"
+            saving: "Saving"
+    "Go further":
+        pages:
+            time: "Time"
+            threads: "Threads"
+    "Sample programs":
+        pages:
+            sample-counter: "A counter that saves"
+            sample-primes: "Count in the background"
     "API reference":
         side: API
         pages:

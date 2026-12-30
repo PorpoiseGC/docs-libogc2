@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds every program in docs/ as the pages say, runs it in Dolphin and plays the test of the same name in tests/samples.py.
+"""Builds every program in docs/ and tests/ as the pages say, runs it in Dolphin and plays the test of the same name in tests/samples.py.
+Every other C example in docs/ must be a part of one of these programs.
 
     python3 tools/test_samples.py [--image IMAGE] [NAME ...]
 
@@ -16,7 +17,7 @@ from gcdev.session import Dolphin, FlowError
 
 def programs():
     """The Makefile, screen.h and the programs, from the code blocks: ```make, ```c screen.h and ```c NAME.c."""
-    makefile, headers, found = None, {}, {}
+    makefile, headers, found, examples = None, {}, {}, []
     for page in sorted((ROOT / 'docs').glob('*.md')):
         for info, code in re.findall(r'^```(\S+[^\n]*)\n(.*?)^```$', page.read_text(), re.M | re.S):
             language, _, name = info.partition(' ')
@@ -25,16 +26,20 @@ def programs():
             elif name.endswith('.c'):
                 if name[:-2] in found: sys.exit(f'Two programs have the name {name}')
                 found[name[:-2]] = code
-            elif language == 'c' and 'int main(' in code: sys.exit(f'{page.name}: a program without a name, so it cannot be tested. Write ```c NAME.c')
+            elif language == 'c': examples.append((page.name, code))
     for extra in (ROOT / 'tests').glob('*.c'): found[extra.stem] = extra.read_text()
+    whole = [c.splitlines() for c in [*found.values(), *headers.values()]]
+    def is_part(code): n = len(code.splitlines()); return any(textwrap.dedent('\n'.join(p[i:i + n])).rstrip() == code.rstrip() for p in whole for i in range(len(p) - n + 1))
+    loose = [f'{page}:\n{code}' for page, code in examples if not is_part(code)]
+    if loose: sys.exit('These examples are not in a tested program. Put the same lines in one in tests/:\n\n' + '\n'.join(loose))
     return makefile, headers, found
 
 
 def read_text(picture, font):
     """The text in a picture, found by comparing it with the font inside the program."""
     w, h = map(int, subprocess.run(['magick', 'identify', '-format', '%w %h', picture], stdout=subprocess.PIPE, check=True).stdout.split())
-    raw = subprocess.run(['magick', picture, '-colorspace', 'Gray', '-depth', '8', 'gray:-'], stdout=subprocess.PIPE, check=True).stdout
-    rows = [int(''.join('1' if v > 127 else '0' for v in raw[y * w:(y + 1) * w]), 2) for y in range(h)]; letters = {font[c * 16:c * 16 + 16]: chr(c) for c in range(126, 32, -1)}
+    raw = subprocess.run(['magick', picture, '-separate', '-evaluate-sequence', 'max', '-depth', '8', 'gray:-'], stdout=subprocess.PIPE, check=True).stdout
+    rows = [int(''.join('1' if v > 50 else '0' for v in raw[y * w:(y + 1) * w]), 2) for y in range(h)]; letters = {font[c * 16:c * 16 + 16]: chr(c) for c in range(126, 32, -1)}
     cell = lambda x, y: letters.get(bytes(r >> w - 8 - x & 255 for r in rows[y:y + 16]), ' ')
     read = lambda ox, oy: [''.join(cell(x, y) for x in range(ox, w - 7, 8)).rstrip() for y in range(oy, h - 15, 16)]
     best = max((read(ox, oy) for ox in range(8) for oy in range(16)), key=lambda t: sum(len(l.replace(' ', '')) for l in t))
@@ -67,20 +72,25 @@ RESULT __wrap_CON_Init(void *screen, int x, int y, int width, int height, int st
 '''.replace('\\\\n', '\\n')
 
 
+FIRST = 0 if json.loads((ROOT / 'library.json').read_text())['name'] == 'libogc2' else 1   # the number of the first row and column
+
+
 def show(written):
-    """The lines on the TV after this was written, with the two escape codes that the pages use: move the cursor, and clear."""
+    """The lines on the TV after this was written, with the escape codes that the pages use: move the cursor, clear the screen or the rest of a line, and colors."""
     rows, y, x = {}, 0, 0
-    for m in re.finditer(r'\x1b\[(\d+);(\d+)H|\x1b\[2J|([^\x1b])', written):
-        if m[1]: y, x = int(m[1]), int(m[2])
+    for m in re.finditer(r'\x1b\[(\d+);(\d+)H|\x1b\[2J|([^\x1b])|\x1b\[(K)|\x1b\[([\d;]+)m', written):
+        if m[1]: y, x = max(int(m[1]) - FIRST, 0), max(int(m[2]) - FIRST, 0)
+        elif m[4]: rows[y] = {c: v for c, v in rows.get(y, {}).items() if c < x}
+        elif m[5]: pass
         elif not m[3]: rows, y, x = {}, 0, 0
         elif m[3] == '\n': y, x = y + 1, 0
         else: rows.setdefault(y, {})[x] = m[3]; x += 1
-    return '\n'.join(''.join(rows.get(r, {}).get(c, ' ') for c in range(max(rows.get(r, {0: 0})) + 1)).rstrip() for r in range(max(rows, default=0) + 1)).rstrip()
+    return '\n'.join(''.join(rows.get(r, {}).get(c, ' ') for c in range(max(rows.get(r) or {0: 0}) + 1)).rstrip() for r in range(max(rows, default=0) + 1)).rstrip()
 
 
 class Run(Dolphin):
     """What a test can use besides gcdev's own calls."""
-    written = ''
+    written = ''; colors = None
     def __init__(self, *a, **k):
         super().__init__(*a, **k); own = self.elf.with_args
         def last_step(args):                                          # gcdev asks for this after it wrote Dolphin's settings and before it starts Dolphin
@@ -95,6 +105,11 @@ class Run(Dolphin):
             said, drawn = self.on_tv(), read_text(frames[-1], self.elf.read(self.elf.data['console_font_8x16'][0], 4096)); words = lambda t: textwrap.dedent(t).strip('\n')   # the margin is not the same in both libraries
             if words(said) != words(drawn): error = f'the picture does not show what the program wrote.\n--- wrote\n{said}\n--- picture\n{drawn}'
             else: self.checks.append({'ok': True, 'message': 'the picture shows the text'})
+            if not error and self.colors:
+                raw = subprocess.run(['magick', frames[-1], '-depth', '8', 'rgb:-'], stdout=subprocess.PIPE, check=True).stdout; names = {(True, True, True): 'white', (True, False, False): 'red', (False, False, False): 'black'}
+                seen = {names.get(c, str(c)) for c in {tuple(v > 50 for v in raw[i:i + 3]) for i in range(0, len(raw), 3)}} - {'black'}
+                if seen != self.colors: error = f'the picture has the colors {seen}'
+                else: self.checks.append({'ok': True, 'message': 'the colors are right'})
         elif not error: error = 'Dolphin made no picture'
         return super().report(error, wall)
     def line(self, l):
@@ -132,8 +147,8 @@ def build(makefile, headers, wanted, image):
 def play(name, test):
     # Tests that name the same card use it one after the other, as a player would.
     card = WORK / 'cards' / getattr(test, 'card', name.replace(':', '-')); card.mkdir(parents=True, exist_ok=True)
-    project = types.SimpleNamespace(c={'region': 'NTSC-U'}, out=WORK, addresses=lambda elf, names: {}, addr2line=lambda elf, at: [hex(a) for a in at])
-    run = Run(project, WORK / 'listening' / name.split(':')[0] / 'program.elf', label=name.replace(':', '-'), settings={'GCIFolderAPathOverride': card} | getattr(test, 'settings', {}), video=False, quiet=True); run.card = card
+    project = types.SimpleNamespace(c={'region': getattr(test, 'region', 'NTSC-U')}, out=WORK, addresses=lambda elf, names: {}, addr2line=lambda elf, at: [hex(a) for a in at])
+    run = Run(project, WORK / 'listening' / name.split(':')[0] / 'program.elf', label=name.replace(':', '-'), settings={'GCIFolderAPathOverride': card} | getattr(test, 'settings', {}), video=False, quiet=True); run.card = card; run.colors = getattr(test, 'colors', None)
     def careful(gc):                                                  # a mistake in a test is a failure of that test only
         try: test(gc)
         except FlowError: raise

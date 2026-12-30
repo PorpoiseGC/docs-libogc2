@@ -1,4 +1,4 @@
-<!-- Made by tools/generate.mjs. Do not edit: change the headers, or written/. -->
+<!-- Made by tools/generate.mjs from https://github.com/extremscorner/libogc2/tree/HEAD/include . Do not edit: change the headers, or written/. -->
 
 # Differences from libogc
 
