@@ -1,0 +1,4706 @@
+[
+ {
+  "name": "2026-12",
+  "date": "2026-12-23",
+  "from": 2506,
+  "to": 2527,
+  "after": "da2f946",
+  "at": "dfcb7e4",
+  "commits": [
+   {
+    "hash": "78057c5",
+    "changes": [
+     "Temporary workaround for nested lock acquisition after 7569f5c7a028743228a8f903424f0b5ecc97fdfd"
+    ]
+   },
+   {
+    "hash": "3e26d4f",
+    "changes": [
+     "Fix ps_guQuatScale symbol visibility",
+     "Add ps_guMtxQuat"
+    ]
+   },
+   {
+    "hash": "17ad852",
+    "changes": [
+     "Tweak some options"
+    ]
+   },
+   {
+    "hash": "2796817",
+    "changes": [
+     "Align packet buffers for DMA"
+    ]
+   },
+   {
+    "hash": "0813b1b",
+    "changes": [
+     "Use libc malloc for lwIP"
+    ]
+   },
+   {
+    "hash": "e64d384",
+    "changes": [
+     "Fix GX_AdjustForOverscan edge cases"
+    ]
+   },
+   {
+    "hash": "40039e8",
+    "changes": [
+     "Minor EXI_Imm optimizations"
+    ]
+   },
+   {
+    "hash": "87f847a",
+    "changes": [
+     "Revert \"changed mutex initialization to not issue a context switch.\""
+    ]
+   },
+   {
+    "hash": "6ed02b7",
+    "changes": [
+     "Fix net_recvfrom errors",
+     "Fix resource leaks"
+    ]
+   },
+   {
+    "hash": "17f7af8",
+    "changes": [
+     "What the heck, shagkur?"
+    ]
+   },
+   {
+    "hash": "b9d6dbd",
+    "changes": [
+     "Use W5500 configuration from loader"
+    ]
+   },
+   {
+    "hash": "33a7af6",
+    "changes": [
+     "Validate received frame size for WIZnet",
+     "Recover from receive buffer error"
+    ]
+   },
+   {
+    "hash": "20e6d81",
+    "changes": [
+     "Use more specific names for new exceptions"
+    ]
+   },
+   {
+    "hash": "dc5dfa6",
+    "changes": [
+     "Add Dolphin EXI emulation note"
+    ]
+   },
+   {
+    "hash": "c0bed66",
+    "changes": [
+     "Some forgotten bits"
+    ]
+   },
+   {
+    "hash": "aab25d0",
+    "changes": [
+     "Apply more appropriate function attributes"
+    ]
+   },
+   {
+    "hash": "346763b",
+    "changes": [
+     "Add mspace_reallocf"
+    ]
+   },
+   {
+    "hash": "18222a1",
+    "changes": [
+     "Round up allocation size for cache invalidation"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-11",
+  "date": "2026-11-30",
+  "from": 2493,
+  "to": 2505,
+  "after": "d54e762",
+  "at": "da2f946",
+  "commits": [
+   {
+    "hash": "da2f946",
+    "changes": [
+     "Fix deadlock in __SYS_ReadROM",
+     "Fix spurious failures in __SYS_{Get,Set}RTC"
+    ]
+   },
+   {
+    "hash": "19be5be",
+    "changes": [
+     "Add SYS_GetBoardConfig",
+     "Define SYS_CONSOLE_EMULATOR"
+    ]
+   },
+   {
+    "hash": "f7926ce",
+    "changes": [
+     "Mark __io_gcsd{a,b,2} as deprecated"
+    ]
+   },
+   {
+    "hash": "3e2d3f5",
+    "changes": [
+     "Add reallocarr from NetBSD",
+     "Add mspace_reallocarray"
+    ]
+   },
+   {
+    "hash": "cb7745a",
+    "changes": [
+     "Add __SYS_AdjustPosixTime"
+    ]
+   },
+   {
+    "hash": "39ddd7b",
+    "changes": [
+     "Add AR_GetExpansionSize"
+    ]
+   },
+   {
+    "hash": "30134d2",
+    "changes": [
+     "Fix LWP includes"
+    ]
+   },
+   {
+    "hash": "20a5dc9",
+    "changes": [
+     "Remove workaround for video interface bug"
+    ]
+   },
+   {
+    "hash": "a95b6a8",
+    "changes": [
+     "Balance blanking interval during blackout"
+    ]
+   },
+   {
+    "hash": "84fec14",
+    "changes": [
+     "Keep CPU time base in local Dolphin OS time",
+     "Keep track of POSIX time independently"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-10",
+  "date": "2026-10-28",
+  "from": 2469,
+  "to": 2492,
+  "after": "34a540d",
+  "at": "d54e762",
+  "commits": [
+   {
+    "hash": "d54e762",
+    "changes": [
+     "Fix termination of asserted DSP task",
+     "Fix crash on spurious DSP interrupt"
+    ]
+   },
+   {
+    "hash": "171fed5",
+    "changes": [
+     "Copy license files"
+    ]
+   },
+   {
+    "hash": "cb0df37",
+    "changes": [
+     "Add missing includes"
+    ]
+   },
+   {
+    "hash": "8c0b5fb",
+    "changes": [
+     "Backport SO_RCVTIMEO for UDP"
+    ]
+   },
+   {
+    "hash": "9b21d20",
+    "changes": [
+     "Use monotonic time in more places"
+    ]
+   },
+   {
+    "hash": "5f8bf48",
+    "changes": [
+     "Make use of builtin where beneficial",
+     "Move some functions around"
+    ]
+   },
+   {
+    "hash": "afef62a",
+    "changes": [
+     "Rename __SYS_SetBootTime to __SYS_InitTime"
+    ]
+   },
+   {
+    "hash": "baa7e61",
+    "changes": [
+     "Fix overqueuing in __unlocksram"
+    ]
+   },
+   {
+    "hash": "7569f5c",
+    "changes": [
+     "Fix issue with combo SD card adapters"
+    ]
+   },
+   {
+    "hash": "f0a7627",
+    "changes": [
+     "Convert network heap to mspace"
+    ]
+   },
+   {
+    "hash": "3f9acb3",
+    "changes": [
+     "Fix misleading command types"
+    ]
+   },
+   {
+    "hash": "218bf28",
+    "changes": [
+     "Implement timespec_get"
+    ]
+   },
+   {
+    "hash": "ebd7b9c",
+    "changes": [
+     "Return NULL for MALLOC_MEM2 == 0"
+    ]
+   },
+   {
+    "hash": "a634071",
+    "changes": [
+     "Propagate NTSC-N"
+    ]
+   },
+   {
+    "hash": "02988cf",
+    "changes": [
+     "Apply workaround for SDIO AHB interface bug"
+    ]
+   },
+   {
+    "hash": "dad3bc8",
+    "changes": [
+     "sdgecko_buf: remove due to being dead code"
+    ]
+   },
+   {
+    "hash": "8a0c14e",
+    "changes": [
+     "Remove redundant lock count"
+    ]
+   },
+   {
+    "hash": "2cd5d9b",
+    "changes": [
+     "Use monotonic time"
+    ]
+   },
+   {
+    "hash": "7a54fa0",
+    "changes": [
+     "Fix race condition in AESND_Reset"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-09",
+  "date": "2026-09-23",
+  "from": 2452,
+  "to": 2468,
+  "after": "dbd25ea",
+  "at": "34a540d",
+  "commits": [
+   {
+    "hash": "34a540d",
+    "changes": [
+     "Upgrade runners"
+    ]
+   },
+   {
+    "hash": "bc56f7f",
+    "changes": [
+     "Add alternating frame mode"
+    ]
+   },
+   {
+    "hash": "fd3cfaf",
+    "changes": [
+     "Fix double field modes in progressive scan mode"
+    ]
+   },
+   {
+    "hash": "0866d8b",
+    "changes": [
+     "Add another method of 240p decimation"
+    ]
+   },
+   {
+    "hash": "b1c3fad",
+    "changes": [
+     "Reduce unaligned transfer buffer size"
+    ]
+   },
+   {
+    "hash": "7b3bdbd",
+    "changes": [
+     "Enable universal 240p support"
+    ]
+   },
+   {
+    "hash": "f34ec5d",
+    "changes": [
+     "Round up width in GX_SetDispCopyDst"
+    ]
+   },
+   {
+    "hash": "ca03fb7",
+    "changes": [
+     "Improve preferred render mode selection"
+    ]
+   },
+   {
+    "hash": "3dc663e",
+    "changes": [
+     "Allow using frame-to-field for texture copies"
+    ]
+   },
+   {
+    "hash": "7893252",
+    "changes": [
+     "Alias SYS_GetSystemTime to __SYS_GetSystemTime"
+    ]
+   },
+   {
+    "hash": "4007a67",
+    "changes": [
+     "Fix for TVPal288DsScale"
+    ]
+   },
+   {
+    "hash": "bc286c0",
+    "changes": [
+     "Add downsampling double-strike render modes"
+    ]
+   },
+   {
+    "hash": "f08db0d",
+    "changes": [
+     "Improve handling of invalid scale factors"
+    ]
+   },
+   {
+    "hash": "2d79011",
+    "changes": [
+     "Fix more issues with vertical scaling"
+    ]
+   },
+   {
+    "hash": "adf234c",
+    "changes": [
+     "Add frame-to-field render modes"
+    ]
+   },
+   {
+    "hash": "88d64ab",
+    "changes": [
+     "Fix some issues with vertical scaling"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-08",
+  "date": "2026-08-28",
+  "from": 2440,
+  "to": 2451,
+  "after": "04ace19",
+  "at": "dbd25ea",
+  "commits": [
+   {
+    "hash": "dbd25ea",
+    "changes": [
+     "Remove libogc portlibs from search path"
+    ]
+   },
+   {
+    "hash": "44bfee4",
+    "changes": [
+     "Stupid clankers"
+    ]
+   },
+   {
+    "hash": "45a5c1c",
+    "changes": [
+     "Set breakpoint on reload stub to discourage jumping to it directly"
+    ]
+   },
+   {
+    "hash": "3b92b7c",
+    "changes": [
+     "Constify"
+    ]
+   },
+   {
+    "hash": "fd99490",
+    "changes": [
+     "Add mspace_posix_memalign"
+    ]
+   },
+   {
+    "hash": "b477974",
+    "changes": [
+     "Add mem{1,2}_malloc"
+    ]
+   },
+   {
+    "hash": "834b1dd",
+    "changes": [
+     "Fix create_mspace without mmap"
+    ]
+   },
+   {
+    "hash": "a06810b",
+    "changes": [
+     "Skip callback for deferred sampling"
+    ]
+   },
+   {
+    "hash": "c7f08bb",
+    "changes": [
+     "Add N64_SetSamplingCallback"
+    ]
+   },
+   {
+    "hash": "094b250",
+    "changes": [
+     "Rescale 4-bit data to full range"
+    ]
+   },
+   {
+    "hash": "4f26845",
+    "changes": [
+     "Reject analog A/B when digital A/B isn't pressed",
+     "Remap gas/brake when pedals aren't present"
+    ]
+   },
+   {
+    "hash": "cf22779",
+    "changes": [
+     "Implement basic bandpass filtering for DK Bongos",
+     "Increase microphone threshold"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-07",
+  "date": "2026-07-29",
+  "from": 2426,
+  "to": 2439,
+  "after": "efce083",
+  "at": "04ace19",
+  "commits": [
+   {
+    "hash": "04ace19",
+    "changes": [
+     "Define left/right of DK Bongos"
+    ]
+   },
+   {
+    "hash": "184b0cf",
+    "changes": [
+     "Add Active Life Mat Controller support"
+    ]
+   },
+   {
+    "hash": "6283f8f",
+    "changes": [
+     "Add PAD_GetAnalogMode",
+     "Change order of SPECCallback function arguments"
+    ]
+   },
+   {
+    "hash": "ae09a84",
+    "changes": [
+     "Add Nintendo 64 Mouse support"
+    ]
+   },
+   {
+    "hash": "990ff92",
+    "changes": [
+     "Add PAD_{,Sub}StickDelta{X,Y}"
+    ]
+   },
+   {
+    "hash": "d21cb16",
+    "changes": [
+     "Add __{l,st}s{w,d}{i,x}",
+     "Fix upper 32-bit being picked from 64-bit variables",
+     "Minor optimizations"
+    ]
+   },
+   {
+    "hash": "c288109",
+    "changes": [
+     "Always avoid problem on negation"
+    ]
+   },
+   {
+    "hash": "8c65471",
+    "changes": [
+     "Correct character types",
+     "Fix CARD_CreateEntry"
+    ]
+   },
+   {
+    "hash": "ec77bba",
+    "changes": [
+     "Normalize some spacing"
+    ]
+   },
+   {
+    "hash": "0fc1251",
+    "changes": [
+     "Define bitmasks for all buttons normally available"
+    ]
+   },
+   {
+    "hash": "735078a",
+    "changes": [
+     "Reimplement cntlz{w,d} with builtins"
+    ]
+   },
+   {
+    "hash": "b689501",
+    "changes": [
+     "Add PAD_BarrelMic"
+    ]
+   },
+   {
+    "hash": "063770e",
+    "changes": [
+     "Add PADEX_BARREL_MIC"
+    ]
+   },
+   {
+    "hash": "c4a4f22",
+    "changes": [
+     "Support NTSC-N on GameCube"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-06",
+  "date": "2026-06-22",
+  "from": 2417,
+  "to": 2425,
+  "after": "e94ea92",
+  "at": "efce083",
+  "commits": [
+   {
+    "hash": "efce083",
+    "changes": [
+     "Force PADEX_TRIGGER_{L,R} when PAD_TRIGGER_{L,R} is pressed"
+    ]
+   },
+   {
+    "hash": "8658023",
+    "changes": [
+     "Allow using TRIGGER_{L,R,Z} and BUTTON_{L,R,Z} interchangeably"
+    ]
+   },
+   {
+    "hash": "8ec50d7",
+    "changes": [
+     "Add extended PAD buttons"
+    ]
+   },
+   {
+    "hash": "649cfc2",
+    "changes": [
+     "Minimize input latency of N64 controllers"
+    ]
+   },
+   {
+    "hash": "633492f",
+    "changes": [
+     "Return to loader when console initialization fails"
+    ]
+   },
+   {
+    "hash": "0c01b6e",
+    "changes": [
+     "Call PAD_Init in PAD_ScanPads",
+     "Unregister reset function in WPAD_Shutdown"
+    ]
+   },
+   {
+    "hash": "69ea171",
+    "changes": [
+     "Add Logitech Speed Force support"
+    ]
+   },
+   {
+    "hash": "0edf6ca",
+    "changes": [
+     "Address stranded MEM1 free space problem"
+    ]
+   },
+   {
+    "hash": "1150385",
+    "changes": [
+     "dlrealloc_in_place -> realloc_in_place"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-05",
+  "date": "2026-05-30",
+  "from": 2401,
+  "to": 2416,
+  "after": "2dcd178",
+  "at": "e94ea92",
+  "commits": [
+   {
+    "hash": "e94ea92",
+    "changes": [
+     "Miscellaneous PAD/SI fixes"
+    ]
+   },
+   {
+    "hash": "a8d6a6e",
+    "changes": [
+     "Add GX_Fast{Begin,CallDispList}"
+    ]
+   },
+   {
+    "hash": "d1d799d",
+    "changes": [
+     "Use controller specification from loader"
+    ]
+   },
+   {
+    "hash": "260d8ea",
+    "changes": [
+     "Export version info for real"
+    ]
+   },
+   {
+    "hash": "eec19fb",
+    "changes": [
+     "Add VIDEO_{Disable,Enable}PositionInterrupt"
+    ]
+   },
+   {
+    "hash": "e56f442",
+    "changes": [
+     "Fix function declarations"
+    ]
+   },
+   {
+    "hash": "c7dc6e3",
+    "changes": [
+     "Handle busy state specially"
+    ]
+   },
+   {
+    "hash": "34ba7f5",
+    "changes": [
+     "Add basic Nintendo 64 Controller support"
+    ]
+   },
+   {
+    "hash": "7e7ea81",
+    "changes": [
+     "Avoid problem on negation"
+    ]
+   },
+   {
+    "hash": "e699834",
+    "changes": [
+     "Add SYS_{Get,Set}TAUCalibration"
+    ]
+   },
+   {
+    "hash": "004e6b3",
+    "changes": [
+     "Define THRM1-3 bits"
+    ]
+   },
+   {
+    "hash": "aa2d280",
+    "changes": [
+     "Define remaining MSR bits",
+     "Related cleanup"
+    ]
+   },
+   {
+    "hash": "6fe9ee8",
+    "changes": [
+     "Fix warning with GCC 16"
+    ]
+   },
+   {
+    "hash": "c8710a6",
+    "changes": [
+     "Trap on heap corruption",
+     "Optimize compute_tree_index"
+    ]
+   },
+   {
+    "hash": "15970cd",
+    "changes": [
+     "Add mspace_str{,n}dup"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-04",
+  "date": "2026-04-27",
+  "from": 2391,
+  "to": 2400,
+  "after": "23b9817",
+  "at": "2dcd178",
+  "commits": [
+   {
+    "hash": "e6ba03e",
+    "changes": [
+     "Guess block size based on sector size"
+    ]
+   },
+   {
+    "hash": "82ff7fd",
+    "changes": [
+     "Optimize errno access"
+    ]
+   },
+   {
+    "hash": "1b005d8",
+    "changes": [
+     "Replace malloc implementation",
+     "Enable malloc to be overridden"
+    ]
+   },
+   {
+    "hash": "444293a",
+    "changes": [
+     "Save preferred render mode"
+    ]
+   },
+   {
+    "hash": "9128135",
+    "changes": [
+     "Address some issues with the initial GX state"
+    ]
+   },
+   {
+    "hash": "b1325b1",
+    "changes": [
+     "Update OpenBSD component of libwiikeyboard"
+    ]
+   },
+   {
+    "hash": "3b43d8a",
+    "changes": [
+     "Improve USB storage performance"
+    ]
+   },
+   {
+    "hash": "d6ac6bf",
+    "changes": [
+     "Fix issues with CBW length"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-03",
+  "date": "2026-03-30",
+  "from": 2382,
+  "to": 2390,
+  "after": "2537115",
+  "at": "23b9817",
+  "commits": [
+   {
+    "hash": "23b9817",
+    "changes": [
+     "Enable priority inheritance for mutexes"
+    ]
+   },
+   {
+    "hash": "7a72c55",
+    "changes": [
+     "Enable manual workflow runs"
+    ]
+   },
+   {
+    "hash": "88a593d",
+    "changes": [
+     "Install helper scripts"
+    ]
+   },
+   {
+    "hash": "bff05c5",
+    "changes": [
+     "Add missing quaternion functions"
+    ]
+   },
+   {
+    "hash": "8050ac3",
+    "changes": [
+     "Change preferred domain"
+    ]
+   },
+   {
+    "hash": "482a3df",
+    "changes": [
+     "Checkout submodules"
+    ]
+   },
+   {
+    "hash": "e15cc0d",
+    "changes": [
+     "Expand DISC_INTERFACE for future uses"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-02",
+  "date": "2026-02-27",
+  "from": 2364,
+  "to": 2381,
+  "after": "7b6a943",
+  "at": "2537115",
+  "commits": [
+   {
+    "hash": "2537115",
+    "changes": [
+     "Fix spinning up an empty disc drive"
+    ]
+   },
+   {
+    "hash": "bd81999",
+    "changes": [
+     "Create CONTRIBUTING.md"
+    ]
+   },
+   {
+    "hash": "04f178a",
+    "changes": [
+     "Deobfuscate comparisons"
+    ]
+   },
+   {
+    "hash": "725a9f4",
+    "changes": [
+     "Consolidate malloc lock implementation"
+    ]
+   },
+   {
+    "hash": "7363966",
+    "changes": [
+     "Simplify management of Newlib reent"
+    ]
+   },
+   {
+    "hash": "d7e50ee",
+    "changes": [
+     "Remove need for saving/restoring registers in system call"
+    ]
+   },
+   {
+    "hash": "fabfb9d",
+    "changes": [
+     "Update nanoprintf to 0.5.6"
+    ]
+   },
+   {
+    "hash": "71af983",
+    "changes": [
+     "Remove f{,try,un}lockfile implementation"
+    ]
+   },
+   {
+    "hash": "20f4d34",
+    "changes": [
+     "Slow down get device ID command"
+    ]
+   },
+   {
+    "hash": "e608051",
+    "changes": [
+     "Clear atomic reservation on context switch"
+    ]
+   },
+   {
+    "hash": "f686648",
+    "changes": [
+     "Add EXI speed getters for WIZnet"
+    ]
+   },
+   {
+    "hash": "0ee5455",
+    "changes": [
+     "Implement EXI speed negotiation for W5500"
+    ]
+   },
+   {
+    "hash": "c485d51",
+    "changes": [
+     "Implement EXI speed negotiation for W6X00"
+    ]
+   },
+   {
+    "hash": "b1fbd5b",
+    "changes": [
+     "Fix memory protection interrupt masking",
+     "Minor optimizations and clean up"
+    ]
+   },
+   {
+    "hash": "afb9f60",
+    "changes": [
+     "That dead beef was load bearing"
+    ]
+   },
+   {
+    "hash": "2c882f8",
+    "changes": [
+     "Add SYS_MainLoop() for automatically managing power/reset buttons"
+    ]
+   },
+   {
+    "hash": "e07d11d",
+    "changes": [
+     "Add SYS_GetFontWidth"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2026-01",
+  "date": "2026-01-31",
+  "from": 2343,
+  "to": 2363,
+  "after": "ca9d206",
+  "at": "7b6a943",
+  "commits": [
+   {
+    "hash": "7b6a943",
+    "changes": [
+     "Move back kernel heap for IPL",
+     "Minor optimizations"
+    ]
+   },
+   {
+    "hash": "bf8f851",
+    "changes": [
+     "Revert reduction for W5500"
+    ]
+   },
+   {
+    "hash": "16b0b34",
+    "changes": [
+     "USBKeyboard: free buffer memory when kbd alloc fails"
+    ]
+   },
+   {
+    "hash": "47dcdce",
+    "changes": [
+     "Implement threads"
+    ]
+   },
+   {
+    "hash": "3648b85",
+    "changes": [
+     "Move GX shadow registers to small data area"
+    ]
+   },
+   {
+    "hash": "907dc46",
+    "changes": [
+     "Implement condition variables"
+    ]
+   },
+   {
+    "hash": "2412986",
+    "changes": [
+     "Release package hold"
+    ]
+   },
+   {
+    "hash": "90258bd",
+    "changes": [
+     "Fix build with devkitPPC release 49"
+    ]
+   },
+   {
+    "hash": "c95a015",
+    "changes": [
+     "Hold back devkitPPC upgrade for now"
+    ]
+   },
+   {
+    "hash": "789670c",
+    "changes": [
+     "Align statically allocated stacks"
+    ]
+   },
+   {
+    "hash": "528849d",
+    "changes": [
+     "Backport inet_ntoa_r"
+    ]
+   },
+   {
+    "hash": "f6314da",
+    "changes": [
+     "Make LWP_{Resume,Suspend}Thread incremental",
+     "Add LWP_ContinueThread"
+    ]
+   },
+   {
+    "hash": "714500a",
+    "changes": [
+     "Add AR_FormatDisk"
+    ]
+   },
+   {
+    "hash": "e7c4c29",
+    "changes": [
+     "Add expansion ARAM disc interface",
+     "DISC_INTERFACE corrections"
+    ]
+   },
+   {
+    "hash": "a0a8dcc",
+    "changes": [
+     "Handle pre-boot FlipperMCE"
+    ]
+   },
+   {
+    "hash": "0f22fd0",
+    "changes": [
+     "Add VIDEO_GetAspectRatio"
+    ]
+   },
+   {
+    "hash": "0850b6b",
+    "changes": [
+     "Rewrite CAST API"
+    ]
+   },
+   {
+    "hash": "de0c9cf",
+    "changes": [
+     "Add DVD_CheckDisk",
+     "Fix race condition in __gcdvd_IsInserted"
+    ]
+   },
+   {
+    "hash": "00023c0",
+    "changes": [
+     "Limit read length on GC Loader"
+    ]
+   },
+   {
+    "hash": "47c6e0d",
+    "changes": [
+     "Happy New Year!"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-12",
+  "date": "2025-12-30",
+  "from": 2327,
+  "to": 2342,
+  "after": "9428035",
+  "at": "ca9d206",
+  "commits": [
+   {
+    "hash": "ca9d206",
+    "changes": [
+     "Move kernel heap to top of memory"
+    ]
+   },
+   {
+    "hash": "fe36e31",
+    "changes": [
+     "Use existing framebuffer"
+    ]
+   },
+   {
+    "hash": "68d0008",
+    "changes": [
+     "Add SYS_VirtualTo{Cached,Uncached}",
+     "Enforce uncached memory for console"
+    ]
+   },
+   {
+    "hash": "4f48e2a",
+    "changes": [
+     "Define TB_SECSPERHR"
+    ]
+   },
+   {
+    "hash": "771f030",
+    "changes": [
+     "Replace __AICallbackStackSwitch with SYS_SwitchFiber"
+    ]
+   },
+   {
+    "hash": "c624e63",
+    "changes": [
+     "Rename SYS_SwitchFiber to SYS_SwitchFiberEx",
+     "Add SYS_SwitchFiber"
+    ]
+   },
+   {
+    "hash": "8b68871",
+    "changes": [
+     "Add LWP_GetThreadStackSize",
+     "Remove unnecessary stack alignment padding"
+    ]
+   },
+   {
+    "hash": "9de6cf2",
+    "changes": [
+     "Use USB Gecko configuration from loader"
+    ]
+   },
+   {
+    "hash": "c746075",
+    "changes": [
+     "Reduce EXI speed for WIZnet in Serial Port 1"
+    ]
+   },
+   {
+    "hash": "7ed025e",
+    "changes": [
+     "Add EXI_{Select,Deselect}Ex"
+    ]
+   },
+   {
+    "hash": "1d75bd5",
+    "changes": [
+     "Update OpenBSD component of libwiikeyboard"
+    ]
+   },
+   {
+    "hash": "5b78972",
+    "changes": [
+     "Add PKGBUILD"
+    ]
+   },
+   {
+    "hash": "0676569",
+    "changes": [
+     "Add PAD_CHAN_BIT"
+    ]
+   },
+   {
+    "hash": "6e91726",
+    "changes": [
+     "Offset Nunchuk cal_g by cal_zero (#239)"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-11",
+  "date": "2025-11-28",
+  "from": 2311,
+  "to": 2326,
+  "after": "b81d6f1",
+  "at": "9428035",
+  "commits": [
+   {
+    "hash": "9428035",
+    "changes": [
+     "Send status request after command fails so Wiimote continues communications (#237)"
+    ]
+   },
+   {
+    "hash": "f3530c2",
+    "changes": [
+     "Switch to -msdata=sysv to prepare for TLS support",
+     "Correct minimum stack frame size"
+    ]
+   },
+   {
+    "hash": "92954ff",
+    "changes": [
+     "Fix EXI_Sync on Wii U"
+    ]
+   },
+   {
+    "hash": "f10405c",
+    "changes": [
+     "Add extern C for get_io_gcsd{a,b,2}"
+    ]
+   },
+   {
+    "hash": "014126a",
+    "changes": [
+     "Add VIDEO_WaitForRetrace"
+    ]
+   },
+   {
+    "hash": "0857850",
+    "changes": [
+     "Add VIDEO_WaitForFlush"
+    ]
+   },
+   {
+    "hash": "ff531f1",
+    "changes": [
+     "Add MMCE_IsAttached"
+    ]
+   },
+   {
+    "hash": "47cea34",
+    "changes": [
+     "Use a memory mirror to work around Dolphin emulation inaccuracies"
+    ]
+   },
+   {
+    "hash": "e6b76fe",
+    "changes": [
+     "Set breakpoint on stack base"
+    ]
+   },
+   {
+    "hash": "4737c21",
+    "changes": [
+     "Avoid conflict with register macros",
+     "Consistency fixes"
+    ]
+   },
+   {
+    "hash": "3ab426e",
+    "changes": [
+     "Apply workaround for Wii command processor bug"
+    ]
+   },
+   {
+    "hash": "26c0ed8",
+    "changes": [
+     "Attempt to detect SD card in sending-data state",
+     "Fix misdetection of USB Gecko"
+    ]
+   },
+   {
+    "hash": "668ad1a",
+    "changes": [
+     "Refactor version check"
+    ]
+   },
+   {
+    "hash": "3861d55",
+    "changes": [
+     "Handle bogus protocol version used by MemCard PRO GC HW2"
+    ]
+   },
+   {
+    "hash": "16ca9d8",
+    "changes": [
+     "Fill tz_minuteswest and tz_dsttime"
+    ]
+   },
+   {
+    "hash": "37cdbcd",
+    "changes": [
+     "Avoid installing docs and examples packages",
+     "Use our own container"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-10",
+  "date": "2025-10-28",
+  "from": 2293,
+  "to": 2310,
+  "after": "8f6f6ad",
+  "at": "b81d6f1",
+  "commits": [
+   {
+    "hash": "b81d6f1",
+    "changes": [
+     "Implement SYS_STDIO_Report for compatibility"
+    ]
+   },
+   {
+    "hash": "4c08eaa",
+    "changes": [
+     "Add MMCE_GetDiskID"
+    ]
+   },
+   {
+    "hash": "97fd77b",
+    "changes": [
+     "Add get_io_gcsd{a,b,2}"
+    ]
+   },
+   {
+    "hash": "70ad718",
+    "changes": [
+     "Wait for MMCE to reattach"
+    ]
+   },
+   {
+    "hash": "15a51dc",
+    "changes": [
+     "Expand on ProbeEx"
+    ]
+   },
+   {
+    "hash": "8b2c014",
+    "changes": [
+     "Wait for write completion interrupt"
+    ]
+   },
+   {
+    "hash": "8ce436e",
+    "changes": [
+     "Handle bogus protocol version used by FlipperMCE 1.0.0"
+    ]
+   },
+   {
+    "hash": "f000c11",
+    "changes": [
+     "Fix truncation check"
+    ]
+   },
+   {
+    "hash": "98cd162",
+    "changes": [
+     "Add MMCE support"
+    ]
+   },
+   {
+    "hash": "c0b202e",
+    "changes": [
+     "Clean up install-headers mess"
+    ]
+   },
+   {
+    "hash": "0dfd463",
+    "changes": [
+     "remove obsolete dist target"
+    ]
+   },
+   {
+    "hash": "96fbe02",
+    "changes": [
+     "Fix pacman cache clear"
+    ]
+   },
+   {
+    "hash": "8401067",
+    "changes": [
+     "Add Dockerfile"
+    ]
+   },
+   {
+    "hash": "c62bae0",
+    "changes": [
+     "Restructure install"
+    ]
+   },
+   {
+    "hash": "d327914",
+    "changes": [
+     "Fix controller hotplug in exception handler"
+    ]
+   },
+   {
+    "hash": "7351ad3",
+    "changes": [
+     "Call transfer complete callback in SI_Sync",
+     "Minor cleanup"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-09",
+  "date": "2025-09-20",
+  "from": 2284,
+  "to": 2292,
+  "after": "e20257f",
+  "at": "8f6f6ad",
+  "commits": [
+   {
+    "hash": "8f6f6ad",
+    "changes": [
+     "Set correct parameters for a 4:3/16:9 picture when copying GXRModeObj"
+    ]
+   },
+   {
+    "hash": "94964d2",
+    "changes": [
+     "Add VIDEO_GetRetraceRate"
+    ]
+   },
+   {
+    "hash": "1ca7d78",
+    "changes": [
+     "Add usb_check{recv,send}"
+    ]
+   },
+   {
+    "hash": "e1d3f33",
+    "changes": [
+     "Add more aliases"
+    ]
+   },
+   {
+    "hash": "fcd4ec4",
+    "changes": [
+     "define GX_TEXMAPNULL as GX_TEXMAP_NULL (#233)"
+    ]
+   },
+   {
+    "hash": "ce64ca4",
+    "changes": [
+     "Enable GX fixes on GameCube that aren't actually for Wii"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-08",
+  "date": "2025-08-28",
+  "from": 2268,
+  "to": 2283,
+  "after": "edf3b58",
+  "at": "e20257f",
+  "commits": [
+   {
+    "hash": "e20257f",
+    "changes": [
+     "Missed spacing"
+    ]
+   },
+   {
+    "hash": "b6d869c",
+    "changes": [
+     "exception: improve message a bit"
+    ]
+   },
+   {
+    "hash": "8432a8f",
+    "changes": [
+     "exception: show message to reload system"
+    ]
+   },
+   {
+    "hash": "6e635fe",
+    "changes": [
+     "Return VI_FRAME for VI_XFBMODE_PSF"
+    ]
+   },
+   {
+    "hash": "e54c434",
+    "changes": [
+     "Improve field rendering"
+    ]
+   },
+   {
+    "hash": "01c1f23",
+    "changes": [
+     "Apply pixel center fix by default"
+    ]
+   },
+   {
+    "hash": "07db0bb",
+    "changes": [
+     "Avoid spinning up or hanging on a missing disc drive"
+    ]
+   },
+   {
+    "hash": "7d5b8cf",
+    "changes": [
+     "Keep fan spinning when shutting down to idle on older Hollywood"
+    ]
+   },
+   {
+    "hash": "5e066ea",
+    "changes": [
+     "Detach after unlock"
+    ]
+   },
+   {
+    "hash": "6e0bc41",
+    "changes": [
+     "Fix overqueuing in EXI_GetID"
+    ]
+   },
+   {
+    "hash": "9275be0",
+    "changes": [
+     "Remove restriction acquiring lock for device twice"
+    ]
+   },
+   {
+    "hash": "66f5b10",
+    "changes": [
+     "Refactor similar functions into EXI_LockEx"
+    ]
+   },
+   {
+    "hash": "657e769",
+    "changes": [
+     "Add CARD_GetMemSize"
+    ]
+   },
+   {
+    "hash": "aed8b0f",
+    "changes": [
+     "Fix EXI EXT interrupt handler",
+     "Deobfuscate divisions"
+    ]
+   },
+   {
+    "hash": "9985319",
+    "changes": [
+     "Fix __exi_probe and EXI_Detach"
+    ]
+   },
+   {
+    "hash": "ad04800",
+    "changes": [
+     "Define SYS_BOOT_{DEVELOPMENT,PRODUCTION}",
+     "Define CONF_REGION_ALL"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-07",
+  "date": "2025-07-17",
+  "from": 2263,
+  "to": 2267,
+  "after": "e83aa96",
+  "at": "edf3b58",
+  "commits": [
+   {
+    "hash": "edf3b58",
+    "changes": [
+     "Fix order of operations"
+    ]
+   },
+   {
+    "hash": "39a4bba",
+    "changes": [
+     "Define AI_SAMPLERATE_96KHZ for GameCube"
+    ]
+   },
+   {
+    "hash": "cafb350",
+    "changes": [
+     "Clean up audio subsystem"
+    ]
+   },
+   {
+    "hash": "cb53466",
+    "changes": [
+     "Fix meaning of SYS_RESTART and SYS_HOTRESET",
+     "Support SYS_RETURNTOMENU on GameCube for compatibility"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-06",
+  "date": "2025-06-28",
+  "from": 2239,
+  "to": 2262,
+  "after": "c6233a5",
+  "at": "e83aa96",
+  "commits": [
+   {
+    "hash": "e83aa96",
+    "changes": [
+     "Fix receiving broadcast packets with Broadband Adapter"
+    ]
+   },
+   {
+    "hash": "5df00af",
+    "changes": [
+     "Ignore RTC time when disconnected"
+    ]
+   },
+   {
+    "hash": "fae92cf",
+    "changes": [
+     "Ignore counter bias if time zone information is available"
+    ]
+   },
+   {
+    "hash": "d3e4364",
+    "changes": [
+     "Define LWP_PRIO_TIME_CRITICAL",
+     "Prevent using LWP_PRIO_IDLE",
+     "Reverse priority 128-255"
+    ]
+   },
+   {
+    "hash": "bcbc718",
+    "changes": [
+     "Define LWP_PRIO_LOWEST"
+    ]
+   },
+   {
+    "hash": "6a56933",
+    "changes": [
+     "Update budget algorithm when changing priority",
+     "Return and change real priority",
+     "Fix LWP_Reschedule"
+    ]
+   },
+   {
+    "hash": "c6b82fa",
+    "changes": [
+     "Add missing includes",
+     "Fix typos"
+    ]
+   },
+   {
+    "hash": "cea0fc7",
+    "changes": [
+     "Fix FPU usage within interrupt handlers"
+    ]
+   },
+   {
+    "hash": "0705aa4",
+    "changes": [
+     "Return correct error number when time has already elapsed"
+    ]
+   },
+   {
+    "hash": "a59469e",
+    "changes": [
+     "Add LWP_{Timed,Try}JoinThread"
+    ]
+   },
+   {
+    "hash": "37e9ae9",
+    "changes": [
+     "Fix semaphore overflow"
+    ]
+   },
+   {
+    "hash": "81cbeee",
+    "changes": [
+     "Add LWP_DetachThread"
+    ]
+   },
+   {
+    "hash": "d796fc7",
+    "changes": [
+     "Fix joining with thread that has already exited"
+    ]
+   },
+   {
+    "hash": "bf28c85",
+    "changes": [
+     "Update OpenBSD component of libwiikeyboard"
+    ]
+   },
+   {
+    "hash": "8c501ce",
+    "changes": [
+     "Add LWP_ExitThread"
+    ]
+   },
+   {
+    "hash": "f2c7188",
+    "changes": [
+     "Fix mismatched Doxygen function declarations",
+     "Fix garbage caused by function attributes"
+    ]
+   },
+   {
+    "hash": "981ed1c",
+    "changes": [
+     "Consistently return error numbers",
+     "Return old thread priority"
+    ]
+   },
+   {
+    "hash": "546f150",
+    "changes": [
+     "Handle negative time values"
+    ]
+   },
+   {
+    "hash": "3588a9b",
+    "changes": [
+     "cache: remove unused cache function"
+    ]
+   },
+   {
+    "hash": "70f80d8",
+    "changes": [
+     "es: don't init isfs if it wasn't init yet"
+    ]
+   },
+   {
+    "hash": "dbbfa58",
+    "changes": [
+     "es: reset ISFS when calling ES_SetUID"
+    ]
+   },
+   {
+    "hash": "4887481",
+    "changes": [
+     "Change workaround"
+    ]
+   },
+   {
+    "hash": "4d32cb0",
+    "changes": [
+     "Apply another workaround for old loaders",
+     "Fix arena1override example"
+    ]
+   },
+   {
+    "hash": "a69e7b7",
+    "changes": [
+     "Partially handle negative/invalid time values",
+     "Clarify that time is actually relative"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-05",
+  "date": "2025-05-25",
+  "from": 2214,
+  "to": 2238,
+  "after": "520c3d9",
+  "at": "c6233a5",
+  "commits": [
+   {
+    "hash": "c6233a5",
+    "changes": [
+     "Add W6300 device driver"
+    ]
+   },
+   {
+    "hash": "fd5410c",
+    "changes": [
+     "Fix build with devkitPPC release 47"
+    ]
+   },
+   {
+    "hash": "87d995e",
+    "changes": [
+     "Add SYS_GetBusFrequency",
+     "Add SYS_GetFlipperRevision"
+    ]
+   },
+   {
+    "hash": "c06efe3",
+    "changes": [
+     "Add SYS_GetCoreFrequency",
+     "Fix ticks_to_cycles"
+    ]
+   },
+   {
+    "hash": "03757c9",
+    "changes": [
+     "gx: make GX_SetTevIndTile() more readable"
+    ]
+   },
+   {
+    "hash": "cdbdcdc",
+    "changes": [
+     "gx: get rid of some magic numbers"
+    ]
+   },
+   {
+    "hash": "9952708",
+    "changes": [
+     "Apply some appropriate function attributes"
+    ]
+   },
+   {
+    "hash": "1eab35e",
+    "changes": [
+     "Remove register keyword from most function declarations"
+    ]
+   },
+   {
+    "hash": "c93feb0",
+    "changes": [
+     "Add SYS_Report{,v}",
+     "Add SYS_EnableGecko"
+    ]
+   },
+   {
+    "hash": "72b0615",
+    "changes": [
+     "Implement f{,try,un}lockfile",
+     "Drop UART write if it would block"
+    ]
+   },
+   {
+    "hash": "31b16ad",
+    "changes": [
+     "Return sensible error codes for mutexes"
+    ]
+   },
+   {
+    "hash": "820765e",
+    "changes": [
+     "Prevent deadlocks in interrupt handlers"
+    ]
+   },
+   {
+    "hash": "7c2f47a",
+    "changes": [
+     "Fix build in non-bash shell"
+    ]
+   },
+   {
+    "hash": "e10aecd",
+    "changes": [
+     "Put RTEMS license into rtems_license.txt"
+    ]
+   },
+   {
+    "hash": "45c6bff",
+    "changes": [
+     "Remove dead header"
+    ]
+   },
+   {
+    "hash": "3ae9514",
+    "changes": [
+     "Invalidate memory allocated for framebuffer",
+     "Ensure we're clearing uncached memory"
+    ]
+   },
+   {
+    "hash": "d4d990c",
+    "changes": [
+     "Split alarm functions into system_alarm.c"
+    ]
+   },
+   {
+    "hash": "cbd139d",
+    "changes": [
+     "Add TVPal576IntScale and TVPal576ProgSoftScale",
+     "Fix inconsistent spacing"
+    ]
+   },
+   {
+    "hash": "06c1d11",
+    "changes": [
+     "Implement progressive segmented frame"
+    ]
+   },
+   {
+    "hash": "2f15d85",
+    "changes": [
+     "Fix clearing funny-sized framebuffers"
+    ]
+   },
+   {
+    "hash": "ef10320",
+    "changes": [
+     "Support GameCube Microphone"
+    ]
+   },
+   {
+    "hash": "b5231b4",
+    "changes": [
+     "Fix erroneous comments"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-04",
+  "date": "2025-04-30",
+  "from": 2208,
+  "to": 2213,
+  "after": "efc1744",
+  "at": "520c3d9",
+  "commits": [
+   {
+    "hash": "520c3d9",
+    "changes": [
+     "Replace kprintf implementation with nanoprintf"
+    ]
+   },
+   {
+    "hash": "f35fe86",
+    "changes": [
+     "Install more new packages for CI"
+    ]
+   },
+   {
+    "hash": "b204695",
+    "changes": [
+     "Fix __VIInit error with VI_EURGB60"
+    ]
+   },
+   {
+    "hash": "a7a4456",
+    "changes": [
+     "Take memory protection boundary into account"
+    ]
+   },
+   {
+    "hash": "a417133",
+    "changes": [
+     "Add option to rumble controllers on unhandled exception",
+     "Read all controllers",
+     "Stop beeping again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-03",
+  "date": "2025-03-30",
+  "from": 2201,
+  "to": 2207,
+  "after": "d77d358",
+  "at": "efc1744",
+  "commits": [
+   {
+    "hash": "efc1744",
+    "changes": [
+     "Revert \"Stop beeping\""
+    ]
+   },
+   {
+    "hash": "e15c304",
+    "changes": [
+     "Stop beeping"
+    ]
+   },
+   {
+    "hash": "d24484b",
+    "changes": [
+     "Add VIDEO_GetFrameBufferPan",
+     "Fix exception screen with unusual video configurations",
+     "Constify"
+    ]
+   },
+   {
+    "hash": "606a7c5",
+    "changes": [
+     "Enable passing of environment variables"
+    ]
+   },
+   {
+    "hash": "b6d0caa",
+    "changes": [
+     "Always clear BSS sections",
+     "Use Newlib memset"
+    ]
+   },
+   {
+    "hash": "c829335",
+    "changes": [
+     "Add SYS_SetFontEncoding",
+     "Use original TV format"
+    ]
+   },
+   {
+    "hash": "d42d96a",
+    "changes": [
+     "Increase timeout for first command after reset"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-02",
+  "date": "2025-02-26",
+  "from": 2185,
+  "to": 2200,
+  "after": "1ad0be3",
+  "at": "d77d358",
+  "commits": [
+   {
+    "hash": "d77d358",
+    "changes": [
+     "Add PAD_GetOrigin",
+     "Truncate origin for analog mode 0"
+    ]
+   },
+   {
+    "hash": "b12728e",
+    "changes": [
+     "Assign syssramex.__padding1 to DVD device code"
+    ]
+   },
+   {
+    "hash": "467ebc9",
+    "changes": [
+     "Put low-level DVD functions in a public header"
+    ]
+   },
+   {
+    "hash": "a875a8d",
+    "changes": [
+     "Enable reading ARAM size before initialization"
+    ]
+   },
+   {
+    "hash": "292b02b",
+    "changes": [
+     "Fix interrupt mask in __IOS_LaunchNewIOS"
+    ]
+   },
+   {
+    "hash": "d59f564",
+    "changes": [
+     "Enable recovering from a DVD fatal error"
+    ]
+   },
+   {
+    "hash": "77572fa",
+    "changes": [
+     "Redo DVD reset logic"
+    ]
+   },
+   {
+    "hash": "2812f9e",
+    "changes": [
+     "Allow setting a new ARAM block array"
+    ]
+   },
+   {
+    "hash": "b397d95",
+    "changes": [
+     "Apply workaround for old loaders",
+     "Add IPC buffer fallback just in case"
+    ]
+   },
+   {
+    "hash": "75b2420",
+    "changes": [
+     "Setup proper memory protection"
+    ]
+   },
+   {
+    "hash": "a15a612",
+    "changes": [
+     "Use device code to determine console type on Wii",
+     "Fix unintended fallthrough switch statement"
+    ]
+   },
+   {
+    "hash": "d494f02",
+    "changes": [
+     "Add SYS_GetConsoleType",
+     "Guard InitializeUART behind development hardware"
+    ]
+   },
+   {
+    "hash": "0c34f60",
+    "changes": [
+     "Add SYS_Get{Physical,Simulated}Mem{,1,2}Size",
+     "Rename SYS_AllocArena{1,2}Mem{Lo,Hi} to SYS_AllocArenaMem{1,2}{Lo,Hi}"
+    ]
+   },
+   {
+    "hash": "addf031",
+    "changes": [
+     "Initial support for variable memory layout"
+    ]
+   },
+   {
+    "hash": "c960155",
+    "changes": [
+     "network: implement net_select() for the Wii (#192)"
+    ]
+   },
+   {
+    "hash": "91308d5",
+    "changes": [
+     "Add alignment argument",
+     "Loosen alignment requirements"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2025-01",
+  "date": "2025-01-28",
+  "from": 2176,
+  "to": 2184,
+  "after": "b29feb6",
+  "at": "1ad0be3",
+  "commits": [
+   {
+    "hash": "1ad0be3",
+    "changes": [
+     "Stabilize 32MHz operation for certain SD card/adapter combinations"
+    ]
+   },
+   {
+    "hash": "b274b4e",
+    "changes": [
+     "Enable ARM64 CI"
+    ]
+   },
+   {
+    "hash": "228e2b4",
+    "changes": [
+     "Yield thread instead of sleeping"
+    ]
+   },
+   {
+    "hash": "5ebc34b",
+    "changes": [
+     "Fix c_guMtxQuat",
+     "Add missing macros",
+     "Commit missed assembly changes"
+    ]
+   },
+   {
+    "hash": "ee3e2e0",
+    "changes": [
+     "Update workflow"
+    ]
+   },
+   {
+    "hash": "fdb6900",
+    "changes": [
+     "Fix typo",
+     "Remove spurious whitespace",
+     "Silence warning",
+     "Make numberOfSectors indeterminate for CSD Version 4.0"
+    ]
+   },
+   {
+    "hash": "9034d1b",
+    "changes": [
+     "Do the same with the SD Gecko on the Wii"
+    ]
+   },
+   {
+    "hash": "329b800",
+    "changes": [
+     "Enable high-speed mode on Wii SD card"
+    ]
+   },
+   {
+    "hash": "f39a23e",
+    "changes": [
+     "Export _LIBOGC2_REVISION_",
+     "Use local commit date as build date"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-12",
+  "date": "2024-12-27",
+  "from": 2165,
+  "to": 2175,
+  "after": "57a8a22",
+  "at": "b29feb6",
+  "commits": [
+   {
+    "hash": "b29feb6",
+    "changes": [
+     "Reduce video glitches on power up"
+    ]
+   },
+   {
+    "hash": "35b65da",
+    "changes": [
+     "Fix compatibility with pre-2.00 microSD cards",
+     "Continue refactoring"
+    ]
+   },
+   {
+    "hash": "9709be2",
+    "changes": [
+     "Implement open-ended read optimization"
+    ]
+   },
+   {
+    "hash": "2554608",
+    "changes": [
+     "Add macros for parsing SD status"
+    ]
+   },
+   {
+    "hash": "79781bc",
+    "changes": [
+     "Avoid changing buffering mode of stdout/err"
+    ]
+   },
+   {
+    "hash": "0443708",
+    "changes": [
+     "Add additional sanity checks"
+    ]
+   },
+   {
+    "hash": "dabace0",
+    "changes": [
+     "Handle permanent/temporary write protection fields"
+    ]
+   },
+   {
+    "hash": "0a87252",
+    "changes": [
+     "Fill numberOfSectors for Wii SD card"
+    ]
+   },
+   {
+    "hash": "222d0de",
+    "changes": [
+     "Add additional macros for parsing CID"
+    ]
+   },
+   {
+    "hash": "e38a505",
+    "changes": [
+     "Fill numberOfSectors for SD Gecko"
+    ]
+   },
+   {
+    "hash": "d72aa1f",
+    "changes": [
+     "Refactor SD Gecko disc interface"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-11",
+  "date": "2024-11-30",
+  "from": 2140,
+  "to": 2164,
+  "after": "7b08623",
+  "at": "57a8a22",
+  "commits": [
+   {
+    "hash": "57a8a22",
+    "changes": [
+     "Fix read/write error handling",
+     "Use more appropriate error codes",
+     "Remove some redundant code"
+    ]
+   },
+   {
+    "hash": "d73456b",
+    "changes": [
+     "Make CI build libdvm instead of libfat"
+    ]
+   },
+   {
+    "hash": "5af928a",
+    "changes": [
+     "Update Doxyfile"
+    ]
+   },
+   {
+    "hash": "837eba0",
+    "changes": [
+     "Define output of EXI immediate read",
+     "This also works around Dolphin emulation inaccuracies"
+    ]
+   },
+   {
+    "hash": "45717c8",
+    "changes": [
+     "Help reduce binary size for gekkoboot"
+    ]
+   },
+   {
+    "hash": "5f83896",
+    "changes": [
+     "DISC_INTERFACE corrections"
+    ]
+   },
+   {
+    "hash": "fec2c61",
+    "changes": [
+     "Avoid cross-deinitialization"
+    ]
+   },
+   {
+    "hash": "f659806",
+    "changes": [
+     "Pass ioType around in libiso9660",
+     "Reject unsupported sector sizes",
+     "Minor corrections"
+    ]
+   },
+   {
+    "hash": "93e6826",
+    "changes": [
+     "Avoid unnecessary re-initialization"
+    ]
+   },
+   {
+    "hash": "3048460",
+    "changes": [
+     "Return error when USB Gecko is removed"
+    ]
+   },
+   {
+    "hash": "a2b5fb1",
+    "changes": [
+     "Rewrite CON_EnableGecko",
+     "Add CON_EnableBarnacle"
+    ]
+   },
+   {
+    "hash": "57d7be8",
+    "changes": [
+     "Expose sector count and size through DISC_INTERFACE"
+    ]
+   },
+   {
+    "hash": "d964fc5",
+    "changes": [
+     "Minor GX documentation improvements (#182)"
+    ]
+   },
+   {
+    "hash": "3361c66",
+    "changes": [
+     "Make DISC_INTERFACE members externally const"
+    ]
+   },
+   {
+    "hash": "889653e",
+    "changes": [
+     "Fix build with devkitPPC release 46.1"
+    ]
+   },
+   {
+    "hash": "fefad32",
+    "changes": [
+     "Replace snd_set0{b,w} with memset"
+    ]
+   },
+   {
+    "hash": "a395ffa",
+    "changes": [
+     "Inline gettick"
+    ]
+   },
+   {
+    "hash": "f5ea194",
+    "changes": [
+     "Fix byte order of wiiuse buttons"
+    ]
+   },
+   {
+    "hash": "fdff5b7",
+    "changes": [
+     "Pass DISC_INTERFACE to interface"
+    ]
+   },
+   {
+    "hash": "70db9ee",
+    "changes": [
+     "Expose udelay"
+    ]
+   },
+   {
+    "hash": "f937160",
+    "changes": [
+     "Report read-only status of Wii SD card"
+    ]
+   },
+   {
+    "hash": "1db9939",
+    "changes": [
+     "Split lwp_watchdog.h into timesupp.h"
+    ]
+   },
+   {
+    "hash": "cc4a2cd",
+    "changes": [
+     "Insert next alarm period before callback"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-10",
+  "date": "2024-10-27",
+  "from": 2125,
+  "to": 2139,
+  "after": "b949287",
+  "at": "7b08623",
+  "commits": [
+   {
+    "hash": "7b08623",
+    "changes": [
+     "Enable 10BASE-Te for Qualcomm Atheros compatibility"
+    ]
+   },
+   {
+    "hash": "865786d",
+    "changes": [
+     "Fix tinysmb write error handling"
+    ]
+   },
+   {
+    "hash": "67200c9",
+    "changes": [
+     "Improve 10BASE-T operation"
+    ]
+   },
+   {
+    "hash": "5105d4a",
+    "changes": [
+     "Improve receive buffer handling"
+    ]
+   },
+   {
+    "hash": "0897b53",
+    "changes": [
+     "Improve transmit buffer utilization"
+    ]
+   },
+   {
+    "hash": "ed9814d",
+    "changes": [
+     "Enable queuing multiple packets on W5500 and W6100"
+    ]
+   },
+   {
+    "hash": "304b3f7",
+    "changes": [
+     "Fix LWP_SemGetValue",
+     "Style nits"
+    ]
+   },
+   {
+    "hash": "6837de6",
+    "changes": [
+     "Add MQ_Timed{Jam,Receive,Send}"
+    ]
+   },
+   {
+    "hash": "fe16296",
+    "changes": [
+     "Change type for compatibility"
+    ]
+   },
+   {
+    "hash": "5592639",
+    "changes": [
+     "Use cached device ID"
+    ]
+   },
+   {
+    "hash": "002a105",
+    "changes": [
+     "Add W6100 device driver"
+    ]
+   },
+   {
+    "hash": "0680460",
+    "changes": [
+     "Some SD cards only accept CMD59 in ready state",
+     "Remove redundant OR"
+    ]
+   },
+   {
+    "hash": "8487ea7",
+    "changes": [
+     "Add DVD_CancelAsync"
+    ]
+   },
+   {
+    "hash": "3d0b566",
+    "changes": [
+     "Enable CRC verification on SD card"
+    ]
+   },
+   {
+    "hash": "8b0f5c9",
+    "changes": [
+     "Speed up CRC calculation"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-09",
+  "date": "2024-09-26",
+  "from": 2120,
+  "to": 2124,
+  "after": "15f8f31",
+  "at": "b949287",
+  "commits": [
+   {
+    "hash": "b949287",
+    "changes": [
+     "Update link state in interrupt handler"
+    ]
+   },
+   {
+    "hash": "ed5ee1b",
+    "changes": [
+     "Add W5500 device driver"
+    ]
+   },
+   {
+    "hash": "70f6847",
+    "changes": [
+     "Avoid unpacking TPL data twice",
+     "Improve robustness somewhat"
+    ]
+   },
+   {
+    "hash": "7235293",
+    "changes": [
+     "Something about the definition of insanity"
+    ]
+   },
+   {
+    "hash": "9ec92b4",
+    "changes": [
+     "Install new packages for CI"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-08",
+  "date": "2024-08-27",
+  "from": 2109,
+  "to": 2119,
+  "after": "af14141",
+  "at": "15f8f31",
+  "commits": [
+   {
+    "hash": "15f8f31",
+    "changes": [
+     "Remove unnecessary usleep"
+    ]
+   },
+   {
+    "hash": "4c866d2",
+    "changes": [
+     "Suspend thread until DMA is complete"
+    ]
+   },
+   {
+    "hash": "3c4398f",
+    "changes": [
+     "Fix SD card compatibility regression"
+    ]
+   },
+   {
+    "hash": "a23a4ef",
+    "changes": [
+     "Use monotonic time for EXI probe"
+    ]
+   },
+   {
+    "hash": "1ed38ae",
+    "changes": [
+     "Fix GX_SetCopyClamp"
+    ]
+   },
+   {
+    "hash": "57e9de4",
+    "changes": [
+     "Add new clipping mode"
+    ]
+   },
+   {
+    "hash": "ecdb5be",
+    "changes": [
+     "Finish implementing GX performance counters"
+    ]
+   },
+   {
+    "hash": "6210d73",
+    "changes": [
+     "Only attempt finding multiplexed SD card if there's a device 0"
+    ]
+   },
+   {
+    "hash": "0f11e0e",
+    "changes": [
+     "Workaround for assembler bug"
+    ]
+   },
+   {
+    "hash": "d6670f3",
+    "changes": [
+     "Fix AESND voice leak"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-07",
+  "date": "2024-07-28",
+  "from": 2103,
+  "to": 2108,
+  "after": "f99423b",
+  "at": "af14141",
+  "commits": [
+   {
+    "hash": "af14141",
+    "changes": [
+     "Wait for EXI transfers to complete",
+     "Optimize EXI register accesses",
+     "Reset device ID of Serial Port 2 on probe reset"
+    ]
+   },
+   {
+    "hash": "e85444c",
+    "changes": [
+     "Clear cover interrupt"
+    ]
+   },
+   {
+    "hash": "d8ac318",
+    "changes": [
+     "Apply EXI_ImmEx liberally to save space"
+    ]
+   },
+   {
+    "hash": "0fe614b",
+    "changes": [
+     "Handle unaligned DMA in __read_rom"
+    ]
+   },
+   {
+    "hash": "1c1b837",
+    "changes": [
+     "Reorder functions"
+    ]
+   },
+   {
+    "hash": "692dc5a",
+    "changes": [
+     "Add DVD_{Read,Write}{Dma,Imm}{,Async}{,Prio}"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-06",
+  "date": "2024-06-26",
+  "from": 2093,
+  "to": 2102,
+  "after": "91d7801",
+  "at": "f99423b",
+  "commits": [
+   {
+    "hash": "f99423b",
+    "changes": [
+     "Make use of byteswap builtins"
+    ]
+   },
+   {
+    "hash": "8386940",
+    "changes": [
+     "Flatten EXI_ImmEx"
+    ]
+   },
+   {
+    "hash": "8c44496",
+    "changes": [
+     "Insert mask instead of using a branch"
+    ]
+   },
+   {
+    "hash": "bf67b31",
+    "changes": [
+     "Make use of lswx/stswx where applicable"
+    ]
+   },
+   {
+    "hash": "cb23a1c",
+    "changes": [
+     "Fix alpha side of GX_BLEND equation"
+    ]
+   },
+   {
+    "hash": "814c76b",
+    "changes": [
+     "gx: use correct constant name for PASSCLR operation (#176)"
+    ]
+   },
+   {
+    "hash": "c0a95d8",
+    "changes": [
+     "Retry until we read the same ID twice"
+    ]
+   },
+   {
+    "hash": "0e3b824",
+    "changes": [
+     "Try 32MHz operation first"
+    ]
+   },
+   {
+    "hash": "f6c0f66",
+    "changes": [
+     "Add sanity checks for transmission issues"
+    ]
+   },
+   {
+    "hash": "232a13d",
+    "changes": [
+     "Initial support for semi-passive SD card adapters"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-05",
+  "date": "2024-05-27",
+  "from": 2079,
+  "to": 2092,
+  "after": "7acb26e",
+  "at": "91d7801",
+  "commits": [
+   {
+    "hash": "91d7801",
+    "changes": [
+     "Set TCP window size to 2 MSS"
+    ]
+   },
+   {
+    "hash": "ac10f01",
+    "changes": [
+     "Reduce EXI speed"
+    ]
+   },
+   {
+    "hash": "92d4d35",
+    "changes": [
+     "Check for valid PHID"
+    ]
+   },
+   {
+    "hash": "fa05d20",
+    "changes": [
+     "Dynamically apply Serial Port 1 feature bit"
+    ]
+   },
+   {
+    "hash": "27e124f",
+    "changes": [
+     "Missed one line"
+    ]
+   },
+   {
+    "hash": "935bd73",
+    "changes": [
+     "Initial support for multiplexed SD cards"
+    ]
+   },
+   {
+    "hash": "8d2b894",
+    "changes": [
+     "Add LWP_GetThreadPriority"
+    ]
+   },
+   {
+    "hash": "a773671",
+    "changes": [
+     "Add DSP_CheckInit"
+    ]
+   },
+   {
+    "hash": "92f31ff",
+    "changes": [
+     "Return error when MAC address has an unexpected length"
+    ]
+   },
+   {
+    "hash": "f9b575c",
+    "changes": [
+     "Wait for link to be established"
+    ]
+   },
+   {
+    "hash": "76a2f80",
+    "changes": [
+     "Add LWP_ThreadTimedSleep"
+    ]
+   },
+   {
+    "hash": "6bed976",
+    "changes": [
+     "Check for errors during initialization"
+    ]
+   },
+   {
+    "hash": "9964446",
+    "changes": [
+     "Fix case inconsistency"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-04",
+  "date": "2024-04-24",
+  "from": 2075,
+  "to": 2078,
+  "after": "b87ee2c",
+  "at": "7acb26e",
+  "commits": [
+   {
+    "hash": "7acb26e",
+    "changes": [
+     "Add timeouts"
+    ]
+   },
+   {
+    "hash": "98f46a4",
+    "changes": [
+     "Keep track of link state"
+    ]
+   },
+   {
+    "hash": "0cb9652",
+    "changes": [
+     "Always call GX_InitTexObjLOD"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-03",
+  "date": "2024-03-28",
+  "from": 2069,
+  "to": 2074,
+  "after": "e70b5d1",
+  "at": "b87ee2c",
+  "commits": [
+   {
+    "hash": "b87ee2c",
+    "changes": [
+     "Support Serial Port 1 by popular demand"
+    ]
+   },
+   {
+    "hash": "affdf55",
+    "changes": [
+     "Fix I/O requests larger than 32 MiB"
+    ]
+   },
+   {
+    "hash": "f3fd106",
+    "changes": [
+     "libasnd: Fixed the swapped stereo problem (#170)"
+    ]
+   },
+   {
+    "hash": "b029110",
+    "changes": [
+     "Add SYS_IsDMAAddress",
+     "Check if buffer is eligible for DMA"
+    ]
+   },
+   {
+    "hash": "96fd4b8",
+    "changes": [
+     "Fixed setting cmdblk state incorrectly on cancels (#168)"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-02",
+  "date": "2024-02-25",
+  "from": 2058,
+  "to": 2068,
+  "after": "c76d40e",
+  "at": "e70b5d1",
+  "commits": [
+   {
+    "hash": "e70b5d1",
+    "changes": [
+     "Add GX_InitTlutObjData"
+    ]
+   },
+   {
+    "hash": "ae64694",
+    "changes": [
+     "addrlen must be 8"
+    ]
+   },
+   {
+    "hash": "5594682",
+    "changes": [
+     "implement net_getsockname on wii"
+    ]
+   },
+   {
+    "hash": "fc58e35",
+    "changes": [
+     "UART fixes"
+    ]
+   },
+   {
+    "hash": "52171d5",
+    "changes": [
+     "Fix directory entry name overflow in tinysmb"
+    ]
+   },
+   {
+    "hash": "a2c68e4",
+    "changes": [
+     "remove unneeded header"
+    ]
+   },
+   {
+    "hash": "6c699b9",
+    "changes": [
+     "Delete CNAME"
+    ]
+   },
+   {
+    "hash": "bcf897a",
+    "changes": [
+     "Fix hot reset in exception handler"
+    ]
+   },
+   {
+    "hash": "6df738e",
+    "changes": [
+     "Fix DI_ReadBCA"
+    ]
+   },
+   {
+    "hash": "81587f3",
+    "changes": [
+     "Allocate kernel heap from MEM2 if there isn't enough space in MEM1"
+    ]
+   },
+   {
+    "hash": "15ccc91",
+    "changes": [
+     "Refactor similar code"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2024-01",
+  "date": "2024-01-26",
+  "from": 2055,
+  "to": 2057,
+  "after": "b54f960",
+  "at": "c76d40e",
+  "commits": [
+   {
+    "hash": "c76d40e",
+    "changes": [
+     "Add SYS_AllocArenaMemHi"
+    ]
+   },
+   {
+    "hash": "9f934c0",
+    "changes": [
+     "Add missing cache function declarations"
+    ]
+   },
+   {
+    "hash": "3a02d44",
+    "changes": [
+     "Fix typo (#162)"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-12",
+  "date": "2023-12-20",
+  "from": 2049,
+  "to": 2054,
+  "after": "f99fef8",
+  "at": "b54f960",
+  "commits": [
+   {
+    "hash": "b54f960",
+    "changes": [
+     "Add remainder of streaming audio functions"
+    ]
+   },
+   {
+    "hash": "8df1e46",
+    "changes": [
+     "Fix libwiikeyboard with -Os"
+    ]
+   },
+   {
+    "hash": "3d52b23",
+    "changes": [
+     "Rename DVD_Read/SeekPrio to DVD_Read/SeekAbsPrio",
+     "Define DVD_Read/SeekAbs",
+     "Add magic number to disc ID structure"
+    ]
+   },
+   {
+    "hash": "02a4e72",
+    "changes": [
+     "Enable DVD DTK audio streaming"
+    ]
+   },
+   {
+    "hash": "cb331ce",
+    "changes": [
+     "Support both signature locations for Dolphin HLE"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-11",
+  "date": "2023-11-27",
+  "from": 2048,
+  "to": 2048,
+  "after": "c3f1bfb",
+  "at": "f99fef8",
+  "commits": [
+   {
+    "hash": "f99fef8",
+    "changes": [
+     "Wait for EXI probe timer"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-10",
+  "date": "2023-10-21",
+  "from": 2041,
+  "to": 2047,
+  "after": "86dccc3",
+  "at": "c3f1bfb",
+  "commits": [
+   {
+    "hash": "c3f1bfb",
+    "changes": [
+     "Add examples to CI build"
+    ]
+   },
+   {
+    "hash": "726a174",
+    "changes": [
+     "Cache device ID of Serial Port 2"
+    ]
+   },
+   {
+    "hash": "73a829c",
+    "changes": [
+     "Avoid disturbing initialized SD card"
+    ]
+   },
+   {
+    "hash": "9a07888",
+    "changes": [
+     "Fix ASND_TestVoiceBufferReady"
+    ]
+   },
+   {
+    "hash": "67ecb8f",
+    "changes": [
+     "Move MAX_VOICES and SND_BUFFERSIZE to header file (#158)"
+    ]
+   },
+   {
+    "hash": "1e52f9e",
+    "changes": [
+     "Replace condition variable with semaphore"
+    ]
+   },
+   {
+    "hash": "8a77297",
+    "changes": [
+     "Add LWP_SemTimedWait",
+     "Add LWP_SemTryWait"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-09",
+  "date": "2023-09-17",
+  "from": 2031,
+  "to": 2040,
+  "after": "62193c7",
+  "at": "86dccc3",
+  "commits": [
+   {
+    "hash": "86dccc3",
+    "changes": [
+     "Support larger write buffer on GC Loader"
+    ]
+   },
+   {
+    "hash": "a65bc5f",
+    "changes": [
+     "Avoid needing to keep track of next packet pointer"
+    ]
+   },
+   {
+    "hash": "8594f8b",
+    "changes": [
+     "Implement if_indextoname/nametoindex"
+    ]
+   },
+   {
+    "hash": "7ddf90f",
+    "changes": [
+     "Generate MAC address from CPU ECID"
+    ]
+   },
+   {
+    "hash": "63e2aeb",
+    "changes": [
+     "Refactor similar functions into EXI_DmaEx"
+    ]
+   },
+   {
+    "hash": "c4a963d",
+    "changes": [
+     "Add ENC28J60 device driver"
+    ]
+   },
+   {
+    "hash": "a86ec74",
+    "changes": [
+     "Amend 693091bb08746221e5c036f74bdb0cbeb304b80c"
+    ]
+   },
+   {
+    "hash": "79d58a5",
+    "changes": [
+     "Ensure video subsystem is initialized before launching title"
+    ]
+   },
+   {
+    "hash": "d6c75cf",
+    "changes": [
+     "Recognize production mic and IDE-EXI"
+    ]
+   },
+   {
+    "hash": "f1e761d",
+    "changes": [
+     "Add EXI_GetIDEx"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-07",
+  "date": "2023-07-27",
+  "from": 2026,
+  "to": 2030,
+  "after": "4140ce4",
+  "at": "62193c7",
+  "commits": [
+   {
+    "hash": "62193c7",
+    "changes": [
+     "Fix packet size check on transmit"
+    ]
+   },
+   {
+    "hash": "693091b",
+    "changes": [
+     "Add OGC prefix to include guards"
+    ]
+   },
+   {
+    "hash": "5bf1e80",
+    "changes": [
+     "Restore memory we've overwritten"
+    ]
+   },
+   {
+    "hash": "fd85a8f",
+    "changes": [
+     "Add size check for internal ARAM"
+    ]
+   },
+   {
+    "hash": "97ade54",
+    "changes": [
+     "ARAM fixes"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-06",
+  "date": "2023-06-17",
+  "from": 2022,
+  "to": 2025,
+  "after": "86f53c4",
+  "at": "4140ce4",
+  "commits": [
+   {
+    "hash": "4140ce4",
+    "changes": [
+     "Define English (US) language as used by Super Mario 3D All-Stars: Super Mario Sunshine",
+     "Define EAR"
+    ]
+   },
+   {
+    "hash": "2a2aed8",
+    "changes": [
+     "Make use of new mnemonics"
+    ]
+   },
+   {
+    "hash": "cbca83f",
+    "changes": [
+     "Define DABR and IABR"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-05",
+  "date": "2023-05-18",
+  "from": 2019,
+  "to": 2021,
+  "after": "e2d9886",
+  "at": "86f53c4",
+  "commits": [
+   {
+    "hash": "86f53c4",
+    "changes": [
+     "Fix packet size check"
+    ]
+   },
+   {
+    "hash": "9fda876",
+    "changes": [
+     "Fix receive buffer configuration"
+    ]
+   },
+   {
+    "hash": "5a9286a",
+    "changes": [
+     "Fix build with devkitPPC release 43"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-04",
+  "date": "2023-04-19",
+  "from": 2008,
+  "to": 2018,
+  "after": "80cde8c",
+  "at": "e2d9886",
+  "commits": [
+   {
+    "hash": "e2d9886",
+    "changes": [
+     "Move __gxregs to BSS section"
+    ]
+   },
+   {
+    "hash": "1a0e00a",
+    "changes": [
+     "remove obsolete project files"
+    ]
+   },
+   {
+    "hash": "8a92d71",
+    "changes": [
+     "remove doozer"
+    ]
+   },
+   {
+    "hash": "f141b8d",
+    "changes": [
+     "Implement __lock_try_acquire"
+    ]
+   },
+   {
+    "hash": "1f123e8",
+    "changes": [
+     "Initialize new members"
+    ]
+   },
+   {
+    "hash": "28288d4",
+    "changes": [
+     "use dummy globals for syscall overrides"
+    ]
+   },
+   {
+    "hash": "afc5c2f",
+    "changes": [
+     "refactor syscalls for devkitPPC r42"
+    ]
+   },
+   {
+    "hash": "64d33b2",
+    "changes": [
+     "Remove dead code"
+    ]
+   },
+   {
+    "hash": "7456c4a",
+    "changes": [
+     "Add missing address translation"
+    ]
+   },
+   {
+    "hash": "1588ad2",
+    "changes": [
+     "Implement fstat in stdin/out/err"
+    ]
+   },
+   {
+    "hash": "2a8cac0",
+    "changes": [
+     "Add nanosecond-precision times in tinysmb",
+     "Implement rmdir in tinysmb",
+     "Fix stat blocks count",
+     "Alias lstat to stat"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-03",
+  "date": "2023-03-29",
+  "from": 1974,
+  "to": 2007,
+  "after": "a12205c",
+  "at": "80cde8c",
+  "commits": [
+   {
+    "hash": "80cde8c",
+    "changes": [
+     "add mkdev compatibility header for porting"
+    ]
+   },
+   {
+    "hash": "f2a0856",
+    "changes": [
+     "Add libntfs to CI build"
+    ]
+   },
+   {
+    "hash": "f2b31b6",
+    "changes": [
+     "Use clock select as an alternate DTV status"
+    ]
+   },
+   {
+    "hash": "7f1e46d",
+    "changes": [
+     "Use previous scan mode as an alternate DTV status"
+    ]
+   },
+   {
+    "hash": "3e0bd78",
+    "changes": [
+     "Fix switching from 960i to 480p"
+    ]
+   },
+   {
+    "hash": "39b647c",
+    "changes": [
+     "Video fixes"
+    ]
+   },
+   {
+    "hash": "4727ec3",
+    "changes": [
+     "Add VIDEO_GetScanMode & fix the __VIInit loop (#144)"
+    ]
+   },
+   {
+    "hash": "1bb29c5",
+    "changes": [
+     "Fix tinysmb being a piece of shit (not really)"
+    ]
+   },
+   {
+    "hash": "3a048a8",
+    "changes": [
+     "Implement SIOCGARP"
+    ]
+   },
+   {
+    "hash": "dc245da",
+    "changes": [
+     "Implement net_fcntl",
+     "Partially revert commit e3402232004bc9187cd51550548beb926065b748"
+    ]
+   },
+   {
+    "hash": "287001b",
+    "changes": [
+     "Update lwIP to 1.2.0"
+    ]
+   },
+   {
+    "hash": "e340223",
+    "changes": [
+     "Implement net_getpeer/sockname",
+     "Record socket errors",
+     "Resolve remaining differences with lwIP 1.1.1"
+    ]
+   },
+   {
+    "hash": "9e7af81",
+    "changes": [
+     "Add new clock_get/settime implementation",
+     "Fix integer overflow in tick_nanosecs"
+    ]
+   },
+   {
+    "hash": "7be52d6",
+    "changes": [
+     "Pass context to interrupt handlers"
+    ]
+   },
+   {
+    "hash": "f1effda",
+    "changes": [
+     "Define EXI_SPEED64MHZ for Wii and correct frequencies"
+    ]
+   },
+   {
+    "hash": "21ba425",
+    "changes": [
+     "Fixup f8158e13d28bcc9cb99590dd8b40d795bfdf5bba"
+    ]
+   },
+   {
+    "hash": "57451c4",
+    "changes": [
+     "Fixup 5714b83ae7602e3f64a0a83f820d4715032249a5"
+    ]
+   },
+   {
+    "hash": "c751d22",
+    "changes": [
+     "Fix time written on memory card"
+    ]
+   },
+   {
+    "hash": "edf4214",
+    "changes": [
+     "Revert \"Add SYS_Time which returns ticks since 2000, useful for GC/Wii specific\""
+    ]
+   },
+   {
+    "hash": "b1c911b",
+    "changes": [
+     "Fix time for real"
+    ]
+   },
+   {
+    "hash": "7668afe",
+    "changes": [
+     "Use monotonic time in some critical sections"
+    ]
+   },
+   {
+    "hash": "4de2a97",
+    "changes": [
+     "Remove some dead artifacts"
+    ]
+   },
+   {
+    "hash": "569f969",
+    "changes": [
+     "Fix deadlock"
+    ]
+   },
+   {
+    "hash": "12023d8",
+    "changes": [
+     "Port mp3player to libaesnd"
+    ]
+   },
+   {
+    "hash": "aa6aa2d",
+    "changes": [
+     "Add uninstall target to prevent future problems"
+    ]
+   },
+   {
+    "hash": "f480015",
+    "changes": [
+     "Add basic migration instructions"
+    ]
+   },
+   {
+    "hash": "adf02c0",
+    "changes": [
+     "Update GU/Matrix assembly"
+    ]
+   },
+   {
+    "hash": "4b38543",
+    "changes": [
+     "Add remaining 4x4 matrix functions"
+    ]
+   },
+   {
+    "hash": "fa61e2a",
+    "changes": [
+     "Make AESND_SetVoiceFrequency safe to use within callbacks",
+     "Add AESND_SetVoiceFrequencyRatio"
+    ]
+   },
+   {
+    "hash": "84caa3a",
+    "changes": [
+     "Fix GX_Redirect/RestoreWriteGatherPipe"
+    ]
+   },
+   {
+    "hash": "b68d75d",
+    "changes": [
+     "Use portlibs libmad",
+     "Note: libmad.a and mad.h have to be deleted manually."
+    ]
+   },
+   {
+    "hash": "6e1da4a",
+    "changes": [
+     "Fix volume range in gcmodplay and mp3player"
+    ]
+   },
+   {
+    "hash": "fc73531",
+    "changes": [
+     "Constify"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-02",
+  "date": "2023-02-10",
+  "from": 1972,
+  "to": 1973,
+  "after": "f81ea82",
+  "at": "a12205c",
+  "commits": [
+   {
+    "hash": "a12205c",
+    "changes": [
+     "Enable libaesnd to yield and resume DSP task"
+    ]
+   },
+   {
+    "hash": "b5daeab",
+    "changes": [
+     "Define LWP_PRIO_NORMAL"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2023-01",
+  "date": "2023-01-30",
+  "from": 1956,
+  "to": 1971,
+  "after": "25e440b",
+  "at": "f81ea82",
+  "commits": [
+   {
+    "hash": "f81ea82",
+    "changes": [
+     "Fix GDB stub"
+    ]
+   },
+   {
+    "hash": "66db834",
+    "changes": [
+     "Don't overwrite previous calibration"
+    ]
+   },
+   {
+    "hash": "2ec9e98",
+    "changes": [
+     "Fix wiiuse_write_data"
+    ]
+   },
+   {
+    "hash": "40ca70f",
+    "changes": [
+     "Enable transitioning back to MEM1 in more cases"
+    ]
+   },
+   {
+    "hash": "0f2b489",
+    "changes": [
+     "Fix volume range in libasnd"
+    ]
+   },
+   {
+    "hash": "0b0f09d",
+    "changes": [
+     "Use __asm__ instead of asm since asm isn't always defined (#98)"
+    ]
+   },
+   {
+    "hash": "ca768d4",
+    "changes": [
+     "Fixup b36b89617a8af83ebeb5cc4da5d323464f6030f3...caf80869a0fe73b7ed8dfbf2ed81536fb2bae7e3"
+    ]
+   },
+   {
+    "hash": "7162784",
+    "changes": [
+     "Fix a typo (#127)"
+    ]
+   },
+   {
+    "hash": "a4fd6ff",
+    "changes": [
+     "Move __lwp_mutex_seize to lwp_mutex.inl"
+    ]
+   },
+   {
+    "hash": "a7ca82a",
+    "changes": [
+     "Suppress warnings"
+    ]
+   },
+   {
+    "hash": "df41e81",
+    "changes": [
+     "Have getters in GX use const pointers (#118)"
+    ]
+   },
+   {
+    "hash": "25708f1",
+    "changes": [
+     "Implement SO_NO_CHECK"
+    ]
+   },
+   {
+    "hash": "3dc5d37",
+    "changes": [
+     "Add Discord badge"
+    ]
+   },
+   {
+    "hash": "2ce971a",
+    "changes": [
+     "Fix sector count check"
+    ]
+   },
+   {
+    "hash": "a0541fe",
+    "changes": [
+     "implement getsockopt for GameCube (#105)"
+    ]
+   },
+   {
+    "hash": "2249830",
+    "changes": [
+     "gu.h: add const in vector and matrix API (#134)"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-12",
+  "date": "2022-12-09",
+  "from": 1955,
+  "to": 1955,
+  "after": "c8f8198",
+  "at": "25e440b",
+  "commits": [
+   {
+    "hash": "25e440b",
+    "changes": [
+     "Add VIDEO_ConfigurePan"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-10",
+  "date": "2022-10-18",
+  "from": 1953,
+  "to": 1954,
+  "after": "12341e9",
+  "at": "c8f8198",
+  "commits": [
+   {
+    "hash": "c8f8198",
+    "changes": [
+     "Feature projects using us"
+    ]
+   },
+   {
+    "hash": "d36d999",
+    "changes": [
+     "Update GitHub actions"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-09",
+  "date": "2022-09-07",
+  "from": 1948,
+  "to": 1952,
+  "after": "4601adf",
+  "at": "12341e9",
+  "commits": [
+   {
+    "hash": "12341e9",
+    "changes": [
+     "Enable L2 write-through mode by default"
+    ]
+   },
+   {
+    "hash": "632e61d",
+    "changes": [
+     "Cache fixes"
+    ]
+   },
+   {
+    "hash": "06c9ea2",
+    "changes": [
+     "Add VIDEO_Set3D",
+     "Add VIDEO_GetRetraceCount"
+    ]
+   },
+   {
+    "hash": "7d1f3cd",
+    "changes": [
+     "Add WPAD_ControlLed"
+    ]
+   },
+   {
+    "hash": "1323ca6",
+    "changes": [
+     "Add LWP_MutexTimedLock"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-08",
+  "date": "2022-08-29",
+  "from": 1942,
+  "to": 1947,
+  "after": "5cf525b",
+  "at": "4601adf",
+  "commits": [
+   {
+    "hash": "4601adf",
+    "changes": [
+     "Fix some gcc warnings (#119)"
+    ]
+   },
+   {
+    "hash": "dee4d0b",
+    "changes": [
+     "Fix video mode switching"
+    ]
+   },
+   {
+    "hash": "962206b",
+    "changes": [
+     "Fix AESND_AllocateVoice",
+     "Fix unused variable warning"
+    ]
+   },
+   {
+    "hash": "9a237f5",
+    "changes": [
+     "Use single block read/write when beneficial"
+    ]
+   },
+   {
+    "hash": "6112188",
+    "changes": [
+     "Improve __gcsd_isInserted"
+    ]
+   },
+   {
+    "hash": "0c551f3",
+    "changes": [
+     "Reset DI registers"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-07",
+  "date": "2022-07-20",
+  "from": 1937,
+  "to": 1941,
+  "after": "1a55bff",
+  "at": "5cf525b",
+  "commits": [
+   {
+    "hash": "5cf525b",
+    "changes": [
+     "Add GX_SetTevIndWarp Function (#66)"
+    ]
+   },
+   {
+    "hash": "38edc9d",
+    "changes": [
+     "Fix AESND_Reset"
+    ]
+   },
+   {
+    "hash": "663aaf0",
+    "changes": [
+     "DSP fixes"
+    ]
+   },
+   {
+    "hash": "c07824f",
+    "changes": [
+     "Add AESND_Get/SetVoiceUserData"
+    ]
+   },
+   {
+    "hash": "ac91c27",
+    "changes": [
+     "Deassert reset on DVD_Init",
+     "Fix interrupt handling during reset",
+     "Support pausing/resuming queue"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-06",
+  "date": "2022-06-11",
+  "from": 1936,
+  "to": 1936,
+  "after": "83bd94f",
+  "at": "1a55bff",
+  "commits": [
+   {
+    "hash": "1a55bff",
+    "changes": [
+     "Revert commit 7fe9cb86a969d9bdc8f62d5ddd2e15f1d748b6be...ea9dc0a503efc28457ecb1fbe6a0bfaecaebbce9",
+     "Read device ID for Serial Port 1 only once",
+     "Ignore device ID in Serial Port 2"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-05",
+  "date": "2022-05-13",
+  "from": 1935,
+  "to": 1935,
+  "after": "4f373b3",
+  "at": "83bd94f",
+  "commits": [
+   {
+    "hash": "83bd94f",
+    "changes": [
+     "Reset SD card on unmount"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-04",
+  "date": "2022-04-09",
+  "from": 1930,
+  "to": 1934,
+  "after": "b4a9312",
+  "at": "4f373b3",
+  "commits": [
+   {
+    "hash": "4f373b3",
+    "changes": [
+     "Enable opening TPLs from a file handle"
+    ]
+   },
+   {
+    "hash": "c0cfd2b",
+    "changes": [
+     "Fix GX_AdjustForOverscan"
+    ]
+   },
+   {
+    "hash": "82cf464",
+    "changes": [
+     "Add GX_GetTlutObjAll"
+    ]
+   },
+   {
+    "hash": "dc93f83",
+    "changes": [
+     "Fix FIFO wrapping detection"
+    ]
+   },
+   {
+    "hash": "69c0392",
+    "changes": [
+     "Add GX_GetTexObjLODAll"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-03",
+  "date": "2022-03-01",
+  "from": 1929,
+  "to": 1929,
+  "after": "b8430dc",
+  "at": "b4a9312",
+  "commits": [
+   {
+    "hash": "b4a9312",
+    "changes": [
+     "Fix CARD_SetStatus"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-02",
+  "date": "2022-02-27",
+  "from": 1925,
+  "to": 1928,
+  "after": "dd3c424",
+  "at": "b8430dc",
+  "commits": [
+   {
+    "hash": "b8430dc",
+    "changes": [
+     "Build libfat too"
+    ]
+   },
+   {
+    "hash": "b565bfd",
+    "changes": [
+     "Update Github Workflow and README.md"
+    ]
+   },
+   {
+    "hash": "a0cfcf4",
+    "changes": [
+     "Add Nightly builds"
+    ]
+   },
+   {
+    "hash": "6bc0c11",
+    "changes": [
+     "Add Github Workflow and README.md"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2022-01",
+  "date": "2022-01-22",
+  "from": 1922,
+  "to": 1924,
+  "after": "6bce866",
+  "at": "dd3c424",
+  "commits": [
+   {
+    "hash": "dd3c424",
+    "changes": [
+     "system: check reset button state correctly on gamecube (#124)"
+    ]
+   },
+   {
+    "hash": "8f0fbfc",
+    "changes": [
+     "Fix return value of PAD_Read",
+     "Enable use of other clip disable bits"
+    ]
+   },
+   {
+    "hash": "7b0fbed",
+    "changes": [
+     "lwp_watchdog.h: remove unmatched parenthesis from tick_nanosecs() (#122)"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2021-10",
+  "date": "2021-10-16",
+  "from": 1918,
+  "to": 1921,
+  "after": "c343ee0",
+  "at": "6bce866",
+  "commits": [
+   {
+    "hash": "6bce866",
+    "changes": [
+     "Fix CARD_DeleteEntry"
+    ]
+   },
+   {
+    "hash": "7aa3ed3",
+    "changes": [
+     "More CARD corrections"
+    ]
+   },
+   {
+    "hash": "2f38bc6",
+    "changes": [
+     "Fix name comparing when creating save files",
+     "(i.e creating file \"set\" when \"set_sav\" exists)"
+    ]
+   },
+   {
+    "hash": "119f464",
+    "changes": [
+     "Correctly calculate address for 0x800000 onwards in __card_writepage() (#121)"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2021-07",
+  "date": "2021-07-28",
+  "from": 1908,
+  "to": 1917,
+  "after": "8eb54ff",
+  "at": "c343ee0",
+  "commits": [
+   {
+    "hash": "c343ee0",
+    "changes": [
+     "Wait 5 seconds for Marvell Prestera switches"
+    ]
+   },
+   {
+    "hash": "20dd599",
+    "changes": [
+     "DHCP fixes"
+    ]
+   },
+   {
+    "hash": "2093718",
+    "changes": [
+     "Revert \"if_config now requires and allows for a variable amount of dhcp retries.\""
+    ]
+   },
+   {
+    "hash": "392885c",
+    "changes": [
+     "Don't unmask PI error interrupt"
+    ]
+   },
+   {
+    "hash": "1a325fa",
+    "changes": [
+     "Fix zero extension"
+    ]
+   },
+   {
+    "hash": "1242af4",
+    "changes": [
+     "Fix texture format handling"
+    ]
+   },
+   {
+    "hash": "4f0ac8a",
+    "changes": [
+     "Add GX_GetScissor"
+    ]
+   },
+   {
+    "hash": "3ad7718",
+    "changes": [
+     "Add GX_GetNumXfbLines",
+     "Fix GX_SetDispCopyYScale return value"
+    ]
+   },
+   {
+    "hash": "cd2121f",
+    "changes": [
+     "Define GX_COPY_NONE"
+    ]
+   },
+   {
+    "hash": "2a4729a",
+    "changes": [
+     "Add GX_GetTexObjTlut",
+     "Clean up DCN's mess"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2021-06",
+  "date": "2021-06-26",
+  "from": 1897,
+  "to": 1907,
+  "after": "b8441f1",
+  "at": "8eb54ff",
+  "commits": [
+   {
+    "hash": "8eb54ff",
+    "changes": [
+     "Remove unaligned path"
+    ]
+   },
+   {
+    "hash": "c9ad8e3",
+    "changes": [
+     "Support 64-bit LBA",
+     "Remove LUN from places it shouldn't be"
+    ]
+   },
+   {
+    "hash": "20e1f4d",
+    "changes": [
+     "Fix constraints of ISR operations"
+    ]
+   },
+   {
+    "hash": "4f10ddf",
+    "changes": [
+     "Add Serial Port 1 feature bit"
+    ]
+   },
+   {
+    "hash": "59df643",
+    "changes": [
+     "Fix closing TPLs read from a file stream"
+    ]
+   },
+   {
+    "hash": "bf8ce2e",
+    "changes": [
+     "Revert \"libogc/dvd: Make functions internally linked where applicable\""
+    ]
+   },
+   {
+    "hash": "17f0c88",
+    "changes": [
+     "Reintroduce DMA write"
+    ]
+   },
+   {
+    "hash": "352f987",
+    "changes": [
+     "Fix alignment error in libiso9660",
+     "Reject unaligned buffers"
+    ]
+   },
+   {
+    "hash": "fbe1cb4",
+    "changes": [
+     "Fix SMB connection on GameCube again"
+    ]
+   },
+   {
+    "hash": "5e7a107",
+    "changes": [
+     "Support GC Loader write"
+    ]
+   },
+   {
+    "hash": "d210f37",
+    "changes": [
+     "Move to a new home"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2021-04",
+  "date": "2021-04-26",
+  "from": 1896,
+  "to": 1896,
+  "after": "83a1d0d",
+  "at": "b8441f1",
+  "commits": [
+   {
+    "hash": "b8441f1",
+    "changes": [
+     "Add __SYS_SetRTC"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2021-03",
+  "date": "2021-03-24",
+  "from": 1893,
+  "to": 1895,
+  "after": "250146a",
+  "at": "83a1d0d",
+  "commits": [
+   {
+    "hash": "83a1d0d",
+    "changes": [
+     "Enable CPU power management"
+    ]
+   },
+   {
+    "hash": "61b0ab2",
+    "changes": [
+     "Add EXI_GetType",
+     "Add EXI_GetTypeString"
+    ]
+   },
+   {
+    "hash": "d815a87",
+    "changes": [
+     "Add SI_GetTypeString"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2021-01",
+  "date": "2021-01-30",
+  "from": 1891,
+  "to": 1892,
+  "after": "ea9dc0a",
+  "at": "250146a",
+  "commits": [
+   {
+    "hash": "250146a",
+    "changes": [
+     "Fix __PADDisableRecalibration",
+     "Add __PADDisableRumble",
+     "Add __PADDisableXPatch",
+     "Deobfuscate a bit"
+    ]
+   },
+   {
+    "hash": "b346e28",
+    "changes": [
+     "Fix multi-sector write"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2020-12",
+  "date": "2020-12-24",
+  "from": 1833,
+  "to": 1890,
+  "after": "0b826c1",
+  "at": "ea9dc0a",
+  "commits": [
+   {
+    "hash": "ea9dc0a",
+    "changes": [
+     "What a horrible night to have a curse"
+    ]
+   },
+   {
+    "hash": "516fffb",
+    "changes": [
+     "Overread ID to satisfy SD cards"
+    ]
+   },
+   {
+    "hash": "7fe9cb8",
+    "changes": [
+     "Make EXI_GetID behave better with SD cards"
+    ]
+   },
+   {
+    "hash": "0b64f87",
+    "changes": [
+     "Change build strategy"
+    ]
+   },
+   {
+    "hash": "8e48c13",
+    "changes": [
+     "Support return to loader on GameCube",
+     "Fix issue when reloading from an exception on Wii when there is no reload stub"
+    ]
+   },
+   {
+    "hash": "80e01cb",
+    "changes": [
+     "Fix ASND DSP assembly warning",
+     "Build ASND DSP binary from source"
+    ]
+   },
+   {
+    "hash": "7cf960c",
+    "changes": [
+     "Support GC Loader read"
+    ]
+   },
+   {
+    "hash": "6451fe3",
+    "changes": [
+     "More cleanup"
+    ]
+   },
+   {
+    "hash": "3faddb6",
+    "changes": [
+     "Add DVD_LowGetCoverStatus"
+    ]
+   },
+   {
+    "hash": "90eed31",
+    "changes": [
+     "Make DVD slightly less horrible"
+    ]
+   },
+   {
+    "hash": "75d6d40",
+    "changes": [
+     "Add DVD_StopMotor",
+     "Handle zero-length read"
+    ]
+   },
+   {
+    "hash": "45fd9ad",
+    "changes": [
+     "ogc: Cleanup and add memory clobbers to ISR operations (#104)"
+    ]
+   },
+   {
+    "hash": "3d3c9a6",
+    "changes": [
+     "lwIP: Refresh pbuf code with cherry-picked upstream (#106)"
+    ]
+   },
+   {
+    "hash": "b66cccc",
+    "changes": [
+     "Add __SYS_CheckSram"
+    ]
+   },
+   {
+    "hash": "6dfecb2",
+    "changes": [
+     "Check for valid counter bias"
+    ]
+   },
+   {
+    "hash": "e7423f4",
+    "changes": [
+     "PAD fixes and additions"
+    ]
+   },
+   {
+    "hash": "4fd5a44",
+    "changes": [
+     "Add VIDEO_Get/SetAdjustingValues"
+    ]
+   },
+   {
+    "hash": "b313964",
+    "changes": [
+     "Avoid PAL-M when using Digital AV"
+    ]
+   },
+   {
+    "hash": "3a06aad",
+    "changes": [
+     "Add system language bounds check to avoid bricking PAL IPL",
+     "Define Japanese language as used by Super Mario 3D All-Stars: Super Mario Sunshine"
+    ]
+   },
+   {
+    "hash": "9e1ff53",
+    "changes": [
+     "Fix Serial Port 2 interrupt"
+    ]
+   },
+   {
+    "hash": "e835315",
+    "changes": [
+     "Add memory barriers to ISR operations"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2020-09",
+  "date": "2020-09-14",
+  "from": 1832,
+  "to": 1832,
+  "after": "38ea507",
+  "at": "0b826c1",
+  "commits": [
+   {
+    "hash": "0b826c1",
+    "changes": [
+     "syscalls rework"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2020-06",
+  "date": "2020-06-12",
+  "from": 1828,
+  "to": 1831,
+  "after": "6970abc",
+  "at": "38ea507",
+  "commits": [
+   {
+    "hash": "38ea507",
+    "changes": [
+     "Add SYS_GetCoreTemperature"
+    ]
+   },
+   {
+    "hash": "5623d2a",
+    "changes": [
+     "Add SYS_GetCoreMultiplier"
+    ]
+   },
+   {
+    "hash": "0f12a44",
+    "changes": [
+     "Add a few 4x4 matrix functions"
+    ]
+   },
+   {
+    "hash": "b775e09",
+    "changes": [
+     "Add boot mode"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2020-05",
+  "date": "2020-05-25",
+  "from": 1820,
+  "to": 1827,
+  "after": "97205de",
+  "at": "6970abc",
+  "commits": [
+   {
+    "hash": "6970abc",
+    "changes": [
+     "Fix return value of MQ_Send when blocking"
+    ]
+   },
+   {
+    "hash": "89ae395",
+    "changes": [
+     "AESND enhancements"
+    ]
+   },
+   {
+    "hash": "88aecfe",
+    "changes": [
+     "Add missing SRAM getters/setters"
+    ]
+   },
+   {
+    "hash": "8df07a0",
+    "changes": [
+     "Fix PAL video timings"
+    ]
+   },
+   {
+    "hash": "3e6d740",
+    "changes": [
+     "Add missing render modes"
+    ]
+   },
+   {
+    "hash": "85c12db",
+    "changes": [
+     "Use limited color range"
+    ]
+   },
+   {
+    "hash": "e31647a",
+    "changes": [
+     "lwIP fixes"
+    ]
+   },
+   {
+    "hash": "31ccb09",
+    "changes": [
+     "Set TCP window size to 1 MSS"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2020-04",
+  "date": "2020-04-22",
+  "from": 1818,
+  "to": 1819,
+  "after": "90555ad",
+  "at": "97205de",
+  "commits": [
+   {
+    "hash": "97205de",
+    "changes": [
+     "Support Game Boy Player Start-Up Disc settings"
+    ]
+   },
+   {
+    "hash": "67352a5",
+    "changes": [
+     "Fix build with devkitPPC release 36"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2020-03",
+  "date": "2020-03-12",
+  "from": 1817,
+  "to": 1817,
+  "after": "5f254a6",
+  "at": "90555ad",
+  "commits": [
+   {
+    "hash": "90555ad",
+    "changes": [
+     "Don't read CSD/CID"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2020-02",
+  "date": "2020-02-28",
+  "from": 1813,
+  "to": 1816,
+  "after": "48e55ac",
+  "at": "5f254a6",
+  "commits": [
+   {
+    "hash": "5f254a6",
+    "changes": [
+     "Speed up IPL ROM read"
+    ]
+   },
+   {
+    "hash": "9a1c008",
+    "changes": [
+     "Fix unaligned IPL ROM read"
+    ]
+   },
+   {
+    "hash": "6d69bc2",
+    "changes": [
+     "SI fixes and additions"
+    ]
+   },
+   {
+    "hash": "50ac2a6",
+    "changes": [
+     "Fix SD card check"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2020-01",
+  "date": "2020-01-27",
+  "from": 1810,
+  "to": 1812,
+  "after": "ae29f46",
+  "at": "48e55ac",
+  "commits": [
+   {
+    "hash": "48e55ac",
+    "changes": [
+     "Fix probe upon reinsertion"
+    ]
+   },
+   {
+    "hash": "53d5a38",
+    "changes": [
+     "Allow setting speed per-channel"
+    ]
+   },
+   {
+    "hash": "722f2ae",
+    "changes": [
+     "Remove _ioWPFlag"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "2019-12",
+  "date": "2019-12-09",
+  "from": 1807,
+  "to": 1809,
+  "after": "f0742daf",
+  "at": "ae29f46",
+  "commits": [
+   {
+    "hash": "ae29f46",
+    "changes": [
+     "Fix random crash on thread exit"
+    ]
+   },
+   {
+    "hash": "29df46a",
+    "changes": [
+     "Fix unlocked memory cards",
+     "Fix multi-sector read"
+    ]
+   },
+   {
+    "hash": "d8b1b55",
+    "changes": [
+     "Fix __gcsd_isInserted",
+     "Fix __gcsd_startup"
+    ]
+   }
+  ]
+ }
+]

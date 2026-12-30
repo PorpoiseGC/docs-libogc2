@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeReleases } from './releases.mjs';
 import { parse, text } from './xml.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), cache = join(root, '.cache'), config = JSON.parse(readFileSync(join(root, 'library.json')));
@@ -168,6 +169,7 @@ for (const p of pagesIn('docs')) { const f = join(root, 'docs', `${p}.md`), s = 
     const code = part.replace(/^.*\n/, '').replace(/\/\/.*|"(?:\\.|[^"\\])*"/g, ''), links = [...new Set(code.match(/\b[A-Za-z_]\w*/g))].map(n => [n, apiLink(n, new RegExp(`\\b${n}\\s*\\(`).test(code))]).filter(([, to]) => to); return part + (links.length ? `\nReference: ${links.map(([n, to]) => `[\`${n}\`](${to})`).join(', ')}\n` : ''); }).join('')); }
 const yaml = (list) => list.map(([p, t]) => `            ${p}: ${JSON.stringify(t)}`).join('\n');
 writeFileSync(join(root, 'toc.yaml'), `# Made by tools/generate.mjs. The order of the pages on gamecube.guide.\nrootPage: index\nfiles:\n    index: README.md\n    api: docs/api/README.md\nheadings: { index: ${JSON.stringify(`${lib.name} docs`)} }\nsections:\n${Object.entries(lib.guides).map(([name, list]) => `    ${JSON.stringify(name)}:\n        pages:\n${yaml(list.map(p => [p, titleOf(p)]))}\n`).join('')}    "API reference":\n        side: API\n        pages:\n${yaml([['api', 'All headers'], ...(other ? [['api/differences', `Differences from ${lib.compare.name}`]] : [])])}\n${groups.map(([name, list]) => `    ${JSON.stringify(name)}:\n        side: API\n        folded: true\n        pages:\n${yaml(list.flatMap(p => [[`api/${p.page}`, p.file], ...(p.big ? [[`api/${p.page}-constants`, `${p.file}: constants`]] : [])]))}`).join('\n')}\n`);
+if (existsSync(join(root, 'releases.json'))) writeReleases(root, lib); // its links lead to the pages above
 // The version, in README.md.
 const readme = join(root, 'README.md'), says = `These docs describe **[${lib.name} ${lib.version}](${lib.repo}/tree/${lib.commit})**, of ${lib.date}${lib.compare ? `, compared with [${lib.compare.name} ${lib.compare.version}](${lib.compare.repo}/tree/${lib.compare.commit}), of ${lib.compare.date}` : ''}.`; if (existsSync(readme)) writeFileSync(readme, readFileSync(readme, 'utf8').replace(/^These docs describe .*/m, () => says));
 console.log(`${lib.name} ${lib.version}: ${pages.length} headers, ${count.functions} functions and macros, ${count.documented} described in the headers, ${count.written} in written/${other ? `, ${count.new} new, ${count.changed} changed` : ''}`);

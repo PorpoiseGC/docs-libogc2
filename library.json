@@ -13,6 +13,7 @@
     "date": "2026-10-15",
     "headers": "gc"
   },
+  "releases": { "by": "month", "after": "f0742daf" },
   "guides": {
     "Start": [
       "getting-started",
