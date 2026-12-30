@@ -1,0 +1,138 @@
+{
+  "name": "libogc2",
+  "repo": "https://github.com/extremscorner/libogc2",
+  "commit": "dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c",
+  "version": "r2527.dfcb7e4",
+  "date": "2026-12-23",
+  "headers": "include",
+  "compare": {
+    "name": "libogc",
+    "repo": "https://github.com/devkitPro/libogc",
+    "commit": "959871c08ed80d1a63b258bc207218623ea1b0e5",
+    "version": "v3.2.1",
+    "date": "2026-10-15",
+    "headers": "gc"
+  },
+  "guides": [
+    "coming-from-libogc"
+  ],
+  "groups": {
+    "Graphics and video": [
+      "ogc/gx.h",
+      "ogc/gx_struct.h",
+      "ogc/gu.h",
+      "ogc/video.h",
+      "ogc/video_types.h",
+      "ogc/color.h",
+      "ogc/texconv.h",
+      "ogc/tpl.h",
+      "ogc/consol.h"
+    ],
+    "Controllers and serial ports": [
+      "ogc/pad.h",
+      "ogc/si.h",
+      "ogc/si_steering.h",
+      "ogc/n64.h"
+    ],
+    "Sound": [
+      "ogc/audio.h",
+      "ogc/dsp.h",
+      "asndlib.h",
+      "aesndlib.h",
+      "mp3player.h",
+      "gcmodplay.h",
+      "ogc/mic.h"
+    ],
+    "Discs, cards and storage": [
+      "ogc/dvd.h",
+      "ogc/dvdlow.h",
+      "ogc/card.h",
+      "ogc/exi.h",
+      "ogc/mmce.h",
+      "ogc/disc_io.h",
+      "ogc/aram.h",
+      "ogc/arqueue.h",
+      "ogc/arqmgr.h",
+      "sdcard/gcsd.h",
+      "sdcard/card_cmn.h",
+      "sdcard/card_io.h",
+      "iso9660.h",
+      "ogc/usbgecko.h"
+    ],
+    "Network": [
+      "network.h",
+      "smb.h"
+    ],
+    "Threads and time": [
+      "ogc/lwp.h",
+      "ogc/mutex.h",
+      "ogc/cond.h",
+      "ogc/semaphore.h",
+      "ogc/message.h",
+      "ogc/lwp_watchdog.h",
+      "ogc/timesupp.h"
+    ],
+    "System": [
+      "gccore.h",
+      "ogcsys.h",
+      "gctypes.h",
+      "gcutil.h",
+      "ogc/system.h",
+      "ogc/cache.h",
+      "ogc/irq.h",
+      "ogc/context.h",
+      "ogc/cast.h",
+      "ogc/machine/processor.h",
+      "ogc/machine/asm.h",
+      "debug.h",
+      "malloc.h",
+      "machine/malloc.h",
+      "machine/string.h",
+      "sys/string.h",
+      "sys/mkdev.h"
+    ],
+    "Wii": [
+      "ogc/ipc.h",
+      "ogc/ios.h",
+      "ogc/es.h",
+      "ogc/isfs.h",
+      "ogc/stm.h",
+      "ogc/conf.h",
+      "ogc/usb.h",
+      "ogc/usbstorage.h",
+      "ogc/usbmouse.h",
+      "ogc/wiilaunch.h",
+      "di/di.h",
+      "sdcard/wiisd_io.h",
+      "wiiuse/wpad.h",
+      "wiiuse/wiiuse.h",
+      "bte/bte.h",
+      "bte/bd_addr.h",
+      "wiikeyboard/keyboard.h",
+      "wiikeyboard/usbkeyboard.h",
+      "wiikeyboard/wsksymdef.h"
+    ],
+    "Internals": [
+      "ogc/lwp_config.h",
+      "ogc/lwp_heap.h",
+      "ogc/lwp_messages.h",
+      "ogc/lwp_mutex.h",
+      "ogc/lwp_objmgr.h",
+      "ogc/lwp_priority.h",
+      "ogc/lwp_queue.h",
+      "ogc/lwp_sema.h",
+      "ogc/lwp_stack.h",
+      "ogc/lwp_states.h",
+      "ogc/lwp_threadq.h",
+      "ogc/lwp_threads.h",
+      "ogc/lwp_tqdata.h",
+      "ogc/lwp_wkspace.h",
+      "ogc/sys_state.h",
+      "modplay/defines.h",
+      "modplay/freqtab.h",
+      "modplay/mixer.h",
+      "modplay/modplay.h",
+      "modplay/semitonetab.h"
+    ]
+  }
+}

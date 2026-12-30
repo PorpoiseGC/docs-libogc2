@@ -1,0 +1,33 @@
+# libogc2 docs
+
+[libogc2](https://github.com/extremscorner/libogc2) is Extrems' C library for GameCube and Wii homebrew. It began as the same code as [libogc](https://github.com/devkitPro/libogc) and has changed a lot since.
+
+<!-- version -->
+<!-- /version -->
+
+These are not the official docs. The libogc2 project does not maintain them.
+
+- [API reference](docs/api/README.md): every public header, made from the comments in the headers.
+- [Differences from libogc](docs/api/differences.md): what is new, changed or gone, by header.
+
+## Regenerate
+
+You need Node 22 or newer, git and Docker. Doxygen runs in a container, so you do not have to install it.
+
+```sh
+node tools/generate.mjs
+```
+
+This downloads libogc2 at the commit in `library.json`, reads its headers, and writes `docs/api`, `toc.yaml` and the version at the top of this page. Do not edit those by hand.
+
+To document a newer version, change `commit`, `version` and `date` in `library.json`, and the same three under `compare` for libogc, then run it again. After changing only the generator, `node tools/generate.mjs --again` skips the download and Doxygen.
+
+## Describe a function
+
+Many functions have no comment in the headers. Add a file named after the page to `written/`, such as `written/dvd.md`, with a `###` heading for each function. The generator puts your text on the page. It stops if the function is gone, or if the headers describe it now.
+
+The tools are the same in [docs-libogc](https://github.com/PorpoiseGC/docs-libogc). Change both.
+
+## Licence
+
+The descriptions from the headers belong to libogc2's authors and are under [its licence](LICENSE-libogc2.txt). They are rearranged here, not original. The tools and the rest of the text are under the [MIT licence](LICENSE).
