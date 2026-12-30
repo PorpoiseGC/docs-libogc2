@@ -16,7 +16,11 @@ Reference: [`VIDEO_GetRetraceRate`](api/video.md#video_getretracerate)
 
 ## Use a low resolution
 
-libogc2 has more modes with half the lines, for games with large pixels, such as `TVNtsc240DsVf` and `TVPal288DsScale`. The [reference](api/video_types.md) lists them all.
+libogc2 has more modes with half the lines, for games with large pixels, such as `TVNtsc240DsVf` and `TVPal288DsScale`. The [reference](api/video_types.md) lists them all. The player can also [choose one in Swiss](swiss.md#use-the-video-mode-that-the-player-chose).
+
+Names that end in `DsVf` draw 480 lines and combine every two into one, which gives softer edges.
+
+Dolphin does not combine the lines. A GX program in a `DsVf` mode then writes past the end of the framebuffer, so try it on a console. [`TVNtsc240Ds`](https://gamecube.guide/libogc/api/video_types/) works in Dolphin.
 
 ## Wait for a new mode
 

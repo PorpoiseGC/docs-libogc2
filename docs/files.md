@@ -19,10 +19,6 @@ libogc2 has its own version of the library, in the package `libogc2-libdvm`. The
 
 Cards with exFAT, ext2, ext3 and ext4 also work. In libogc, only FAT does.
 
-## Find files beside the program
-
-When [Swiss](https://github.com/emukidid/swiss-gc) starts the program, `fatInitDefault` makes the folder of the program the working folder. A path without a name in front, such as `data/level1.bin`, then starts there.
-
 ## Use one place only
 
 The interfaces are functions here. The old names still work, with a warning:

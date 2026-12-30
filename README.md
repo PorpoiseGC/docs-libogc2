@@ -60,6 +60,13 @@ python3 tools/test_samples.py --build files --change sd:/=cardb:/
 
 `--build` only builds the programs, into `.cache/samples/build/NAME/program.dol`. `--change OLD=NEW` replaces a text in the program first, for a try on a console with another card slot or address, and builds into `NAME-changed`. The tests of discs make their disc with `hdiutil`, so they need a Mac.
 
+What a program gets from Swiss has its own tool. It starts `tests/swiss.c` with the real [Swiss](https://github.com/emukidid/swiss-gc/releases), and also needs a Mac:
+
+```sh
+python3 tools/test_samples.py --build swiss
+python3 tools/test_swiss.py swiss_r2191.dol
+```
+
 You need Docker, ImageMagick and [gcdev](https://github.com/PorpoiseGC/gcdev) in the folder next to this one. A program without a test stops the tool, and so does an example that is in no program. `tests/claims.c` checks what the pages say about the library outside the programs.
 
 ## Licence

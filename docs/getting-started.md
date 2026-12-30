@@ -51,7 +51,7 @@ A TV can cut off the edges, so start each line of text with two spaces.
 Learn from the [docs of libogc](https://gamecube.guide/libogc/). They are also right for libogc2, apart from what these pages say:
 
 - **The basics:** [Text](text.md), [Drawing](drawing.md), [Controllers](controllers.md), [Sound](sound.md) and [Saving](saving.md).
-- **Go further:** [Files on an SD card](files.md), [Network](network.md), [Discs](discs.md), [Memory](memory.md), [Threads](threads.md) and [Debugging](debugging.md).
+- **Go further:** [Start from Swiss](swiss.md), [Files on an SD card](files.md), [Network](network.md), [Discs](discs.md), [Memory](memory.md), [Threads](threads.md) and [Debugging](debugging.md).
 
 A subject without a page here, such as [The main loop](https://gamecube.guide/libogc/main-loop/) or [Time](https://gamecube.guide/libogc/time/), is the same in both.
 

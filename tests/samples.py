@@ -144,6 +144,13 @@ def faults(gc):
     for line in ('K width 320: right 0 wrong 1920 missed 1920', '2J width 320: right 38400 wrong 38400 missed 38400', 'thread without memory 11', ' 0 us later: connected 1, press again 0', 'icon speed 0004, should be 0005', 'second call while writing (1): -1', '12000 us later: connected 1, press again 0'): gc.expect(line in text, f'not true: {line}. The TV shows:\n{text}')
     after, white, red = re.search(r'after 0m (\w+), after 39m (\w+), never reset (\w+)', text).groups(); gc.expect(white != red and (after == red), 'the color codes work in another way')
 def volume(gc): gc.see('playing'); gc.wait(.5); top = loud(gc.sound(.5)[0]); gc.expect(top > 7000, f'volume 256 is {top} loud')
-TESTS = {'faults': faults, 'volume': volume, 'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
+def low_resolution(gc): gc.see(r'Lines: 240\b')
+def swiss(gc): gc.see('Level: not found'); leave(gc)   # without Swiss. tools/test_swiss.py has the rest
+def framebuffer(gc): gc.see('A second wait took 0 fields')
+def own_mode(gc):
+    gc.wait(2)
+    for y, color in ((.05, (200, 0, 0)), (.45, (200, 0, 0)), (.55, (0, 0, 200)), (.95, (0, 0, 200))): is_color(gc, .5, y, color, f'the picture at {y}')
+
+TESTS = {'low-resolution': low_resolution, 'swiss': swiss, 'framebuffer': framebuffer, 'own-mode': own_mode, 'faults': faults, 'volume': volume, 'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
          'save:no-card': save_no_card, 'list:no-card': list_no_card, 'worker': worker, 'worker:stop': worker_stop, 'lock': lock, 'jobs': jobs, 'jobs:stop': jobs_stop, 'claims': claims, 'timed': timed, 'both': both,
          'ball': ball, 'cube': cube, 'sound': sound, 'files': files, 'files:no-card': files_no_card, 'discs': discs, 'discs:none': disc_none, 'disc-data': disc_data, 'disc-change': disc_change, 'disc-data:none': disc_none, 'network': network, 'network:none': network_none, 'memory': memory, 'rate': rate, 'rate:pal': rate_pal}

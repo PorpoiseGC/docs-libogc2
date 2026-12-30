@@ -4,11 +4,29 @@ libogc2 began as the same code as libogc, and most of a small program compiles f
 
 libogc2 says that it is largely compatible with libogc 2.1.0 and older. libogc has changed a lot since, above all in 3.0.0, so a newer program needs more work.
 
-libogc2's author suggests comparing the [GameCube examples](https://github.com/extremscorner/gamecube-examples/compare/v20210525...master) before and after their move.
+The parts about CMake, packages and the start of a program follow the [notes](https://github.com/extremscorner/libogc2#migrating-from-libogc) of libogc2's author, and the author's [GameCube examples](https://github.com/extremscorner/gamecube-examples/compare/v20210525...master), which show every line that changed.
 
 ## Change the Makefile
 
-Change [the first line of the Makefile](getting-started.md#change-the-makefile), and run `make clean`. Never link a library that was built for the other library, because types have other sizes. Use packages named `libogc2-*`. The plain C libraries in `ppc-*`, such as zlib, work with both.
+Change [the first line of the Makefile](getting-started.md#change-the-makefile), and run `make clean`. If you build with GitHub Actions, change the container to `ghcr.io/extremscorner/libogc2:latest`.
+
+## Change a CMake project
+
+Install the package `libogc2-cmake`, which the [Docker image](getting-started.md#get-libogc2) already has. Then choose the library with `DKP_OGC_PLATFORM_LIBRARY`. The value `libogc` builds the same project with libogc:
+
+```sh
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/cmake/GameCube.cmake -DDKP_OGC_PLATFORM_LIBRARY=libogc2
+```
+
+## Replace other libraries
+
+Never link a library that was built for the other library, because types have other sizes. Use packages named `libogc2-*`, such as `libogc2-sdl2` for `gamecube-sdl2`. The plain C libraries in `ppc-*`, such as zlib, work with both. This lists all of them:
+
+```sh
+dkp-pacman -Sl libogc2-devkitpro
+```
+
+The author advises against staying on an old version of libogc2. Use the newest one when you release your program.
 
 ## What the compiler finds
 
@@ -39,6 +57,38 @@ These compile without an error, and then do something else.
 | [`FEATURE_*`](api/disc_io.md#other-constants) flags | | The same names with other values. Use the names, not numbers |
 | [`MAX_VOLUME`](api/asndlib.md#voice-volume) in [`asndlib.h`](api/asndlib.md) | 255 | 256. It does not fit in a `u8` |
 | [`AESND_PlayVoice`](api/aesndlib.md#aesnd_playvoice) frequency | `f32` | `u32`. A fraction is lost |
+
+## Start the screen
+
+A program from libogc starts the screen correctly. These changes make it shorter, and it waits only as long as it must:
+
+```diff
+-	void *screen = MEM_K0_TO_K1(SYS_AllocateFramebuffer(mode));
++	void *screen = SYS_AllocateFramebuffer(mode);
+```
+
+[`CON_Init`](api/consol.md#con_init) and [`VIDEO_ClearFrameBuffer`](api/video.md#video_clearframebuffer) convert the address themselves. If your own code writes pixels into the framebuffer, keep [`MEM_K0_TO_K1`](api/system.md#mem_k0_to_k1).
+
+```diff
+-	VIDEO_WaitVSync();
++	VIDEO_WaitForFlush();
+```
+
+[`VIDEO_WaitForFlush`](api/video.md#video_waitforflush) returns when the TV has the new mode, and at once if it has it already. It also replaces the second [`VIDEO_WaitVSync`](api/video.md#video_waitvsync) that many programs have for interlaced modes.
+
+## Prepare for low resolutions
+
+[`VIDEO_GetPreferredMode`](api/video.md#video_getpreferredmode) can return a mode with 240 or 288 lines here, if [the player chose one in Swiss](swiss.md#use-the-video-mode-that-the-player-chose). Take every size from the mode.
+
+[`GX_Init`](api/gx.md#gx_init) prepares the copy to the TV for the preferred mode. If your program chooses another mode, also tell GX which lines to copy:
+
+```c
+	GX_SetDispCopyFrame2Field(mode->copy_interlaced);
+```
+
+Reference: [`GX_SetDispCopyFrame2Field`](api/gx.md#gx_setdispcopyframe2field)
+
+Try these modes on a console, because [Dolphin does not support all of them](drawing.md#use-a-low-resolution).
 
 ## Support both
 

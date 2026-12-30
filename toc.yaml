@@ -19,6 +19,7 @@ sections:
             saving: "Saving"
     "Go further":
         pages:
+            swiss: "Start from Swiss"
             files: "Files on an SD card"
             network: "Network"
             discs: "Discs"
