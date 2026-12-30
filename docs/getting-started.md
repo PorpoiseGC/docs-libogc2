@@ -29,7 +29,7 @@ docker run --rm -v "$PWD:/work" -w /work ghcr.io/extremscorner/libogc2:latest ma
 
 ## Change screen.h
 
-Make the text area as wide as the screen, because libogc2 [clears the wrong place](text.md#clear-text) when it is narrower:
+Make the text area as wide as the framebuffer, which [clearing text](text.md#clear-text) expects:
 
 ```diff
 -	CON_Init(screen, 20, 20, mode->fbWidth - 40, mode->xfbHeight - 40, mode->fbWidth * VI_DISPLAY_PIX_SZ);

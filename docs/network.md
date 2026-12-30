@@ -20,7 +20,3 @@ Besides the Broadband Adapter, libogc2 works with adapters that use the chips W5
 ## Use the net_ functions
 
 There are no standard sockets, such as `socket` and `send` in `sys/socket.h`. [`network.h`](api/network.md) has all the types and constants.
-
-## Use a connection in one thread
-
-Do not call [`net_recv`](api/network.md#net_recv) and [`net_send`](api/network.md#net_send) for the same connection from two threads at once. One can get the answer meant for the other. Protect both calls with [a mutex](https://gamecube.guide/libogc/threads/#share-data), and pass [`MSG_DONTWAIT`](api/network.md#other-constants) to [`net_recv`](api/network.md#net_recv), so that it does not keep the mutex while it waits. It returns `-EWOULDBLOCK` when nothing has arrived.

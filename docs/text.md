@@ -12,7 +12,7 @@ printf("\x1b[4;10HScore: %d\x1b[K", score);
 
 ## Reset the color
 
-libogc2 ignores `\x1b[0m`. Go back to white with `\x1b[39m`, which works in both:
+Use `\x1b[39m` to go back to white. It works in both libraries, and `\x1b[0m` only in libogc:
 
 ```diff
 -	printf("  \x1b[31;1mGame over\x1b[0m\n");
@@ -21,4 +21,4 @@ libogc2 ignores `\x1b[0m`. Go back to white with `\x1b[39m`, which works in both
 
 ## Clear text
 
-`\x1b[K` and `\x1b[2J` clear the wrong place when the text area is narrower than the framebuffer. Give `CON_Init` the whole width, as in [Getting started](getting-started.md#change-screenh). In libogc any width works.
+Make the text area as wide as the framebuffer, as in [Getting started](getting-started.md#change-screenh). `\x1b[K` and `\x1b[2J` expect that width. In libogc any width works.
