@@ -31,7 +31,15 @@ void ARQ_Reset(void);
 ### ARQ_PostRequest
 
 ```c
-void ARQ_PostRequest(ARQRequest *req, u32 owner, u32 dir, u32 prio, u32 aram_addr, u32 mram_addr, u32 len);
+void ARQ_PostRequest(
+    ARQRequest *req,
+    u32 owner,
+    u32 dir,
+    u32 prio,
+    u32 aram_addr,
+    u32 mram_addr,
+    u32 len
+);
 ```
 
 Enqueue a ARAM DMA transfer request.
@@ -50,7 +58,16 @@ Enqueue a ARAM DMA transfer request.
 ### ARQ_PostRequestAsync
 
 ```c
-void ARQ_PostRequestAsync(ARQRequest *req, u32 owner, u32 dir, u32 prio, u32 aram_addr, u32 mram_addr, u32 len, ARQCallback cb);
+void ARQ_PostRequestAsync(
+    ARQRequest *req,
+    u32 owner,
+    u32 dir,
+    u32 prio,
+    u32 aram_addr,
+    u32 mram_addr,
+    u32 len,
+    ARQCallback cb
+);
 ```
 
 Enqueue a ARAM DMA transfer request.
@@ -101,25 +118,21 @@ u32 ARQ_RemoveOwnerRequest(u32 owner);
 ### ARQRequest
 
 ```c
-typedef struct _arq_request {
+struct _arq_request {
     lwp_node node;
-    u32 owner;
-    u32 dir;
-    u32 prio;
-    u32 state;
-    u32 aram_addr;
-    u32 mram_addr;
-    u32 len;
+    u32 owner,dir,prio,state;
+    u32 aram_addr,mram_addr,len;
     ARQCallback callback;
-} ARQRequest;
+};
+typedef struct _arq_request ARQRequest;
 ```
 
 ## Types
 
-### 
+### ARQ_TASK_READY and others
 
 ```c
-enum  {
+enum {
     ARQ_TASK_READY = 0,
     ARQ_TASK_RUNNING,
     ARQ_TASK_FINISHED,

@@ -95,13 +95,23 @@ s32 USBStorage_ioctl(int request, ...);
 **Changed from libogc** · **Wii only**
 
 ```c
-s32 USBStorage_ReadCapacity(usbstorage_handle *dev, u8 lun, u32 *sector_size, u64 *n_sectors);
+s32 USBStorage_ReadCapacity(
+    usbstorage_handle *dev,
+    u8 lun,
+    u32 *sector_size,
+    u64 *n_sectors
+);
 ```
 
 In libogc:
 
 ```c
-s32 USBStorage_ReadCapacity(usbstorage_handle *dev, u8 lun, u32 *sector_size, u32 *n_sectors);
+s32 USBStorage_ReadCapacity(
+    usbstorage_handle *dev,
+    u8 lun,
+    u32 *sector_size,
+    u32 *n_sectors
+);
 ```
 
 ### USBStorage_Read
@@ -109,13 +119,25 @@ s32 USBStorage_ReadCapacity(usbstorage_handle *dev, u8 lun, u32 *sector_size, u3
 **Changed from libogc** · **Wii only**
 
 ```c
-s32 USBStorage_Read(usbstorage_handle *dev, u8 lun, u64 sector, u32 n_sectors, u8 *buffer);
+s32 USBStorage_Read(
+    usbstorage_handle *dev,
+    u8 lun,
+    u64 sector,
+    u32 n_sectors,
+    u8 *buffer
+);
 ```
 
 In libogc:
 
 ```c
-s32 USBStorage_Read(usbstorage_handle *dev, u8 lun, u32 sector, u16 n_sectors, u8 *buffer);
+s32 USBStorage_Read(
+    usbstorage_handle *dev,
+    u8 lun,
+    u32 sector,
+    u16 n_sectors,
+    u8 *buffer
+);
 ```
 
 ### USBStorage_Write
@@ -123,13 +145,25 @@ s32 USBStorage_Read(usbstorage_handle *dev, u8 lun, u32 sector, u16 n_sectors, u
 **Changed from libogc** · **Wii only**
 
 ```c
-s32 USBStorage_Write(usbstorage_handle *dev, u8 lun, u64 sector, u32 n_sectors, const u8 *buffer);
+s32 USBStorage_Write(
+    usbstorage_handle *dev,
+    u8 lun,
+    u64 sector,
+    u32 n_sectors,
+    const u8 *buffer
+);
 ```
 
 In libogc:
 
 ```c
-s32 USBStorage_Write(usbstorage_handle *dev, u8 lun, u32 sector, u16 n_sectors, const u8 *buffer);
+s32 USBStorage_Write(
+    usbstorage_handle *dev,
+    u8 lun,
+    u32 sector,
+    u16 n_sectors,
+    const u8 *buffer
+);
 ```
 
 ### USBStorage_StartStop
@@ -137,7 +171,13 @@ s32 USBStorage_Write(usbstorage_handle *dev, u8 lun, u32 sector, u16 n_sectors, 
 **Wii only**
 
 ```c
-s32 USBStorage_StartStop(usbstorage_handle *dev, u8 lun, u8 lo_ej, u8 start, u8 imm);
+s32 USBStorage_StartStop(
+    usbstorage_handle *dev,
+    u8 lun,
+    u8 lo_ej,
+    u8 start,
+    u8 imm
+);
 ```
 
 ## Structures
@@ -195,14 +235,14 @@ struct usbstorage_handle {
 **Wii only**
 
 ```c
-struct raw_device_command {
-    uint8_t command[16];
-    uint8_t command_length;
-    uint8_t flags;
-    uint8_t scsi_status;
-    void *data;
-    size_t data_length;
-};
+typedef struct {
+   uint8_t command[16];
+   uint8_t command_length;
+   uint8_t flags;
+   uint8_t scsi_status;
+   void* data;
+   size_t data_length;
+} raw_device_command;
 ```
 
 ## Variables

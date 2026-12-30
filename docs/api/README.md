@@ -47,7 +47,7 @@ The last column shows how many functions have a description. The others are list
 
 | Header | What it is for | Described |
 | --- | --- | --- |
-| [`ogc/dvd.h`](dvd.md) | DVD subsystem. | 8 of 71 |
+| [`ogc/dvd.h`](dvd.md) | DVD subsystem. | 69 of 71 |
 | [`ogc/dvdlow.h`](dvdlow.md) |  | 0 of 33 |
 | [`ogc/card.h`](card.md) | Memory card subsystem. | 37 of 46 |
 | [`ogc/exi.h`](exi.md) | EXI subsystem. | 18 of 24 |

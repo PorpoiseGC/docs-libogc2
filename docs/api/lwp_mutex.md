@@ -13,7 +13,11 @@
 **New in libogc2**
 
 ```c
-void __lwp_mutex_initialize(lwp_mutex *mutex, lwp_mutex_attr *attrs, u32 init_lock);
+void __lwp_mutex_initialize(
+    lwp_mutex *mutex,
+    lwp_mutex_attr *attrs,
+    u32 init_lock
+);
 ```
 
 ### __lwp_mutex_surrender
@@ -50,8 +54,7 @@ void __lwp_mutex_flush(lwp_mutex *mutex, u32 status);
 typedef struct _lwpmutexattr {
     u32 mode;
     u32 nest_behavior;
-    u8 prioceil;
-    u8 onlyownerrelease;
+    u8 prioceil,onlyownerrelease;
 } lwp_mutex_attr;
 ```
 
@@ -63,9 +66,7 @@ typedef struct _lwpmutexattr {
 typedef struct _lwpmutex {
     lwp_thrqueue wait_queue;
     lwp_mutex_attr atrrs;
-    u32 lock;
-    u32 nest_cnt;
-    u32 blocked_cnt;
+    u32 lock,nest_cnt,blocked_cnt;
     lwp_cntrl *holder;
 } lwp_mutex;
 ```

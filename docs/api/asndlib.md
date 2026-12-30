@@ -20,9 +20,9 @@ Initializes the SND lib and fixes the hardware sample rate.
 
 | Parameter | Meaning |
 | --- | --- |
-| `note` | [Note codification](#note) to play. for example: [NOTE(C,4)](#note) for note C and octave 4. |
+| `note` | [Note codification](#note_do-and-others) to play. for example: [NOTE(C,4)](#note) for note C and octave 4. |
 | `freq_base` | Frequency base of the sample. For example 8000Hz. |
-| `note_base` | [Note codification](#note) of the sample. For example: [NOTE(L, 3)](#note) for note L and octave 3 (LA 3). |
+| `note_base` | [Note codification](#note_do-and-others) of the sample. For example: [NOTE(L, 3)](#note) for note L and octave 3 (LA 3). |
 
 **Returns** Frequency, in Hz.
 
@@ -148,7 +148,17 @@ Returns the current audio rate.
 ### ASND_SetVoice
 
 ```c
-s32 ASND_SetVoice(s32 voice, s32 format, s32 pitch, s32 delay, void *snd, s32 size_snd, s32 volume_l, s32 volume_r, ASNDVoiceCallback callback);
+s32 ASND_SetVoice(
+    s32 voice,
+    s32 format,
+    s32 pitch,
+    s32 delay,
+    void *snd,
+    s32 size_snd,
+    s32 volume_l,
+    s32 volume_r,
+    ASNDVoiceCallback callback
+);
 ```
 
 Sets a PCM voice to play.
@@ -178,7 +188,16 @@ This function stops one previous voice. Use [`ASND_StatusVoice()`](#asnd_statusv
 ### ASND_SetInfiniteVoice
 
 ```c
-s32 ASND_SetInfiniteVoice(s32 voice, s32 format, s32 pitch, s32 delay, void *snd, s32 size_snd, s32 volume_l, s32 volume_r);
+s32 ASND_SetInfiniteVoice(
+    s32 voice,
+    s32 format,
+    s32 pitch,
+    s32 delay,
+    void *snd,
+    s32 size_snd,
+    s32 volume_l,
+    s32 volume_r
+);
 ```
 
 Sets a PCM voice to play infinitely.
@@ -388,12 +407,60 @@ u32 ASND_GetDSP_ProcessTime(void);
 ### NOTE
 
 ```c
-#define NOTE(note, octave)
+#define NOTE(note, octave) (note+(octave<<3)+(octave<<2))
 ```
 
 Final note codification. Used in [`Note2Freq()`](#sndlib-compatibility-macros).
 
 ## Types
+
+### NOTE_DO and others
+
+```c
+enum {
+    NOTE_DO = 0,
+    NOTE_DOs,
+    NOTE_REb = NOTE_DOs,
+    NOTE_RE,
+    NOTE_REs,
+    NOTE_MIb = NOTE_REs,
+    NOTE_MI,
+    NOTE_FA,
+    NOTE_FAs,
+    NOTE_SOLb = NOTE_FAs,
+    NOTE_SOL,
+    NOTE_SOLs,
+    NOTE_LAb = NOTE_SOLs,
+    NOTE_LA,
+    NOTE_LAs,
+    NOTE_SIb = NOTE_LAs,
+    NOTE_SI,
+};
+```
+
+### NOTE_C and others
+
+```c
+enum {
+    NOTE_C = 0,
+    NOTE_Cs,
+    NOTE_Db = NOTE_Cs,
+    NOTE_D,
+    NOTE_Ds,
+    NOTE_Eb = NOTE_Ds,
+    NOTE_E,
+    NOTE_F,
+    NOTE_Fs,
+    NOTE_Gb = NOTE_Fs,
+    NOTE_G,
+    NOTE_Gs,
+    NOTE_Ab = NOTE_Gs,
+    NOTE_A,
+    NOTE_As,
+    NOTE_Bb = NOTE_As,
+    NOTE_B,
+};
+```
 
 ### ASNDVoiceCallback
 

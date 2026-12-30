@@ -159,7 +159,7 @@ Register an user's interrupt callback. This may be used to handle DSP interrupts
 ### dsptask_t
 
 ```c
-typedef struct _dsp_task {
+struct _dsp_task {
     vu32 state;
     vu32 prio;
     vu32 flags;
@@ -177,7 +177,8 @@ typedef struct _dsp_task {
     DSPTaskCallback req_cb;
     struct _dsp_task *next;
     struct _dsp_task *prev;
-} dsptask_t;
+};
+typedef struct _dsp_task dsptask_t;
 ```
 
 forward typdef to struct [`_dsp_task`](#dsptask_t). This struture holds certain DSP task information for execution.

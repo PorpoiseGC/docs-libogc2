@@ -37,13 +37,13 @@ s32 KEYBOARD_FlushEvents(void);
 ### MOD_ONESET
 
 ```c
-#define MOD_ONESET(val, mask)
+#define MOD_ONESET(val, mask) (((val) & (mask)) != 0)
 ```
 
 ### MOD_ALLSET
 
 ```c
-#define MOD_ALLSET(val, mask)
+#define MOD_ALLSET(val, mask) (((val) & (mask)) == (mask))
 ```
 
 ## Structures
@@ -51,12 +51,12 @@ s32 KEYBOARD_FlushEvents(void);
 ### keyboard_event
 
 ```c
-struct keyboard_event {
+typedef struct {
     keyboard_event_type type;
     u16 modifiers;
     u8 keycode;
     u16 symbol;
-};
+} keyboard_event;
 ```
 
 ## Types

@@ -4,7 +4,7 @@
 
 `#include <ogc/machine/asm.h>`
 
-**Compared with libogc:** 156 new, 16 changed.
+**Compared with libogc:** 156 new.
 
 ## Macros
 
@@ -13,7 +13,7 @@
 **New in libogc2**
 
 ```c
-#define THRM1_THRESHOLD(n)
+#define THRM1_THRESHOLD(n) (((n) << 23) & THRM1_THRESHOLD_MASK)
 ```
 
 ### THRM2_THRESHOLD
@@ -21,7 +21,7 @@
 **New in libogc2**
 
 ```c
-#define THRM2_THRESHOLD(n)
+#define THRM2_THRESHOLD(n) THRM1_THRESHOLD(n)
 ```
 
 ### THRM3_CALIBRATION
@@ -29,7 +29,7 @@
 **New in libogc2**
 
 ```c
-#define THRM3_CALIBRATION(x)
+#define THRM3_CALIBRATION(x) (((x) << 25) & THRM3_CALIBRATION_MASK)
 ```
 
 ### THRM3_SITV
@@ -37,7 +37,7 @@
 **New in libogc2**
 
 ```c
-#define THRM3_SITV(n)
+#define THRM3_SITV(n) (((n) << 1) & THRM3_SITV_MASK)
 ```
 
 ## Constants
@@ -232,22 +232,22 @@
 | `ECID1` | `925` | New |
 | `ECID2` | `926` | New |
 | `ECID3` | `927` | New |
-| `MSR_POW` | `0x00040000` | Was `PPCBIT(13)` |
-| `MSR_ILE` | `0x00010000` | Was `PPCBIT(15)` |
-| `MSR_EE` | `0x00008000` | Was `PPCBIT(16)` |
-| `MSR_PR` | `0x00004000` | Was `PPCBIT(17)` |
-| `MSR_FP` | `0x00002000` | Was `PPCBIT(18)` |
-| `MSR_ME` | `0x00001000` | Was `PPCBIT(19)` |
-| `MSR_FE0` | `0x00000800` | Was `PPCBIT(20)` |
-| `MSR_SE` | `0x00000400` | Was `PPCBIT(21)` |
-| `MSR_BE` | `0x00000200` | Was `PPCBIT(22)` |
-| `MSR_FE1` | `0x00000100` | Was `PPCBIT(23)` |
-| `MSR_IP` | `0x00000040` | Was `PPCBIT(25)` |
-| `MSR_IR` | `0x00000020` | Was `PPCBIT(26)` |
-| `MSR_DR` | `0x00000010` | Was `PPCBIT(27)` |
-| `MSR_PM` | `0x00000004` | Was `PPCBIT(29)` |
-| `MSR_RI` | `0x00000002` | Was `PPCBIT(30)` |
-| `MSR_LE` | `0x00000001` | Was `PPCBIT(31)` |
+| `MSR_POW` | `0x00040000` |  |
+| `MSR_ILE` | `0x00010000` |  |
+| `MSR_EE` | `0x00008000` |  |
+| `MSR_PR` | `0x00004000` |  |
+| `MSR_FP` | `0x00002000` |  |
+| `MSR_ME` | `0x00001000` |  |
+| `MSR_FE0` | `0x00000800` |  |
+| `MSR_SE` | `0x00000400` |  |
+| `MSR_BE` | `0x00000200` |  |
+| `MSR_FE1` | `0x00000100` |  |
+| `MSR_IP` | `0x00000040` |  |
+| `MSR_IR` | `0x00000020` |  |
+| `MSR_DR` | `0x00000010` |  |
+| `MSR_PM` | `0x00000004` |  |
+| `MSR_RI` | `0x00000002` |  |
+| `MSR_LE` | `0x00000001` |  |
 | `DSISR_NOHPTE` | `0x40000000` | New |
 | `DSISR_ST` | `0x02000000` | New |
 | `DSISR_DABR` | `0x00400000` | New |

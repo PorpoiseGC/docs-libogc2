@@ -4,7 +4,7 @@
 
 `#include <sdcard/card_io.h>`
 
-**Compared with libogc:** 49 new, 1 changed, 1 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 51 new, 1 changed, 1 [no longer there](#not-in-libogc2).
 
 ## Functions
 
@@ -63,7 +63,12 @@ s32 sdgecko_readSector(s32 drv_no, void *buf, u32 sector_no);
 ### sdgecko_readSectors
 
 ```c
-s32 sdgecko_readSectors(s32 drv_no, u32 sector_no, u32 num_sectors, void *buf);
+s32 sdgecko_readSectors(
+    s32 drv_no,
+    u32 sector_no,
+    u32 num_sectors,
+    void *buf
+);
 ```
 
 ### sdgecko_writeSector
@@ -77,7 +82,12 @@ s32 sdgecko_writeSector(s32 drv_no, const void *buf, u32 sector_no);
 ### sdgecko_writeSectors
 
 ```c
-s32 sdgecko_writeSectors(s32 drv_no, u32 sector_no, u32 num_sectors, const void *buf);
+s32 sdgecko_writeSectors(
+    s32 drv_no,
+    u32 sector_no,
+    u32 num_sectors,
+    const void *buf
+);
 ```
 
 ### sdgecko_doUnmount
@@ -189,7 +199,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 ### MANUFACTURER_ID
 
 ```c
-#define MANUFACTURER_ID(drv_no)
+#define MANUFACTURER_ID(drv_no) ((u8)(g_CID[drv_no][0]))
 ```
 
 ### OEM_APPLICATION_ID
@@ -197,7 +207,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define OEM_APPLICATION_ID(drv_no)
+#define OEM_APPLICATION_ID(drv_no) ((char[2]){g_CID[drv_no][1],g_CID[drv_no][2]})
 ```
 
 ### PRODUCT_NAME
@@ -205,7 +215,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define PRODUCT_NAME(drv_no)
+#define PRODUCT_NAME(drv_no) ((char[5]){g_CID[drv_no][3],g_CID[drv_no][4],g_CID[drv_no][5],g_CID[drv_no][6],g_CID[drv_no][7]})
 ```
 
 ### PRODUCT_REVISION
@@ -213,7 +223,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define PRODUCT_REVISION(drv_no)
+#define PRODUCT_REVISION(drv_no) ((u8)(g_CID[drv_no][8]))
 ```
 
 ### PRODUCT_SERIAL_NUMBER
@@ -221,7 +231,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define PRODUCT_SERIAL_NUMBER(drv_no)
+#define PRODUCT_SERIAL_NUMBER(drv_no) ((u32)((g_CID[drv_no][9]<<24)|(g_CID[drv_no][10]<<16)|(g_CID[drv_no][11]<<8)|g_CID[drv_no][12]))
 ```
 
 ### MANUFACTURING_DATE
@@ -229,7 +239,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define MANUFACTURING_DATE(drv_no)
+#define MANUFACTURING_DATE(drv_no) ((u16)(((g_CID[drv_no][13]&0x0f)<<8)|g_CID[drv_no][14]))
 ```
 
 ### CSD_STRUCTURE
@@ -237,7 +247,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define CSD_STRUCTURE(drv_no)
+#define CSD_STRUCTURE(drv_no) ((u8)((g_CSD[drv_no][0]>>6)&0x03))
 ```
 
 ### TRAN_SPEED
@@ -245,7 +255,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define TRAN_SPEED(drv_no)
+#define TRAN_SPEED(drv_no) ((u8)(g_CSD[drv_no][3]))
 ```
 
 ### CCC
@@ -253,25 +263,25 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define CCC(drv_no)
+#define CCC(drv_no) ((u16)((g_CSD[drv_no][4]<<4)|((g_CSD[drv_no][5]>>4)&0x0f)))
 ```
 
 ### READ_BL_LEN
 
 ```c
-#define READ_BL_LEN(drv_no)
+#define READ_BL_LEN(drv_no) ((u8)(g_CSD[drv_no][5]&0x0f))
 ```
 
 ### C_SIZE
 
 ```c
-#define C_SIZE(drv_no)
+#define C_SIZE(drv_no) ((u16)(((g_CSD[drv_no][6]&0x03)<<10)|(g_CSD[drv_no][7]<<2)|((g_CSD[drv_no][8]>>6)&0x03)))
 ```
 
 ### C_SIZE_MULT
 
 ```c
-#define C_SIZE_MULT(drv_no)
+#define C_SIZE_MULT(drv_no) ((u8)(((g_CSD[drv_no][9]&0x03)<<1)|((g_CSD[drv_no][10]>>7)&0x01)))
 ```
 
 ### C_SIZE1
@@ -279,7 +289,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define C_SIZE1(drv_no)
+#define C_SIZE1(drv_no) ((u32)(((g_CSD[drv_no][7]&0x3f)<<16)|(g_CSD[drv_no][8]<<8)|g_CSD[drv_no][9]))
 ```
 
 ### C_SIZE2
@@ -293,7 +303,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 ### WRITE_BL_LEN
 
 ```c
-#define WRITE_BL_LEN(drv_no)
+#define WRITE_BL_LEN(drv_no) ((u8)(((g_CSD[drv_no][12]&0x03)<<2)|((g_CSD[drv_no][13]>>6)&0x03)))
 ```
 
 ### PERM_WRITE_PROTECT
@@ -301,7 +311,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define PERM_WRITE_PROTECT(drv_no)
+#define PERM_WRITE_PROTECT(drv_no) ((u8)((g_CSD[drv_no][14]>>5)&0x01))
 ```
 
 ### TMP_WRITE_PROTECT
@@ -309,7 +319,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define TMP_WRITE_PROTECT(drv_no)
+#define TMP_WRITE_PROTECT(drv_no) ((u8)((g_CSD[drv_no][14]>>4)&0x01))
 ```
 
 ### DAT_BUS_WIDTH
@@ -317,7 +327,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define DAT_BUS_WIDTH(drv_no)
+#define DAT_BUS_WIDTH(drv_no) ((u8)((g_CardStatus[drv_no][0]>>6)&0x03))
 ```
 
 ### SECURED_MODE
@@ -325,7 +335,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define SECURED_MODE(drv_no)
+#define SECURED_MODE(drv_no) ((u8)((g_CardStatus[drv_no][0]>>5)&0x01))
 ```
 
 ### SECURE_CMD_STATUS
@@ -333,7 +343,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define SECURE_CMD_STATUS(drv_no)
+#define SECURE_CMD_STATUS(drv_no) ((u8)(g_CardStatus[drv_no][1]&0x07))
 ```
 
 ### SD_CARD_TYPE
@@ -341,7 +351,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define SD_CARD_TYPE(drv_no)
+#define SD_CARD_TYPE(drv_no) ((u16)((g_CardStatus[drv_no][2]<<8)|g_CardStatus[drv_no][3]))
 ```
 
 ### SIZE_OF_PROTECTED_AREA
@@ -357,7 +367,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define SPEED_CLASS(drv_no)
+#define SPEED_CLASS(drv_no) ((u8)(g_CardStatus[drv_no][8]))
 ```
 
 ### PERFORMANCE_MOVE
@@ -365,7 +375,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define PERFORMANCE_MOVE(drv_no)
+#define PERFORMANCE_MOVE(drv_no) ((u8)(g_CardStatus[drv_no][9]))
 ```
 
 ### AU_SIZE
@@ -373,7 +383,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define AU_SIZE(drv_no)
+#define AU_SIZE(drv_no) ((u8)((g_CardStatus[drv_no][10]>>4)&0x0f))
 ```
 
 ### ERASE_SIZE
@@ -381,7 +391,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define ERASE_SIZE(drv_no)
+#define ERASE_SIZE(drv_no) ((u16)((g_CardStatus[drv_no][11]<<8)|g_CardStatus[drv_no][12]))
 ```
 
 ### ERASE_TIMEOUT
@@ -389,7 +399,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define ERASE_TIMEOUT(drv_no)
+#define ERASE_TIMEOUT(drv_no) ((u8)((g_CardStatus[drv_no][13]>>2)&0x3f))
 ```
 
 ### ERASE_OFFSET
@@ -397,7 +407,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define ERASE_OFFSET(drv_no)
+#define ERASE_OFFSET(drv_no) ((u8)(g_CardStatus[drv_no][13]&0x03))
 ```
 
 ### UHS_SPEED_GRADE
@@ -405,7 +415,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define UHS_SPEED_GRADE(drv_no)
+#define UHS_SPEED_GRADE(drv_no) ((u8)((g_CardStatus[drv_no][14]>>4)&0x0f))
 ```
 
 ### UHS_AU_SIZE
@@ -413,7 +423,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define UHS_AU_SIZE(drv_no)
+#define UHS_AU_SIZE(drv_no) ((u8)(g_CardStatus[drv_no][14]&0x0f))
 ```
 
 ### VIDEO_SPEED_CLASS
@@ -421,7 +431,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define VIDEO_SPEED_CLASS(drv_no)
+#define VIDEO_SPEED_CLASS(drv_no) ((u8)(g_CardStatus[drv_no][15]))
 ```
 
 ### VSC_AU_SIZE
@@ -429,7 +439,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define VSC_AU_SIZE(drv_no)
+#define VSC_AU_SIZE(drv_no) ((u16)(((g_CardStatus[drv_no][16]&0x03)<<8)|g_CardStatus[drv_no][17]))
 ```
 
 ### SUS_ADDR
@@ -445,7 +455,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define APP_PERF_CLASS(drv_no)
+#define APP_PERF_CLASS(drv_no) ((u8)(g_CardStatus[drv_no][21]&0x0f))
 ```
 
 ### PERFORMANCE_ENHANCE
@@ -453,7 +463,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define PERFORMANCE_ENHANCE(drv_no)
+#define PERFORMANCE_ENHANCE(drv_no) ((u8)(g_CardStatus[drv_no][22]))
 ```
 
 ### WP_UPC_SUPPORT
@@ -461,7 +471,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define WP_UPC_SUPPORT(drv_no)
+#define WP_UPC_SUPPORT(drv_no) ((u8)((g_CardStatus[drv_no][24]>>3)&0x01))
 ```
 
 ### BOOT_PARTITION_SUPPORT
@@ -469,7 +479,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define BOOT_PARTITION_SUPPORT(drv_no)
+#define BOOT_PARTITION_SUPPORT(drv_no) ((u8)((g_CardStatus[drv_no][24]>>2)&0x01))
 ```
 
 ### DISCARD_SUPPORT
@@ -477,7 +487,7 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define DISCARD_SUPPORT(drv_no)
+#define DISCARD_SUPPORT(drv_no) ((u8)((g_CardStatus[drv_no][24]>>1)&0x01))
 ```
 
 ### FULE_SUPPORT
@@ -485,7 +495,31 @@ bool sdgecko_isInitialized(s32 drv_no);
 **New in libogc2**
 
 ```c
-#define FULE_SUPPORT(drv_no)
+#define FULE_SUPPORT(drv_no) ((u8)(g_CardStatus[drv_no][24]&0x01))
+```
+
+## Types
+
+### CARDIO_ADDRESSING_BYTE and others
+
+**New in libogc2**
+
+```c
+enum {
+    CARDIO_ADDRESSING_BYTE = 0,
+    CARDIO_ADDRESSING_BLOCK,
+};
+```
+
+### CARDIO_TRANSFER_IMM and others
+
+**New in libogc2**
+
+```c
+enum {
+    CARDIO_TRANSFER_IMM = 0,
+    CARDIO_TRANSFER_DMA,
+};
 ```
 
 ## Variables

@@ -37,13 +37,25 @@ s32 TPL_GetTexture(TPLFile *tdf, s32 id, GXTexObj *texObj);
 ### TPL_GetTextureCI
 
 ```c
-s32 TPL_GetTextureCI(TPLFile *tdf, s32 id, GXTexObj *texObj, GXTlutObj *tlutObj, u8 tluts);
+s32 TPL_GetTextureCI(
+    TPLFile *tdf,
+    s32 id,
+    GXTexObj *texObj,
+    GXTlutObj *tlutObj,
+    u8 tluts
+);
 ```
 
 ### TPL_GetTextureInfo
 
 ```c
-s32 TPL_GetTextureInfo(TPLFile *tdf, s32 id, u32 *fmt, u16 *width, u16 *height);
+s32 TPL_GetTextureInfo(
+    TPLFile *tdf,
+    s32 id,
+    u32 *fmt,
+    u16 *width,
+    u16 *height
+);
 ```
 
 ### TPL_CloseTPLFile

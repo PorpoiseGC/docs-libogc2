@@ -25,7 +25,10 @@ WIIUSE_EXPORT int wiiuse_register(struct wiimote_listen_t *wml, struct bd_addr *
 ### wiiuse_init
 
 ```c
-WIIUSE_EXPORT struct wiimote_t **wiiuse_init(int wiimotes, wii_event_cb event_cb);
+WIIUSE_EXPORT struct wiimote_t **wiiuse_init(
+    int wiimotes,
+    wii_event_cb event_cb
+);
 ```
 
 ### wiiuse_sensorbar_enable
@@ -61,7 +64,11 @@ WIIUSE_EXPORT void wiiuse_toggle_rumble(struct wiimote_t *wm);
 ### wiiuse_set_leds
 
 ```c
-WIIUSE_EXPORT void wiiuse_set_leds(struct wiimote_t *wm, int leds, cmd_blk_cb cb);
+WIIUSE_EXPORT void wiiuse_set_leds(
+    struct wiimote_t *wm,
+    int leds,
+    cmd_blk_cb cb
+);
 ```
 
 ### wiiuse_motion_sensing
@@ -73,13 +80,25 @@ WIIUSE_EXPORT void wiiuse_motion_sensing(struct wiimote_t *wm, int status);
 ### wiiuse_read_data
 
 ```c
-WIIUSE_EXPORT int wiiuse_read_data(struct wiimote_t *wm, ubyte *buffer, unsigned int offset, unsigned short len, cmd_blk_cb cb);
+WIIUSE_EXPORT int wiiuse_read_data(
+    struct wiimote_t *wm,
+    ubyte *buffer,
+    unsigned int offset,
+    unsigned short len,
+    cmd_blk_cb cb
+);
 ```
 
 ### wiiuse_write_data
 
 ```c
-WIIUSE_EXPORT int wiiuse_write_data(struct wiimote_t *wm, unsigned int addr, ubyte *data, ubyte len, cmd_blk_cb cb);
+WIIUSE_EXPORT int wiiuse_write_data(
+    struct wiimote_t *wm,
+    unsigned int addr,
+    ubyte *data,
+    ubyte len,
+    cmd_blk_cb cb
+);
 ```
 
 ### wiiuse_status
@@ -91,25 +110,40 @@ WIIUSE_EXPORT void wiiuse_status(struct wiimote_t *wm, cmd_blk_cb cb);
 ### wiiuse_get_by_id
 
 ```c
-WIIUSE_EXPORT struct wiimote_t *wiiuse_get_by_id(struct wiimote_t **wm, int wiimotes, int unid);
+WIIUSE_EXPORT struct wiimote_t *wiiuse_get_by_id(
+    struct wiimote_t **wm,
+    int wiimotes,
+    int unid
+);
 ```
 
 ### wiiuse_set_flags
 
 ```c
-WIIUSE_EXPORT int wiiuse_set_flags(struct wiimote_t *wm, int enable, int disable);
+WIIUSE_EXPORT int wiiuse_set_flags(
+    struct wiimote_t *wm,
+    int enable,
+    int disable
+);
 ```
 
 ### wiiuse_set_smooth_alpha
 
 ```c
-WIIUSE_EXPORT float wiiuse_set_smooth_alpha(struct wiimote_t *wm, float alpha);
+WIIUSE_EXPORT float wiiuse_set_smooth_alpha(
+    struct wiimote_t *wm,
+    float alpha
+);
 ```
 
 ### wiiuse_set_bluetooth_stack
 
 ```c
-WIIUSE_EXPORT void wiiuse_set_bluetooth_stack(struct wiimote_t **wm, int wiimotes, enum win_bt_stack_t type);
+WIIUSE_EXPORT void wiiuse_set_bluetooth_stack(
+    struct wiimote_t **wm,
+    int wiimotes,
+    enum win_bt_stack_t type
+);
 ```
 
 ### wiiuse_resync
@@ -121,19 +155,33 @@ WIIUSE_EXPORT void wiiuse_resync(struct wiimote_t *wm);
 ### wiiuse_set_timeout
 
 ```c
-WIIUSE_EXPORT void wiiuse_set_timeout(struct wiimote_t **wm, int wiimotes, ubyte normal_timeout, ubyte exp_timeout);
+WIIUSE_EXPORT void wiiuse_set_timeout(
+    struct wiimote_t **wm,
+    int wiimotes,
+    ubyte normal_timeout,
+    ubyte exp_timeout
+);
 ```
 
 ### wiiuse_write_streamdata
 
 ```c
-WIIUSE_EXPORT int wiiuse_write_streamdata(struct wiimote_t *wm, ubyte *data, ubyte len, cmd_blk_cb cb);
+WIIUSE_EXPORT int wiiuse_write_streamdata(
+    struct wiimote_t *wm,
+    ubyte *data,
+    ubyte len,
+    cmd_blk_cb cb
+);
 ```
 
 ### wiiuse_find
 
 ```c
-WIIUSE_EXPORT int wiiuse_find(struct wiimote_t **wm, int max_wiimotes, int timeout);
+WIIUSE_EXPORT int wiiuse_find(
+    struct wiimote_t **wm,
+    int max_wiimotes,
+    int timeout
+);
 ```
 
 ### wiiuse_connect
@@ -177,25 +225,38 @@ WIIUSE_EXPORT void wiiuse_set_ir(struct wiimote_t *wm, int status);
 ### wiiuse_set_ir_vres
 
 ```c
-WIIUSE_EXPORT void wiiuse_set_ir_vres(struct wiimote_t *wm, unsigned int x, unsigned int y);
+WIIUSE_EXPORT void wiiuse_set_ir_vres(
+    struct wiimote_t *wm,
+    unsigned int x,
+    unsigned int y
+);
 ```
 
 ### wiiuse_set_ir_position
 
 ```c
-WIIUSE_EXPORT void wiiuse_set_ir_position(struct wiimote_t *wm, enum ir_position_t pos);
+WIIUSE_EXPORT void wiiuse_set_ir_position(
+    struct wiimote_t *wm,
+    enum ir_position_t pos
+);
 ```
 
 ### wiiuse_set_aspect_ratio
 
 ```c
-WIIUSE_EXPORT void wiiuse_set_aspect_ratio(struct wiimote_t *wm, enum aspect_t aspect);
+WIIUSE_EXPORT void wiiuse_set_aspect_ratio(
+    struct wiimote_t *wm,
+    enum aspect_t aspect
+);
 ```
 
 ### wiiuse_set_ir_sensitivity
 
 ```c
-WIIUSE_EXPORT void wiiuse_set_ir_sensitivity(struct wiimote_t *wm, int level);
+WIIUSE_EXPORT void wiiuse_set_ir_sensitivity(
+    struct wiimote_t *wm,
+    int level
+);
 ```
 
 ### wiiuse_set_motion_plus
@@ -215,7 +276,7 @@ WIIUSE_EXPORT void wiiuse_set_speaker(struct wiimote_t *wm, int status);
 ### IS_PRESSED
 
 ```c
-#define IS_PRESSED(dev, button)
+#define IS_PRESSED(dev, button) ((dev->btns & button) == button)
 ```
 
 Check if a button is pressed.
@@ -230,7 +291,7 @@ Check if a button is pressed.
 ### IS_HELD
 
 ```c
-#define IS_HELD(dev, button)
+#define IS_HELD(dev, button) ((dev->btns_held & button) == button)
 ```
 
 Check if a button is being held.
@@ -245,7 +306,7 @@ Check if a button is being held.
 ### IS_RELEASED
 
 ```c
-#define IS_RELEASED(dev, button)
+#define IS_RELEASED(dev, button) ((dev->btns_released & button) == button)
 ```
 
 Check if a button is released on this event.
@@ -262,7 +323,7 @@ This does not mean the button is not pressed, it means this button was just now 
 ### IS_JUST_PRESSED
 
 ```c
-#define IS_JUST_PRESSED(dev, button)
+#define IS_JUST_PRESSED(dev, button) (IS_PRESSED(dev, button) && !IS_HELD(dev, button))
 ```
 
 Check if a button has just been pressed this event.
@@ -290,31 +351,31 @@ Return the IR sensitivity level.
 ### WIIUSE_USING_ACC
 
 ```c
-#define WIIUSE_USING_ACC(wm)
+#define WIIUSE_USING_ACC(wm) ((wm->state & 0x00100) == 0x00100)
 ```
 
 ### WIIUSE_USING_EXP
 
 ```c
-#define WIIUSE_USING_EXP(wm)
+#define WIIUSE_USING_EXP(wm) ((wm->state & 0x00200) == 0x00200)
 ```
 
 ### WIIUSE_USING_IR
 
 ```c
-#define WIIUSE_USING_IR(wm)
+#define WIIUSE_USING_IR(wm) ((wm->state & 0x00400) == 0x00400)
 ```
 
 ### WIIUSE_USING_SPEAKER
 
 ```c
-#define WIIUSE_USING_SPEAKER(wm)
+#define WIIUSE_USING_SPEAKER(wm) ((wm->state & 0x00800) == 0x00800)
 ```
 
 ### WIIUSE_IS_LED_SET
 
 ```c
-#define WIIUSE_IS_LED_SET(wm, num)
+#define WIIUSE_IS_LED_SET(wm, num) ((wm->leds & WIIMOTE_LED_##num) == WIIMOTE_LED_##num)
 ```
 
 ## Structures
@@ -356,10 +417,9 @@ struct cmd_blk_t {
 ### vec2b_t
 
 ```c
-struct vec2b_t {
-    ubyte x;
-    ubyte y;
-};
+typedef struct vec2b_t {
+    ubyte x, y;
+} vec2b_t;
 ```
 
 Unsigned x,y byte vector.
@@ -367,11 +427,9 @@ Unsigned x,y byte vector.
 ### vec3b_t
 
 ```c
-struct vec3b_t {
-    ubyte x;
-    ubyte y;
-    ubyte z;
-};
+typedef struct vec3b_t {
+    ubyte x, y, z;
+} vec3b_t;
 ```
 
 Unsigned x,y,z byte vector.
@@ -379,21 +437,17 @@ Unsigned x,y,z byte vector.
 ### vec3w_t
 
 ```c
-struct vec3w_t {
-    uword x;
-    uword y;
-    uword z;
-};
+typedef struct vec3w_t {
+    uword x, y, z;
+} vec3w_t;
 ```
 
 ### vec3f_t
 
 ```c
-struct vec3f_t {
-    float x;
-    float y;
-    float z;
-};
+typedef struct vec3f_t {
+    float x, y, z;
+} vec3f_t;
 ```
 
 Signed x,y,z float struct.
@@ -401,13 +455,13 @@ Signed x,y,z float struct.
 ### orient_t
 
 ```c
-struct orient_t {
+typedef struct orient_t {
     float roll;
     float pitch;
     float yaw;
     float a_roll;
     float a_pitch;
-};
+} orient_t;
 ```
 
 Orientation struct.
@@ -424,11 +478,9 @@ Yaw, pitch, and roll range from -180 to 180 degrees.
 ### gforce_t
 
 ```c
-struct gforce_t {
-    float x;
-    float y;
-    float z;
-};
+typedef struct gforce_t {
+    float x, y, z;
+} gforce_t;
 ```
 
 Gravity force struct.
@@ -436,13 +488,13 @@ Gravity force struct.
 ### accel_t
 
 ```c
-struct accel_t {
+typedef struct accel_t {
     struct vec3w_t cal_zero;
     struct vec3w_t cal_g;
     float st_roll;
     float st_pitch;
     float st_alpha;
-};
+} accel_t;
 ```
 
 Accelerometer struct. For any device with an accelerometer.
@@ -458,12 +510,12 @@ Accelerometer struct. For any device with an accelerometer.
 ### ir_dot_t
 
 ```c
-struct ir_dot_t {
+typedef struct ir_dot_t {
     ubyte visible;
     short rx;
     short ry;
     ubyte size;
-};
+} ir_dot_t;
 ```
 
 A single IR source.
@@ -478,29 +530,28 @@ A single IR source.
 ### fdot_t
 
 ```c
-struct fdot_t {
-    float x;
-    float y;
-};
+typedef struct fdot_t {
+    float x,y;
+} fdot_t;
 ```
 
 ### sb_t
 
 ```c
-struct sb_t {
+typedef struct sb_t {
     fdot_t dots[2];
     fdot_t acc_dots[2];
     fdot_t rot_dots[2];
     float angle;
     float off_angle;
     float score;
-};
+} sb_t;
 ```
 
 ### ir_t
 
 ```c
-struct ir_t {
+typedef struct ir_t {
     struct ir_dot_t dot[4];
     ubyte num_dots;
     int state;
@@ -523,7 +574,7 @@ struct ir_t {
     enum ir_position_t pos;
     unsigned int vres[2];
     int offset[2];
-};
+} ir_t;
 ```
 
 IR struct. Hold all data related to the IR tracking.
@@ -556,14 +607,14 @@ IR struct. Hold all data related to the IR tracking.
 ### joystick_t
 
 ```c
-struct joystick_t {
+typedef struct joystick_t {
     struct vec2b_t max;
     struct vec2b_t min;
     struct vec2b_t center;
     struct vec2b_t pos;
     float ang;
     float mag;
-};
+} joystick_t;
 ```
 
 Joystick calibration structure.
@@ -584,10 +635,10 @@ The magnitude *mag* is the distance from the center to where the joystick is bei
 ### nunchuk_t
 
 ```c
-struct nunchuk_t {
+typedef struct nunchuk_t {
     struct accel_t accel_calib;
     struct joystick_t js;
-    int *flags;
+    int* flags;
     ubyte btns;
     ubyte btns_last;
     ubyte btns_held;
@@ -595,7 +646,7 @@ struct nunchuk_t {
     struct vec3w_t accel;
     struct orient_t orient;
     struct gforce_t gforce;
-};
+} nunchuk_t;
 ```
 
 Nunchuk expansion device.
@@ -618,7 +669,7 @@ Nunchuk expansion device.
 **Changed from libogc**
 
 ```c
-struct classic_ctrl_t {
+typedef struct classic_ctrl_t {
     uword btns;
     uword btns_last;
     uword btns_held;
@@ -629,14 +680,14 @@ struct classic_ctrl_t {
     float l_shoulder;
     struct joystick_t ljs;
     struct joystick_t rjs;
-    ubyte type;
-};
+   ubyte type;
+} classic_ctrl_t;
 ```
 
 In libogc:
 
 ```c
-struct classic_ctrl_t {
+typedef struct classic_ctrl_t {
     u32 btns;
     u32 btns_last;
     u32 btns_held;
@@ -651,7 +702,7 @@ struct classic_ctrl_t {
     ubyte charging;
     ubyte wired;
     ubyte battery;
-};
+} classic_ctrl_t;
 ```
 
 Classic controller expansion device.
@@ -673,7 +724,7 @@ Classic controller expansion device.
 **Changed from libogc**
 
 ```c
-struct guitar_hero_3_t {
+typedef struct guitar_hero_3_t {
     uword btns;
     uword btns_last;
     uword btns_held;
@@ -683,13 +734,13 @@ struct guitar_hero_3_t {
     float whammy_bar;
     int touch_bar;
     struct joystick_t js;
-};
+} guitar_hero_3_t;
 ```
 
 In libogc:
 
 ```c
-struct guitar_hero_3_t {
+typedef struct guitar_hero_3_t {
     short btns;
     short btns_last;
     short btns_held;
@@ -699,7 +750,7 @@ struct guitar_hero_3_t {
     ubyte tb_raw;
     int touch_bar;
     struct joystick_t js;
-};
+} guitar_hero_3_t;
 ```
 
 Guitar Hero 3 expansion device.
@@ -717,7 +768,7 @@ Guitar Hero 3 expansion device.
 ### wii_board_t
 
 ```c
-struct wii_board_t {
+typedef struct wii_board_t {
     float tl;
     float tr;
     float bl;
@@ -732,7 +783,7 @@ struct wii_board_t {
     short cbr[3];
     float x;
     float y;
-};
+} wii_board_t;
 ```
 
 Wii Balance Board expansion device.
@@ -754,15 +805,16 @@ Wii Motion Plus expansion device.
 ### expansion_t
 
 ```c
-struct expansion_t {
+typedef struct expansion_t {
     int type;
-    struct nunchuk_t nunchuk;
-    struct classic_ctrl_t classic;
-    struct guitar_hero_3_t gh3;
-    struct wii_board_t wb;
-    struct motion_plus_t mp;
-    union expansion_t ;
-};
+    union {
+        struct nunchuk_t nunchuk;
+        struct classic_ctrl_t classic;
+        struct guitar_hero_3_t gh3;
+  struct wii_board_t wb;
+        struct motion_plus_t mp;
+    };
+} expansion_t;
 ```
 
 Generic expansion device plugged into wiimote.
@@ -776,23 +828,23 @@ Generic expansion device plugged into wiimote.
 **Changed from libogc**
 
 ```c
-struct wiimote_state_t {
+typedef struct wiimote_state_t {
     uword btns;
     struct ir_t ir;
     struct vec3w_t accel;
     struct expansion_t exp;
-};
+} wiimote_state_t;
 ```
 
 In libogc:
 
 ```c
-struct wiimote_state_t {
+typedef struct wiimote_state_t {
     unsigned short btns;
     struct ir_t ir;
     struct vec3w_t accel;
     struct expansion_t exp;
-};
+} wiimote_state_t;
 ```
 
 Significant data from the previous event.
@@ -804,18 +856,36 @@ Significant data from the previous event.
 ```c
 typedef struct wiimote_t {
     WCONST int unid;
-    WCONST lwp_queue cmdq;
-    WCONST struct bd_addr bdaddr;
-    WCONST char bdaddr_str[18];
-    WCONST struct bte_pcb *sock;
-    WCONST wii_event_cb event_cb;
+    #if defined(_WIN32)
+        WCONST HANDLE dev_handle;
+        WCONST OVERLAPPED hid_overlap;
+        WCONST enum win_bt_stack_t stack;
+        WCONST int timeout;
+        WCONST ubyte normal_timeout;
+        WCONST ubyte exp_timeout;
+    #elif defined(GEKKO)
+        WCONST lwp_queue cmdq;
+        WCONST struct bd_addr bdaddr;
+        WCONST char bdaddr_str[18];
+        WCONST struct bte_pcb *sock;
+        WCONST wii_event_cb event_cb;
+    #elif defined(unix)
+        WCONST bdaddr_t bdaddr;
+        WCONST char bdaddr_str[18];
+        WCONST int out_sock;
+        WCONST int in_sock;
+    #endif
     WCONST int state;
     WCONST ubyte leds;
+#ifdef GEKKO
     WCONST ubyte battery_level;
+#else
+    WCONST float battery_level;
+#endif
     WCONST int flags;
     WCONST ubyte handshake_state;
     WCONST ubyte expansion_state;
-    WCONST struct data_req_t *data_req;
+    WCONST struct data_req_t* data_req;
     WCONST struct cmd_blk_t *cmd_head;
     WCONST struct cmd_blk_t *cmd_tail;
     WCONST struct accel_t accel_calib;
@@ -840,19 +910,37 @@ In libogc:
 ```c
 typedef struct wiimote_t {
     WCONST int unid;
-    WCONST lwp_queue cmdq;
-    WCONST u8 *queue_buffer;
-    WCONST struct bd_addr bdaddr;
-    WCONST char bdaddr_str[18];
-    WCONST struct bte_pcb *sock;
-    WCONST wii_event_cb event_cb;
+    #if defined(_WIN32)
+        WCONST HANDLE dev_handle;
+        WCONST OVERLAPPED hid_overlap;
+        WCONST enum win_bt_stack_t stack;
+        WCONST int timeout;
+        WCONST ubyte normal_timeout;
+        WCONST ubyte exp_timeout;
+    #elif defined(GEKKO)
+        WCONST lwp_queue cmdq;
+        WCONST u8 *queue_buffer;
+        WCONST struct bd_addr bdaddr;
+        WCONST char bdaddr_str[18];
+        WCONST struct bte_pcb *sock;
+        WCONST wii_event_cb event_cb;
+    #elif defined(unix)
+        WCONST bdaddr_t bdaddr;
+        WCONST char bdaddr_str[18];
+        WCONST int out_sock;
+        WCONST int in_sock;
+    #endif
     WCONST int state;
     WCONST ubyte leds;
+#ifdef GEKKO
     WCONST ubyte battery_level;
+#else
+    WCONST float battery_level;
+#endif
     WCONST int flags;
     WCONST ubyte handshake_state;
     WCONST ubyte expansion_state;
-    WCONST struct data_req_t *data_req;
+    WCONST struct data_req_t* data_req;
     WCONST struct cmd_blk_t *cmd_head;
     WCONST struct cmd_blk_t *cmd_tail;
     WCONST struct accel_t accel_calib;

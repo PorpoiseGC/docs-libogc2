@@ -63,7 +63,7 @@ lwp_obj *__lwp_objmgr_getnoprotection(lwp_objinfo *info, u32 id);
 **New in libogc2**
 
 ```c
-#define LWP_OBJMASKTYPE(type)
+#define LWP_OBJMASKTYPE(type) ((type)<<16)
 ```
 
 ### LWP_OBJMASKID
@@ -71,7 +71,7 @@ lwp_obj *__lwp_objmgr_getnoprotection(lwp_objinfo *info, u32 id);
 **New in libogc2**
 
 ```c
-#define LWP_OBJMASKID(id)
+#define LWP_OBJMASKID(id) ((id)&0xffff)
 ```
 
 ### LWP_OBJTYPE
@@ -79,7 +79,7 @@ lwp_obj *__lwp_objmgr_getnoprotection(lwp_objinfo *info, u32 id);
 **New in libogc2**
 
 ```c
-#define LWP_OBJTYPE(id)
+#define LWP_OBJTYPE(id) ((id)>>16)
 ```
 
 ## Structures
@@ -101,7 +101,7 @@ typedef struct _lwp_obj {
 **New in libogc2**
 
 ```c
-typedef struct _lwp_objinfo {
+struct _lwp_objinfo {
     u32 min_id;
     u32 max_id;
     u32 max_nodes;
@@ -110,5 +110,6 @@ typedef struct _lwp_objinfo {
     void *obj_blocks;
     lwp_queue inactives;
     u32 inactives_cnt;
-} lwp_objinfo;
+};
+typedef struct _lwp_objinfo lwp_objinfo;
 ```

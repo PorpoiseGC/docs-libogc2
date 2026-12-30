@@ -6,7 +6,7 @@
 
 Interrupt subsystem.
 
-**Compared with libogc:** 33 new, 7 changed, 1 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 33 new, 36 changed, 1 [no longer there](#not-in-libogc2).
 
 ## Functions
 
@@ -21,7 +21,7 @@ irq_handler_t IRQ_Request(u32 nIrq, irq_handler_t pHndl);
 In libogc:
 
 ```c
-MK_INLINE raw_irq_handler_t IRQ_Request(u32 nIrq, raw_irq_handler_t pHndl, void *pCtx);
+raw_irq_handler_t IRQ_Request(u32 nIrq, raw_irq_handler_t pHndl, void *pCtx);
 ```
 
 Register an interrupt handler.
@@ -44,7 +44,7 @@ irq_handler_t IRQ_Free(u32 nIrq);
 In libogc:
 
 ```c
-MK_INLINE raw_irq_handler_t IRQ_Free(u32 nIrq);
+raw_irq_handler_t IRQ_Free(u32 nIrq);
 ```
 
 Free an interrupt handler.
@@ -66,7 +66,7 @@ irq_handler_t IRQ_GetHandler(u32 nIrq);
 In libogc:
 
 ```c
-MK_INLINE raw_irq_handler_t IRQ_GetHandler(u32 nIrq);
+raw_irq_handler_t IRQ_GetHandler(u32 nIrq);
 ```
 
 Get the handler from interrupt number.
@@ -79,16 +79,8 @@ Get the handler from interrupt number.
 
 ### IRQ_Disable
 
-**Changed from libogc**
-
 ```c
 u32 IRQ_Disable(void);
-```
-
-In libogc:
-
-```c
-MK_INLINE u32 IRQ_Disable(void);
 ```
 
 Disable the complete IRQ subsystem. No interrupts will be served. Multithreading kernel fully disabled.
@@ -97,16 +89,8 @@ Disable the complete IRQ subsystem. No interrupts will be served. Multithreading
 
 ### IRQ_Restore
 
-**Changed from libogc**
-
 ```c
 void IRQ_Restore(u32 level);
-```
-
-In libogc:
-
-```c
-MK_INLINE void IRQ_Restore(u32 level);
 ```
 
 Restore the IRQ subsystem with the given level. This is function should be used together with [`IRQ_Disable()`](#irq_disable)
@@ -117,30 +101,14 @@ Restore the IRQ subsystem with the given level. This is function should be used 
 
 ### __MaskIrq
 
-**Changed from libogc**
-
 ```c
 void __MaskIrq(u32 nMask);
 ```
 
-In libogc:
-
-```c
-MK_INLINE void __MaskIrq(u32 nMask);
-```
-
 ### __UnmaskIrq
-
-**Changed from libogc**
 
 ```c
 void __UnmaskIrq(u32 nMask);
-```
-
-In libogc:
-
-```c
-MK_INLINE void __UnmaskIrq(u32 nMask);
 ```
 
 ## Macros
@@ -148,7 +116,7 @@ MK_INLINE void __UnmaskIrq(u32 nMask);
 ### IRQMASK
 
 ```c
-#define IRQMASK(irq)
+#define IRQMASK(irq) (0x80000000u>>(irq))
 ```
 
 ## Types
@@ -199,39 +167,39 @@ function pointer typedef for the interrupt handler callback
 | `IRQ_PI_HSP` | `26` | New |
 | `IRQ_PI_ACR` | `27` | New, Wii only |
 | `IRQ_MAX` | `32` | New |
-| `IM_MEM0` | `IRQMASK(IRQ_MEM0)` |  |
-| `IM_MEM1` | `IRQMASK(IRQ_MEM1)` |  |
-| `IM_MEM2` | `IRQMASK(IRQ_MEM2)` |  |
-| `IM_MEM3` | `IRQMASK(IRQ_MEM3)` |  |
-| `IM_MEMADDRESS` | `IRQMASK(IRQ_MEMADDRESS)` |  |
-| `IM_MEM` | `(IM_MEM0\|IM_MEM1\|IM_MEM2\|IM_MEM3\|IM_MEMADDRESS)` |  |
-| `IM_DSP_AI` | `IRQMASK(IRQ_DSP_AI)` |  |
-| `IM_DSP_ARAM` | `IRQMASK(IRQ_DSP_ARAM)` |  |
-| `IM_DSP_DSP` | `IRQMASK(IRQ_DSP_DSP)` |  |
-| `IM_DSP` | `(IM_DSP_AI\|IM_DSP_ARAM\|IM_DSP_DSP)` |  |
-| `IM_AI` | `IRQMASK(IRQ_AI)` |  |
-| `IM_EXI0_EXI` | `IRQMASK(IRQ_EXI0_EXI)` |  |
-| `IM_EXI0_TC` | `IRQMASK(IRQ_EXI0_TC)` |  |
-| `IM_EXI0_EXT` | `IRQMASK(IRQ_EXI0_EXT)` |  |
-| `IM_EXI0` | `(IM_EXI0_EXI\|IM_EXI0_TC\|IM_EXI0_EXT)` |  |
-| `IM_EXI1_EXI` | `IRQMASK(IRQ_EXI1_EXI)` |  |
-| `IM_EXI1_TC` | `IRQMASK(IRQ_EXI1_TC)` |  |
-| `IM_EXI1_EXT` | `IRQMASK(IRQ_EXI1_EXT)` |  |
-| `IM_EXI1` | `(IM_EXI1_EXI\|IM_EXI1_TC\|IM_EXI1_EXT)` |  |
-| `IM_EXI2_EXI` | `IRQMASK(IRQ_EXI2_EXI)` |  |
-| `IM_EXI2_TC` | `IRQMASK(IRQ_EXI2_TC)` |  |
-| `IM_EXI2` | `(IM_EXI2_EXI\|IM_EXI2_TC)` |  |
-| `IM_EXI` | `(IM_EXI0\|IM_EXI1\|IM_EXI2)` |  |
-| `IM_PI_CP` | `IRQMASK(IRQ_PI_CP)` |  |
-| `IM_PI_PETOKEN` | `IRQMASK(IRQ_PI_PETOKEN)` |  |
-| `IM_PI_PEFINISH` | `IRQMASK(IRQ_PI_PEFINISH)` |  |
-| `IM_PI_SI` | `IRQMASK(IRQ_PI_SI)` |  |
-| `IM_PI_DI` | `IRQMASK(IRQ_PI_DI)` |  |
-| `IM_PI_RSW` | `IRQMASK(IRQ_PI_RSW)` |  |
-| `IM_PI_ERROR` | `IRQMASK(IRQ_PI_ERROR)` |  |
-| `IM_PI_VI` | `IRQMASK(IRQ_PI_VI)` |  |
-| `IM_PI_DEBUG` | `IRQMASK(IRQ_PI_DEBUG)` |  |
-| `IM_PI_HSP` | `IRQMASK(IRQ_PI_HSP)` |  |
+| `IM_MEM0` | `IRQMASK(IRQ_MEM0)` | Was `IRQMASK(IRQ_MEM0)` |
+| `IM_MEM1` | `IRQMASK(IRQ_MEM1)` | Was `IRQMASK(IRQ_MEM1)` |
+| `IM_MEM2` | `IRQMASK(IRQ_MEM2)` | Was `IRQMASK(IRQ_MEM2)` |
+| `IM_MEM3` | `IRQMASK(IRQ_MEM3)` | Was `IRQMASK(IRQ_MEM3)` |
+| `IM_MEMADDRESS` | `IRQMASK(IRQ_MEMADDRESS)` | Was `IRQMASK(IRQ_MEMADDRESS)` |
+| `IM_MEM` | `(IM_MEM0\|IM_MEM1\|IM_MEM2\|IM_MEM3\|IM_MEMADDRESS)` | Was `(IM_MEM0\|IM_MEM1\|IM_MEM2\|IM_MEM3\|IM_MEMADDRESS)` |
+| `IM_DSP_AI` | `IRQMASK(IRQ_DSP_AI)` | Was `IRQMASK(IRQ_DSP_AI)` |
+| `IM_DSP_ARAM` | `IRQMASK(IRQ_DSP_ARAM)` | Was `IRQMASK(IRQ_DSP_ARAM)` |
+| `IM_DSP_DSP` | `IRQMASK(IRQ_DSP_DSP)` | Was `IRQMASK(IRQ_DSP_DSP)` |
+| `IM_DSP` | `(IM_DSP_AI\|IM_DSP_ARAM\|IM_DSP_DSP)` | Was `(IM_DSP_AI\|IM_DSP_ARAM\|IM_DSP_DSP)` |
+| `IM_AI` | `IRQMASK(IRQ_AI)` | Was `IRQMASK(IRQ_AI)` |
+| `IM_EXI0_EXI` | `IRQMASK(IRQ_EXI0_EXI)` | Was `IRQMASK(IRQ_EXI0_EXI)` |
+| `IM_EXI0_TC` | `IRQMASK(IRQ_EXI0_TC)` | Was `IRQMASK(IRQ_EXI0_TC)` |
+| `IM_EXI0_EXT` | `IRQMASK(IRQ_EXI0_EXT)` | Was `IRQMASK(IRQ_EXI0_EXT)` |
+| `IM_EXI0` | `(IM_EXI0_EXI\|IM_EXI0_TC\|IM_EXI0_EXT)` | Was `(IM_EXI0_EXI\|IM_EXI0_TC\|IM_EXI0_EXT)` |
+| `IM_EXI1_EXI` | `IRQMASK(IRQ_EXI1_EXI)` | Was `IRQMASK(IRQ_EXI1_EXI)` |
+| `IM_EXI1_TC` | `IRQMASK(IRQ_EXI1_TC)` | Was `IRQMASK(IRQ_EXI1_TC)` |
+| `IM_EXI1_EXT` | `IRQMASK(IRQ_EXI1_EXT)` | Was `IRQMASK(IRQ_EXI1_EXT)` |
+| `IM_EXI1` | `(IM_EXI1_EXI\|IM_EXI1_TC\|IM_EXI1_EXT)` | Was `(IM_EXI1_EXI\|IM_EXI1_TC\|IM_EXI1_EXT)` |
+| `IM_EXI2_EXI` | `IRQMASK(IRQ_EXI2_EXI)` | Was `IRQMASK(IRQ_EXI2_EXI)` |
+| `IM_EXI2_TC` | `IRQMASK(IRQ_EXI2_TC)` | Was `IRQMASK(IRQ_EXI2_TC)` |
+| `IM_EXI2` | `(IM_EXI2_EXI\|IM_EXI2_TC)` | Was `(IM_EXI2_EXI\|IM_EXI2_TC)` |
+| `IM_EXI` | `(IM_EXI0\|IM_EXI1\|IM_EXI2)` | Was `(IM_EXI0\|IM_EXI1\|IM_EXI2)` |
+| `IM_PI_CP` | `IRQMASK(IRQ_PI_CP)` | Was `IRQMASK(IRQ_PI_CP)` |
+| `IM_PI_PETOKEN` | `IRQMASK(IRQ_PI_PETOKEN)` | Was `IRQMASK(IRQ_PI_PETOKEN)` |
+| `IM_PI_PEFINISH` | `IRQMASK(IRQ_PI_PEFINISH)` | Was `IRQMASK(IRQ_PI_PEFINISH)` |
+| `IM_PI_SI` | `IRQMASK(IRQ_PI_SI)` | Was `IRQMASK(IRQ_PI_SI)` |
+| `IM_PI_DI` | `IRQMASK(IRQ_PI_DI)` | Was `IRQMASK(IRQ_PI_DI)` |
+| `IM_PI_RSW` | `IRQMASK(IRQ_PI_RSW)` | Was `IRQMASK(IRQ_PI_RSW)` |
+| `IM_PI_ERROR` | `IRQMASK(IRQ_PI_ERROR)` | Was `IRQMASK(IRQ_PI_ERROR)` |
+| `IM_PI_VI` | `IRQMASK(IRQ_PI_VI)` | Was `IRQMASK(IRQ_PI_VI)` |
+| `IM_PI_DEBUG` | `IRQMASK(IRQ_PI_DEBUG)` | Was `IRQMASK(IRQ_PI_DEBUG)` |
+| `IM_PI_HSP` | `IRQMASK(IRQ_PI_HSP)` | Was `IRQMASK(IRQ_PI_HSP)` |
 | `IM_PI` | `(IM_PI_CP\|IM_PI_PETOKEN\|IM_PI_PEFINISH\|IM_PI_SI\|IM_PI_DI\|IM_PI_RSW\|IM_PI_ERROR\|IM_PI_VI…` | New |
 | `IM_PI_ACR` | `IRQMASK(IRQ_PI_ACR)` | New, Wii only |
 

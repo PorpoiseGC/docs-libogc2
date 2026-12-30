@@ -4,14 +4,14 @@
 
 `#include <wiikeyboard/wsksymdef.h>`
 
-**Compared with libogc:** 19 new, 205 changed, 2 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 19 new, 201 changed, 2 [no longer there](#not-in-libogc2).
 
 ## Macros
 
 ### KS_KEYCODE
 
 ```c
-#define KS_KEYCODE(v)
+#define KS_KEYCODE(v) ((v) | 0xe000)
 ```
 
 ### KS_GROUP
@@ -29,13 +29,13 @@
 ### KB_ENCODING
 
 ```c
-#define KB_ENCODING(e)
+#define KB_ENCODING(e) ((e) & 0x0000ff00)
 ```
 
 ### KB_VARIANT
 
 ```c
-#define KB_VARIANT(e)
+#define KB_VARIANT(e) ((e) & 0xffff00ff)
 ```
 
 ## Constants
@@ -242,10 +242,10 @@
 | `KS_yacute` | `0xfd` |  |
 | `KS_thorn` | `0xfe` |  |
 | `KS_ydiaeresis` | `0xff` |  |
-| `KS_Odoubleacute` | `0x0150` | Was `0x150` |
-| `KS_odoubleacute` | `0x0151` | Was `0x151` |
-| `KS_Udoubleacute` | `0x0170` | Was `0x170` |
-| `KS_udoubleacute` | `0x0171` | Was `0x171` |
+| `KS_Odoubleacute` | `0x0150` |  |
+| `KS_odoubleacute` | `0x0151` |  |
+| `KS_Udoubleacute` | `0x0170` |  |
+| `KS_udoubleacute` | `0x0171` |  |
 | `KS_dead_grave` | `0x0300` |  |
 | `KS_dead_acute` | `0x0301` |  |
 | `KS_dead_circumflex` | `0x0302` |  |

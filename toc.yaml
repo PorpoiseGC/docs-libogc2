@@ -5,6 +5,9 @@ files:
     api: docs/api/README.md
 headings: { index: "libogc2 docs" }
 sections:
+    "Start":
+        pages:
+            coming-from-libogc: "Coming from libogc"
     "API reference":
         pages:
             api: "All headers"

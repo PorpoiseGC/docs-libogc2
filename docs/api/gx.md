@@ -6,7 +6,7 @@
 
 GX subsystem.
 
-**Compared with libogc:** 47 new, 52 changed, 2 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 47 new, 22 changed, 2 [no longer there](#not-in-libogc2).
 
 The constants are on [their own page](gx-constants.md).
 
@@ -498,7 +498,14 @@ Sets the projection matrix.
 ### GX_SetViewport
 
 ```c
-void GX_SetViewport(f32 xOrig, f32 yOrig, f32 wd, f32 ht, f32 nearZ, f32 farZ);
+void GX_SetViewport(
+    f32 xOrig,
+    f32 yOrig,
+    f32 wd,
+    f32 ht,
+    f32 nearZ,
+    f32 farZ
+);
 ```
 
 Sets the viewport rectangle in screen coordinates.
@@ -520,7 +527,15 @@ The screen origin (*xOrig* = 0.0f, *yOrig* = 0.0f) is at the top left corner of 
 ### GX_SetViewportJitter
 
 ```c
-void GX_SetViewportJitter(f32 xOrig, f32 yOrig, f32 wd, f32 ht, f32 nearZ, f32 farZ, u32 field);
+void GX_SetViewportJitter(
+    f32 xOrig,
+    f32 yOrig,
+    f32 wd,
+    f32 ht,
+    f32 nearZ,
+    f32 farZ,
+    u32 field
+);
 ```
 
 Sets the viewport and adjusts the viewport's line offset for interlaced field rendering.
@@ -543,7 +558,15 @@ Depending on whether the viewport starts on an even or odd line, and whether the
 ### GX_SetChanCtrl
 
 ```c
-void GX_SetChanCtrl(s32 channel, u8 enable, u8 ambsrc, u8 matsrc, u8 litmask, u8 diff_fn, u8 attn_fn);
+void GX_SetChanCtrl(
+    s32 channel,
+    u8 enable,
+    u8 ambsrc,
+    u8 matsrc,
+    u8 litmask,
+    u8 diff_fn,
+    u8 attn_fn
+);
 ```
 
 Sets the lighting controls for a particular color channel.
@@ -635,7 +658,13 @@ There is a base pointer, *ptr*, for each type of attribute as well as for light 
 ### GX_SetVtxAttrFmt
 
 ```c
-void GX_SetVtxAttrFmt(u8 vtxfmt, u32 vtxattr, u32 comptype, u32 compsize, u32 frac);
+void GX_SetVtxAttrFmt(
+    u8 vtxfmt,
+    u32 vtxattr,
+    u32 comptype,
+    u32 compsize,
+    u32 frac
+);
 ```
 
 Sets the attribute format (*vtxattr*) for a single attribute in the Vertex Attribute Table (VAT).
@@ -1091,13 +1120,23 @@ void GX_MatrixIndex1x8(u8 index);
 **Changed from libogc**
 
 ```c
-void GX_AdjustForOverscan(const GXRModeObj *rmin, GXRModeObj *rmout, u16 hor, u16 ver);
+void GX_AdjustForOverscan(
+    const GXRModeObj *rmin,
+    GXRModeObj *rmout,
+    u16 hor,
+    u16 ver
+);
 ```
 
 In libogc:
 
 ```c
-void GX_AdjustForOverscan(GXRModeObj *rmin, GXRModeObj *rmout, u16 hor, u16 ver);
+void GX_AdjustForOverscan(
+    GXRModeObj *rmin,
+    GXRModeObj *rmout,
+    u16 hor,
+    u16 ver
+);
 ```
 
 Takes a given render mode and returns a version that is reduced in size to account for overscan.
@@ -1411,7 +1450,14 @@ There are fewer alpha inputs than color inputs, and there are no color channels 
 ### GX_SetTevColorOp
 
 ```c
-void GX_SetTevColorOp(u8 tevstage, u8 tevop, u8 tevbias, u8 tevscale, u8 clamp, u8 tevregid);
+void GX_SetTevColorOp(
+    u8 tevstage,
+    u8 tevop,
+    u8 tevbias,
+    u8 tevscale,
+    u8 clamp,
+    u8 tevregid
+);
 ```
 
 Sets the *tevop*, *tevbias*, *tevscale* and *clamp-mode* operation for the color combiner for this *tevstage* of the TEV unit.
@@ -1434,7 +1480,14 @@ The input sources a,b,c and d are set using [`GX_SetTevColorIn()`](#gx_settevcol
 ### GX_SetTevAlphaOp
 
 ```c
-void GX_SetTevAlphaOp(u8 tevstage, u8 tevop, u8 tevbias, u8 tevscale, u8 clamp, u8 tevregid);
+void GX_SetTevAlphaOp(
+    u8 tevstage,
+    u8 tevop,
+    u8 tevbias,
+    u8 tevscale,
+    u8 clamp,
+    u8 tevregid
+);
 ```
 
 Sets the *tevop*, *tevbias*, *tevscale* and *clamp-mode* operation for the alpha combiner for this *tevstage* of the TEV unit.
@@ -1502,7 +1555,14 @@ There are 8 output texture coordinates that can be referenced in any of the 16 T
 ### GX_SetTexCoordGen2
 
 ```c
-void GX_SetTexCoordGen2(u16 texcoord, u32 tgen_typ, u32 tgen_src, u32 mtxsrc, u32 normalize, u32 postmtx);
+void GX_SetTexCoordGen2(
+    u16 texcoord,
+    u32 tgen_typ,
+    u32 tgen_src,
+    u32 mtxsrc,
+    u32 normalize,
+    u32 postmtx
+);
 ```
 
 An extension of [`GX_SetTexCoordGen()`](#gx_settexcoordgen). It allows one to specify additional texgen options.
@@ -2002,7 +2062,18 @@ The swap table allows the rasterized color and texture color to be swapped compo
 ### GX_SetTevIndirect
 
 ```c
-void GX_SetTevIndirect(u8 tevstage, u8 indtexid, u8 format, u8 bias, u8 mtxid, u8 wrap_s, u8 wrap_t, u8 addprev, u8 utclod, u8 a);
+void GX_SetTevIndirect(
+    u8 tevstage,
+    u8 indtexid,
+    u8 format,
+    u8 bias,
+    u8 mtxid,
+    u8 wrap_s,
+    u8 wrap_t,
+    u8 addprev,
+    u8 utclod,
+    u8 a
+);
 ```
 
 Controls how the results from an indirect lookup will be used to modify a given regular TEV stage lookup.
@@ -2079,7 +2150,14 @@ It allows the texture coordinates to be scaled down for use with an indirect map
 ### GX_SetFog
 
 ```c
-void GX_SetFog(u8 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor col);
+void GX_SetFog(
+    u8 type,
+    f32 startz,
+    f32 endz,
+    f32 nearz,
+    f32 farz,
+    GXColor col
+);
 ```
 
 Enables fog.
@@ -2143,16 +2221,12 @@ Sets the fog color.
 
 ### GX_InitFogAdjTable
 
-**Changed from libogc**
-
 ```c
-void GX_InitFogAdjTable(GXFogAdjTbl *table, u16 width, const f32 projmtx[4][4]);
-```
-
-In libogc:
-
-```c
-void GX_InitFogAdjTable(GXFogAdjTbl *table, u16 width, f32 projmtx[4][4]);
+void GX_InitFogAdjTable(
+    GXFogAdjTbl *table,
+    u16 width,
+    const f32 projmtx[4][4]
+);
 ```
 
 Generates the standard range adjustment table and puts the results into *table*.
@@ -2170,16 +2244,12 @@ This table can be used by [`GX_SetFogRangeAdj()`](#gx_setfograngeadj) to adjust 
 
 ### GX_SetIndTexMatrix
 
-**Changed from libogc**
-
 ```c
-void GX_SetIndTexMatrix(u8 indtexmtx, const f32 offset_mtx[2][3], s8 scale_exp);
-```
-
-In libogc:
-
-```c
-void GX_SetIndTexMatrix(u8 indtexmtx, f32 offset_mtx[2][3], s8 scale_exp);
+void GX_SetIndTexMatrix(
+    u8 indtexmtx,
+    const f32 offset_mtx[2][3],
+    s8 scale_exp
+);
 ```
 
 Sets one of the three static indirect matrices and the associated scale factor.
@@ -2236,7 +2306,13 @@ The indirect map specifies offsets in object (X, Y, Z) space. This kind of looku
 ### GX_SetTevIndWarp
 
 ```c
-void GX_SetTevIndWarp(u8 tevstage, u8 indstage, u8 signed_offset, u8 replace_mode, u8 mtx_sel);
+void GX_SetTevIndWarp(
+    u8 tevstage,
+    u8 indstage,
+    u8 signed_offset,
+    u8 replace_mode,
+    u8 mtx_sel
+);
 ```
 
 Allows an indirect map to warp or distort the texture coordinates used with a regular TEV stage lookup.
@@ -2254,7 +2330,18 @@ The indirect map should have 8-bit offsets, which may be signed or unsigned. "Si
 ### GX_SetTevIndTile
 
 ```c
-void GX_SetTevIndTile(u8 tevstage, u8 indtexid, u16 tilesize_x, u16 tilesize_y, u16 tilespacing_x, u16 tilespacing_y, u8 indtexfmt, u8 indtexmtx, u8 bias_sel, u8 alpha_sel);
+void GX_SetTevIndTile(
+    u8 tevstage,
+    u8 indtexid,
+    u16 tilesize_x,
+    u16 tilesize_y,
+    u16 tilespacing_x,
+    u16 tilespacing_y,
+    u8 indtexfmt,
+    u8 indtexmtx,
+    u8 bias_sel,
+    u8 alpha_sel
+);
 ```
 
 Used to implement tiled texturing using indirect textures.
@@ -2534,16 +2621,13 @@ Sets the gamma correction applied to pixels during EFB to XFB copy operation.
 
 ### GX_SetCopyFilter
 
-**Changed from libogc**
-
 ```c
-void GX_SetCopyFilter(u8 aa, const u8 sample_pattern[12][2], u8 vf, const u8 vfilter[7]);
-```
-
-In libogc:
-
-```c
-void GX_SetCopyFilter(u8 aa, u8 sample_pattern[12][2], u8 vf, u8 vfilter[7]);
+void GX_SetCopyFilter(
+    u8 aa,
+    const u8 sample_pattern[12][2],
+    u8 vf,
+    const u8 vfilter[7]
+);
 ```
 
 Sets the subpixel sample patterns and vertical filter coefficients used to filter subpixels into pixels.
@@ -3104,7 +3188,16 @@ Returns the TLUT name associated with texture object *obj*.
 ### GX_GetTexObjAll
 
 ```c
-void GX_GetTexObjAll(const GXTexObj *obj, void **img_ptr, u16 *wd, u16 *ht, u8 *fmt, u8 *wrap_s, u8 *wrap_t, u8 *mipmap);
+void GX_GetTexObjAll(
+    const GXTexObj *obj,
+    void **img_ptr,
+    u16 *wd,
+    u16 *ht,
+    u8 *fmt,
+    u8 *wrap_s,
+    u8 *wrap_t,
+    u8 *mipmap
+);
 ```
 
 Returns the parameters described by a texture object. Texture objects are used to describe all the parameters associated with a texture, including size, format, wrap modes, filter modes, etc. Texture objects are initialized using either [`GX_InitTexObj()`](#gx_inittexobj) or, for color index format textures, [`GX_InitTexObjCI()`](#gx_inittexobjci).
@@ -3125,7 +3218,17 @@ Returns the parameters described by a texture object. Texture objects are used t
 **New in libogc2**
 
 ```c
-void GX_GetTexObjLODAll(const GXTexObj *obj, u8 *minfilt, u8 *magfilt, f32 *minlod, f32 *maxlod, f32 *lodbias, u8 *biasclamp, u8 *edgelod, u8 *maxaniso);
+void GX_GetTexObjLODAll(
+    const GXTexObj *obj,
+    u8 *minfilt,
+    u8 *magfilt,
+    f32 *minlod,
+    f32 *maxlod,
+    f32 *lodbias,
+    u8 *biasclamp,
+    u8 *edgelod,
+    u8 *maxaniso
+);
 ```
 
 Returns the LOD-related parameters described by a texture object. Texture objects are used to describe all the parameters associated with a texture, including size, format, wrap modes, filter modes, etc. Texture objects are initialized using either [`GX_InitTexObj()`](#gx_inittexobj) or, for color index format textures, GXInitTexObjCI(). The LOD-related parameters are set using [`GX_InitTexObjLOD()`](#gx_inittexobjlod).
@@ -3235,7 +3338,12 @@ u16 GX_GetTlutObjNumEntries(const GXTlutObj *obj);
 **New in libogc2**
 
 ```c
-void GX_GetTlutObjAll(const GXTlutObj *obj, void **lut, u8 *fmt, u16 *entries);
+void GX_GetTlutObjAll(
+    const GXTlutObj *obj,
+    void **lut,
+    u8 *fmt,
+    u16 *entries
+);
 ```
 
 Returns all the parameters describing a Texture Look-Up Table (TLUT) object.
@@ -3316,7 +3424,14 @@ This function should be called when the CPU is used to modify a texture in main 
 ### GX_InitTexCacheRegion
 
 ```c
-void GX_InitTexCacheRegion(GXTexRegion *region, u8 is32bmipmap, u32 tmem_even, u8 size_even, u32 tmem_odd, u8 size_odd);
+void GX_InitTexCacheRegion(
+    GXTexRegion *region,
+    u8 is32bmipmap,
+    u32 tmem_even,
+    u8 size_even,
+    u32 tmem_odd,
+    u8 size_odd
+);
 ```
 
 Initializes a texture memory (TMEM) region object for cache.
@@ -3346,7 +3461,13 @@ The possible sizes of a TMEM cache region are 32K, 128K or 512K.
 ### GX_InitTexPreloadRegion
 
 ```c
-void GX_InitTexPreloadRegion(GXTexRegion *region, u32 tmem_even, u32 size_even, u32 tmem_odd, u32 size_odd);
+void GX_InitTexPreloadRegion(
+    GXTexRegion *region,
+    u32 tmem_even,
+    u32 size_even,
+    u32 tmem_odd,
+    u32 size_odd
+);
 ```
 
 Initializes a Texture Memory (TMEM) region object for preloading.
@@ -3370,7 +3491,16 @@ The region is allocated in TMEM by the application and can be used only as a pre
 ### GX_InitTexObj
 
 ```c
-void GX_InitTexObj(GXTexObj *obj, void *img_ptr, u16 wd, u16 ht, u8 fmt, u8 wrap_s, u8 wrap_t, u8 mipmap);
+void GX_InitTexObj(
+    GXTexObj *obj,
+    void *img_ptr,
+    u16 wd,
+    u16 ht,
+    u8 fmt,
+    u8 wrap_s,
+    u8 wrap_t,
+    u8 mipmap
+);
 ```
 
 Used to initialize or change a texture object for non-color index textures.
@@ -3397,7 +3527,17 @@ Texture objects are used to describe all the parameters associated with a textur
 ### GX_InitTexObjCI
 
 ```c
-void GX_InitTexObjCI(GXTexObj *obj, void *img_ptr, u16 wd, u16 ht, u8 fmt, u8 wrap_s, u8 wrap_t, u8 mipmap, u32 tlut_name);
+void GX_InitTexObjCI(
+    GXTexObj *obj,
+    void *img_ptr,
+    u16 wd,
+    u16 ht,
+    u8 fmt,
+    u8 wrap_s,
+    u8 wrap_t,
+    u8 mipmap,
+    u32 tlut_name
+);
 ```
 
 Used to initialize or change a texture object when the texture is color index format.
@@ -3650,7 +3790,11 @@ The *tlut_name* parameter is the name of a pre-allocated area of TMEM. The callb
 **Changed from libogc**
 
 ```c
-void GX_LoadTexObjPreloaded(const GXTexObj *obj, const GXTexRegion *region, u8 mapid);
+void GX_LoadTexObjPreloaded(
+    const GXTexObj *obj,
+    const GXTexRegion *region,
+    u8 mapid
+);
 ```
 
 In libogc:
@@ -3746,7 +3890,17 @@ Initializes a Texture Look-Up Table (TLUT) region object.
 ### GX_InitTexObjLOD
 
 ```c
-void GX_InitTexObjLOD(GXTexObj *obj, u8 minfilt, u8 magfilt, f32 minlod, f32 maxlod, f32 lodbias, u8 biasclamp, u8 edgelod, u8 maxaniso);
+void GX_InitTexObjLOD(
+    GXTexObj *obj,
+    u8 minfilt,
+    u8 magfilt,
+    f32 minlod,
+    f32 maxlod,
+    f32 lodbias,
+    u8 biasclamp,
+    u8 edgelod,
+    u8 maxaniso
+);
 ```
 
 Sets texture Level Of Detail (LOD) controls explicitly for a texture object.
@@ -3966,7 +4120,12 @@ The light object is retrieved from the array to which `GX_SetArray(GX_VA_LIGHTAR
 ### GX_InitLightDistAttn
 
 ```c
-void GX_InitLightDistAttn(GXLightObj *lit_obj, f32 ref_dist, f32 ref_brite, u8 dist_fn);
+void GX_InitLightDistAttn(
+    GXLightObj *lit_obj,
+    f32 ref_dist,
+    f32 ref_brite,
+    u8 dist_fn
+);
 ```
 
 Sets coefficients for distance attenuation in a light object.
@@ -3994,7 +4153,15 @@ In this function, you can specify the brightness on an assumed reference point. 
 ### GX_InitLightAttn
 
 ```c
-void GX_InitLightAttn(GXLightObj *lit_obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2);
+void GX_InitLightAttn(
+    GXLightObj *lit_obj,
+    f32 a0,
+    f32 a1,
+    f32 a2,
+    f32 k0,
+    f32 k1,
+    f32 k2
+);
 ```
 
 Sts coefficients used in the lighting attenuation calculation in a given light object.
@@ -4084,7 +4251,15 @@ where *cos(theta)* is the cosine of the angle between the light normal and the v
 ### GX_InitSpecularDirHA
 
 ```c
-void GX_InitSpecularDirHA(GXLightObj *lit_obj, f32 nx, f32 ny, f32 nz, f32 hx, f32 hy, f32 hz);
+void GX_InitSpecularDirHA(
+    GXLightObj *lit_obj,
+    f32 nx,
+    f32 ny,
+    f32 nz,
+    f32 hx,
+    f32 hy,
+    f32 hz
+);
 ```
 
 Sets the direction and half-angle vector of a specular light in the light object.
@@ -4268,7 +4443,12 @@ Initialize the transformation unit (XF) rasterizer unit (RAS) to take performanc
 ### GX_ReadXfRasMetric
 
 ```c
-void GX_ReadXfRasMetric(u32 *xfwaitin, u32 *xfwaitout, u32 *rasbusy, u32 *clks);
+void GX_ReadXfRasMetric(
+    u32 *xfwaitin,
+    u32 *xfwaitout,
+    u32 *rasbusy,
+    u32 *clks
+);
 ```
 
 Read performance metric values from the XF and RAS units.
@@ -4354,13 +4534,26 @@ void GX_ClearPixMetric(void);
 **New in libogc2**
 
 ```c
-void GX_ReadPixMetric(u32 *toppixin, u32 *toppixout, u32 *botpixin, u32 *botpixout, u32 *clrpixin, u32 *copyclks);
+void GX_ReadPixMetric(
+    u32 *toppixin,
+    u32 *toppixout,
+    u32 *botpixin,
+    u32 *botpixout,
+    u32 *clrpixin,
+    u32 *copyclks
+);
 ```
 
 ### GX_GetGPStatus
 
 ```c
-void GX_GetGPStatus(u8 *overhi, u8 *underlow, u8 *readIdle, u8 *cmdIdle, u8 *brkpt);
+void GX_GetGPStatus(
+    u8 *overhi,
+    u8 *underlow,
+    u8 *readIdle,
+    u8 *cmdIdle,
+    u8 *brkpt
+);
 ```
 
 Reads the current status of the GP.
@@ -4450,7 +4643,7 @@ After calling this function, subsequent writes to the address returned by this f
 ### GX_InitLightPosv
 
 ```c
-#define GX_InitLightPosv(lo, vec)
+#define GX_InitLightPosv(lo, vec) (GX_InitLightPos((lo), *(f32*)(vec), *((f32*)(vec)+1), *((f32*)(vec)+2)))
 ```
 
 Sets the position of the light in the light object using a vector structure.
@@ -4469,7 +4662,7 @@ Sets the position of the light in the light object using a vector structure.
 ### GX_InitLightDirv
 
 ```c
-#define GX_InitLightDirv(lo, vec)
+#define GX_InitLightDirv(lo, vec) (GX_InitLightDir((lo), *(f32*)(vec), *((f32*)(vec)+1), *((f32*)(vec)+2)))
 ```
 
 Sets the direction of a light in the light object using a vector structure.
@@ -4493,7 +4686,7 @@ This direction is used when the light object is used as a spotlight or a specula
 ### GX_InitSpecularDirv
 
 ```c
-#define GX_InitSpecularDirv(lo, vec)
+#define GX_InitSpecularDirv(lo, vec) (GX_InitSpecularDir((lo), *(f32*)(vec), *((f32*)(vec)+1), *((f32*)(vec)+2)))
 ```
 
 Sets the direction of a specular light in the light object using a vector.
@@ -4591,9 +4784,9 @@ typedef union _wgpipe {
 
 ```c
 typedef struct _gx_color {
-    u8 r;
-    u8 g;
-    u8 b;
+  u8 r;
+  u8 g;
+  u8 b;
     u8 a;
 } GXColor;
 ```
@@ -4611,9 +4804,9 @@ Structure used to pass colors to some GX functions.
 
 ```c
 typedef struct _gx_colors10 {
-    s16 r;
-    s16 g;
-    s16 b;
+  s16 r;
+  s16 g;
+  s16 b;
     s16 a;
 } GXColorS10;
 ```
@@ -4721,11 +4914,8 @@ but the internal data representation is not visible to the application.
 
 ```c
 typedef struct _vtx {
-    f32 x;
-    f32 y;
-    f32 z;
-    u16 s;
-    u16 t;
+    f32 x,y,z;
+    u16 s,t;
     u32 rgba;
 } Vtx;
 ```
@@ -4733,10 +4923,10 @@ typedef struct _vtx {
 ### GXVtxDesc
 
 ```c
-struct GXVtxDesc {
+typedef struct {
     u8 attr;
     u8 type;
-};
+} GXVtxDesc;
 ```
 
 Structure describing how a single vertex attribute will be referenced.
@@ -4751,12 +4941,12 @@ An array of these structures can be used to describe all the attributes in a ver
 ### GXVtxAttrFmt
 
 ```c
-struct GXVtxAttrFmt {
+typedef struct {
     u32 vtxattr;
     u32 comptype;
     u32 compsize;
     u32 frac;
-};
+} GXVtxAttrFmt;
 ```
 
 Structure describing the attribute format for one attribute.
@@ -4773,9 +4963,9 @@ An array of these structures can be used to describe the format of all attribute
 ### GXFifoObj
 
 ```c
-struct GXFifoObj {
+typedef struct {
     u8 pad[GX_FIFO_OBJSIZE];
-};
+} GXFifoObj;
 ```
 
 Object describing a graphics FIFO.
@@ -4791,17 +4981,17 @@ but the internal data representation is not visible to the application.
 ### GXTexReg
 
 ```c
-struct GXTexReg {
+typedef struct {
     u8 dummy[4];
-};
+} GXTexReg;
 ```
 
 ### GXFogAdjTbl
 
 ```c
-struct GXFogAdjTbl {
+typedef struct {
     u16 r[10];
-};
+} GXFogAdjTbl;
 ```
 
 Fog range adjustment parameter table.

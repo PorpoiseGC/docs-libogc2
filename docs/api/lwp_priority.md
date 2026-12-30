@@ -25,10 +25,8 @@ void __lwp_priority_init(void);
 ```c
 typedef struct _priocntrl {
     u32 *minor;
-    u32 ready_minor;
-    u32 ready_major;
-    u32 block_minor;
-    u32 block_major;
+    u32 ready_minor,ready_major;
+    u32 block_minor,block_major;
 } prio_cntrl;
 ```
 

@@ -74,7 +74,12 @@ Mounts the memory card in the slot CHN. Synchronous version.
 ### CARD_MountAsync
 
 ```c
-s32 CARD_MountAsync(s32 chn, void *workarea, cardcallback detach_cb, cardcallback attach_cb);
+s32 CARD_MountAsync(
+    s32 chn,
+    void *workarea,
+    cardcallback detach_cb,
+    cardcallback attach_cb
+);
 ```
 
 Mounts the memory card in the slot CHN. This function returns immediately. Asynchronous version.
@@ -122,7 +127,13 @@ Reads the data from the file into the buffer from the given offset with the give
 ### CARD_ReadAsync
 
 ```c
-s32 CARD_ReadAsync(card_file *file, void *buffer, u32 len, u32 offset, cardcallback callback);
+s32 CARD_ReadAsync(
+    card_file *file,
+    void *buffer,
+    u32 len,
+    u32 offset,
+    cardcallback callback
+);
 ```
 
 Reads the data from the file into the buffer from the given offset with the given length. This function returns immediately. Asynchronous version.
@@ -203,7 +214,13 @@ Creates a new file with the given filename and fills in the fileinformations. Sy
 ### CARD_CreateAsync
 
 ```c
-s32 CARD_CreateAsync(s32 chn, const char *filename, u32 size, card_file *file, cardcallback callback);
+s32 CARD_CreateAsync(
+    s32 chn,
+    const char *filename,
+    u32 size,
+    card_file *file,
+    cardcallback callback
+);
 ```
 
 Creates a new file with the given filename and fills in the fileinformations. This function returns immediately. Asynchronous version.
@@ -237,7 +254,12 @@ Creates a new file with the given filename and fills in the fileinformations. Sy
 ### CARD_CreateEntryAsync
 
 ```c
-s32 CARD_CreateEntryAsync(s32 chn, card_dir *direntry, card_file *file, cardcallback callback);
+s32 CARD_CreateEntryAsync(
+    s32 chn,
+    card_dir *direntry,
+    card_file *file,
+    cardcallback callback
+);
 ```
 
 Creates a new file with the given filename and fills in the fileinformations. This function returns immediately. Asynchronous version.
@@ -300,7 +322,11 @@ Deletes a file with the given directory entry informations.
 ### CARD_DeleteEntryAsync
 
 ```c
-s32 CARD_DeleteEntryAsync(s32 chn, card_dir *dir_entry, cardcallback callback);
+s32 CARD_DeleteEntryAsync(
+    s32 chn,
+    card_dir *dir_entry,
+    cardcallback callback
+);
 ```
 
 Deletes a file with the given directory entry informations. This function returns immediately. Asynchronous version.
@@ -343,13 +369,25 @@ Writes the data to the file from the buffer to the given offset with the given l
 **Changed from libogc**
 
 ```c
-s32 CARD_WriteAsync(card_file *file, const void *buffer, u32 len, u32 offset, cardcallback callback);
+s32 CARD_WriteAsync(
+    card_file *file,
+    const void *buffer,
+    u32 len,
+    u32 offset,
+    cardcallback callback
+);
 ```
 
 In libogc:
 
 ```c
-s32 CARD_WriteAsync(card_file *file, void *buffer, u32 len, u32 offset, cardcallback callback);
+s32 CARD_WriteAsync(
+    card_file *file,
+    void *buffer,
+    u32 len,
+    u32 offset,
+    cardcallback callback
+);
 ```
 
 Writes the data to the file from the buffer to the given offset with the given length. This function returns immediately. Asynchronous version.
@@ -411,7 +449,12 @@ Returns the next directory entry from the memory cards directory structure.
 ### CARD_GetDirectory
 
 ```c
-s32 CARD_GetDirectory(s32 chn, card_dir *dir_entries, s32 *count, bool showall);
+s32 CARD_GetDirectory(
+    s32 chn,
+    card_dir *dir_entries,
+    s32 *count,
+    bool showall
+);
 ```
 
 Returns the directory entries. size of entries is max. 128.
@@ -506,7 +549,12 @@ Set additional file statistic informations. Synchronous version.
 ### CARD_SetStatusAsync
 
 ```c
-s32 CARD_SetStatusAsync(s32 chn, s32 fileno, card_stat *stats, cardcallback callback);
+s32 CARD_SetStatusAsync(
+    s32 chn,
+    s32 fileno,
+    card_stat *stats,
+    cardcallback callback
+);
 ```
 
 Set additional file statistic informations. This function returns immediately. Asynchronous version.
@@ -555,7 +603,12 @@ Set additional file attributes. Synchronous version.
 ### CARD_SetAttributesAsync
 
 ```c
-s32 CARD_SetAttributesAsync(s32 chn, s32 fileno, u8 attr, cardcallback callback);
+s32 CARD_SetAttributesAsync(
+    s32 chn,
+    s32 fileno,
+    u8 attr,
+    cardcallback callback
+);
 ```
 
 Set additional file attributes. This function returns immediately. Asynchronous version.
@@ -618,49 +671,49 @@ Set additional file attributes. This function returns immediately. Asynchronous 
 ### CARD_GetBannerFmt
 
 ```c
-#define CARD_GetBannerFmt(stat)
+#define CARD_GetBannerFmt(stat) (((stat)->banner_fmt)&CARD_BANNER_MASK)
 ```
 
 ### CARD_SetBannerFmt
 
 ```c
-#define CARD_SetBannerFmt(stat, fmt)
+#define CARD_SetBannerFmt(stat, fmt) ((stat)->banner_fmt = (u8)(((stat)->banner_fmt&~CARD_BANNER_MASK)|(fmt)))
 ```
 
 ### CARD_GetIconFmt
 
 ```c
-#define CARD_GetIconFmt(stat, n)
+#define CARD_GetIconFmt(stat, n) (((stat)->icon_fmt>>(2*(n)))&CARD_ICON_MASK)
 ```
 
 ### CARD_SetIconFmt
 
 ```c
-#define CARD_SetIconFmt(stat, n, fmt)
+#define CARD_SetIconFmt(stat, n, fmt) ((stat)->icon_fmt = (u16)(((stat)->icon_fmt&~(CARD_ICON_MASK<<(2*(n))))|((fmt)<<(2*(n)))))
 ```
 
 ### CARD_GetIconSpeed
 
 ```c
-#define CARD_GetIconSpeed(stat, n)
+#define CARD_GetIconSpeed(stat, n) (((stat)->icon_speed>>(2*(n)))&~CARD_SPEED_MASK);
 ```
 
 ### CARD_SetIconSpeed
 
 ```c
-#define CARD_SetIconSpeed(stat, n, speed)
+#define CARD_SetIconSpeed(stat, n, speed) ((stat)->icon_speed = (u16)(((stat)->icon_fmt&~(CARD_SPEED_MASK<<(2*(n))))|((speed)<<(2*(n)))))
 ```
 
 ### CARD_SetIconAddr
 
 ```c
-#define CARD_SetIconAddr(stat, addr)
+#define CARD_SetIconAddr(stat, addr) ((stat)->icon_addr = (u32)(addr))
 ```
 
 ### CARD_SetCommentAddr
 
 ```c
-#define CARD_SetCommentAddr(stat, addr)
+#define CARD_SetCommentAddr(stat, addr) ((stat)->comment_addr = (u32)(addr))
 ```
 
 ## Structures
@@ -801,7 +854,7 @@ function pointer typedef for the user's operation callback
 
 | Name | Value | Meaning | Compared |
 | --- | --- | --- | --- |
-| `CARD_WORKAREA` | `(5*8*1024)` | minimum size of the workarea passed to Mount\[Async\]() | New |
+| `CARD_WORKAREA` | `(5*8*1024)` | minimum size of the workarea passed to Mount\[Async\]\() | New |
 | `CARD_READSIZE` | `512` | minimum size of block to read from memory card |  |
 | `CARD_FILENAMELEN` | `32` | maximum filename length |  |
 | `CARD_MAXFILES` | `127` | maximum number of files on the memory card |  |

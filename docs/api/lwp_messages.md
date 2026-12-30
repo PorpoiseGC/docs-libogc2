@@ -13,7 +13,12 @@
 **New in libogc2**
 
 ```c
-u32 __lwpmq_initialize(mq_cntrl *mqueue, mq_attr *attrs, u32 max_pendingmsgs, u32 max_msgsize);
+u32 __lwpmq_initialize(
+    mq_cntrl *mqueue,
+    mq_attr *attrs,
+    u32 max_pendingmsgs,
+    u32 max_msgsize
+);
 ```
 
 ### __lwpmq_close
@@ -29,7 +34,14 @@ void __lwpmq_close(mq_cntrl *mqueue, u32 status);
 **New in libogc2**
 
 ```c
-u32 __lwpmq_seize(mq_cntrl *mqueue, u32 id, void *buffer, u32 *size, u32 wait_status, s64 timeout);
+u32 __lwpmq_seize(
+    mq_cntrl *mqueue,
+    u32 id,
+    void *buffer,
+    u32 *size,
+    u32 wait_status,
+    s64 timeout
+);
 ```
 
 ### __lwpmq_submit
@@ -37,7 +49,15 @@ u32 __lwpmq_seize(mq_cntrl *mqueue, u32 id, void *buffer, u32 *size, u32 wait_st
 **New in libogc2**
 
 ```c
-u32 __lwpmq_submit(mq_cntrl *mqueue, u32 id, void *buffer, u32 size, u32 type, u32 wait_status, s64 timeout);
+u32 __lwpmq_submit(
+    mq_cntrl *mqueue,
+    u32 id,
+    void *buffer,
+    u32 size,
+    u32 type,
+    u32 wait_status,
+    s64 timeout
+);
 ```
 
 ### __lwpmq_broadcast
@@ -45,7 +65,13 @@ u32 __lwpmq_submit(mq_cntrl *mqueue, u32 id, void *buffer, u32 size, u32 type, u
 **New in libogc2**
 
 ```c
-u32 __lwpmq_broadcast(mq_cntrl *mqueue, void *buffer, u32 size, u32 id, u32 *count);
+u32 __lwpmq_broadcast(
+    mq_cntrl *mqueue,
+    void *buffer,
+    u32 size,
+    u32 id,
+    u32 *count
+);
 ```
 
 ### __lwpmq_msg_insert

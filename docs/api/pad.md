@@ -4,7 +4,7 @@
 
 `#include <ogc/pad.h>`
 
-**Compared with libogc:** 75 new, 12 changed.
+**Compared with libogc:** 75 new, 9 changed.
 
 ## Functions
 
@@ -321,7 +321,7 @@ sampling_callback PAD_SetSamplingCallback(sampling_callback cb);
 **New in libogc2**
 
 ```c
-#define PAD_CHAN_BIT(chan)
+#define PAD_CHAN_BIT(chan) (PAD_CHAN0_BIT>>(chan))
 ```
 
 ## Structures
@@ -387,9 +387,9 @@ typedef void(* sampling_callback) (void);
 | `PAD_BUTTON_MENU` | `0x1000` |  |
 | `PAD_BUTTON_START` | `0x1000` |  |
 | `PAD_BUTTON_ALL` | `0x1F7F` | New |
-| `PAD_TRIGGER_Z` | `PAD_BUTTON_Z` | Was `0x0010` |
-| `PAD_TRIGGER_R` | `PAD_BUTTON_R` | Was `0x0020` |
-| `PAD_TRIGGER_L` | `PAD_BUTTON_L` | Was `0x0040` |
+| `PAD_TRIGGER_Z` | `PAD_BUTTON_Z` |  |
+| `PAD_TRIGGER_R` | `PAD_BUTTON_R` |  |
+| `PAD_TRIGGER_L` | `PAD_BUTTON_L` |  |
 | `PAD_BUTTON_BLUE_MINUS` | `0x0001` | New |
 | `PAD_BUTTON_BLUE_DOWN` | `0x0002` | New |
 | `PAD_BUTTON_BLUE_SQUARE` | `0x0004` | New |

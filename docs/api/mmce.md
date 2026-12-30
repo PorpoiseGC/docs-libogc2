@@ -101,7 +101,12 @@ s32 MMCE_ReadSectors(s32 chan, u32 sector, u16 numSectors, void *buffer);
 **New in libogc2**
 
 ```c
-s32 MMCE_WriteSectors(s32 chan, u32 sector, u16 numSectors, const void *buffer);
+s32 MMCE_WriteSectors(
+    s32 chan,
+    u32 sector,
+    u16 numSectors,
+    const void *buffer
+);
 ```
 
 ### MMCE_IsAttached
@@ -119,7 +124,20 @@ bool MMCE_IsAttached(s32 chan);
 **New in libogc2**
 
 ```c
-#define DEVICE_TYPE_GAMECUBE_MMCE(x)
+#define DEVICE_TYPE_GAMECUBE_MMCE(x) (('G'<<24)|('M'<<16)|('C'<<8)|('0'+(x)))
+```
+
+## Types
+
+### MMCE_MODE_READONLY and others
+
+**New in libogc2**
+
+```c
+enum {
+    MMCE_MODE_READONLY = 0,
+    MMCE_MODE_READWRITE,
+};
 ```
 
 ## Variables

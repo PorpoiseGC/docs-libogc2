@@ -95,13 +95,13 @@ void writef32(u32 addr, f32 x);
 ### __stringify
 
 ```c
-#define __stringify(rn)
+#define __stringify(rn) #rn
 ```
 
 ### ATTRIBUTE_ALIGN
 
 ```c
-#define ATTRIBUTE_ALIGN(v)
+#define ATTRIBUTE_ALIGN(v) __attribute__((aligned(v)))
 ```
 
 ### STACK_ALIGN
@@ -113,7 +113,7 @@ void writef32(u32 addr, f32 x);
 ### _sync
 
 ```c
-#define _sync()
+#define _sync() __asm__ __volatile__("sync")
 ```
 
 ### _isync
@@ -121,19 +121,19 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define _isync()
+#define _isync() __asm__ __volatile__("isync")
 ```
 
 ### _nop
 
 ```c
-#define _nop()
+#define _nop() __asm__ __volatile__("nop")
 ```
 
 ### ppcsync
 
 ```c
-#define ppcsync()
+#define ppcsync() __asm__ __volatile__("sc" : : : "r9", "r10")
 ```
 
 ### ppchalt
@@ -159,7 +159,7 @@ void writef32(u32 addr, f32 x);
 ### mtdcr
 
 ```c
-#define mtdcr(rn, val)
+#define mtdcr(rn, val) __asm__ __volatile__("mtdcr " __stringify(rn) ",%0" : : "r" (val))
 ```
 
 ### mfmsr
@@ -175,7 +175,7 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define mtmsr(val)
+#define mtmsr(val) __asm__ __volatile__("mtmsr %0" : : "r" (val))
 ```
 
 ### mfdec
@@ -187,7 +187,7 @@ void writef32(u32 addr, f32 x);
 ### mtdec
 
 ```c
-#define mtdec(_val)
+#define mtdec(_val) __asm__ __volatile__("mtdec %0" : : "r" (_val))
 ```
 
 ### mfspr
@@ -203,139 +203,139 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define mtspr(_rn, _val)
+#define mtspr(_rn, _val) __asm__ __volatile__("mtspr " __stringify(_rn) ",%0" : : "r" (_val))
 ```
 
 ### mfwpar
 
 ```c
-#define mfwpar()
+#define mfwpar() mfspr(WPAR)
 ```
 
 ### mtwpar
 
 ```c
-#define mtwpar(_val)
+#define mtwpar(_val) mtspr(WPAR,_val)
 ```
 
 ### mfmmcr0
 
 ```c
-#define mfmmcr0()
+#define mfmmcr0() mfspr(MMCR0)
 ```
 
 ### mtmmcr0
 
 ```c
-#define mtmmcr0(_val)
+#define mtmmcr0(_val) mtspr(MMCR0,_val)
 ```
 
 ### mfmmcr1
 
 ```c
-#define mfmmcr1()
+#define mfmmcr1() mfspr(MMCR1)
 ```
 
 ### mtmmcr1
 
 ```c
-#define mtmmcr1(_val)
+#define mtmmcr1(_val) mtspr(MMCR1,_val)
 ```
 
 ### mfpmc1
 
 ```c
-#define mfpmc1()
+#define mfpmc1() mfspr(PMC1)
 ```
 
 ### mtpmc1
 
 ```c
-#define mtpmc1(_val)
+#define mtpmc1(_val) mtspr(PMC1,_val)
 ```
 
 ### mfpmc2
 
 ```c
-#define mfpmc2()
+#define mfpmc2() mfspr(PMC2)
 ```
 
 ### mtpmc2
 
 ```c
-#define mtpmc2(_val)
+#define mtpmc2(_val) mtspr(PMC2,_val)
 ```
 
 ### mfpmc3
 
 ```c
-#define mfpmc3()
+#define mfpmc3() mfspr(PMC3)
 ```
 
 ### mtpmc3
 
 ```c
-#define mtpmc3(_val)
+#define mtpmc3(_val) mtspr(PMC3,_val)
 ```
 
 ### mfpmc4
 
 ```c
-#define mfpmc4()
+#define mfpmc4() mfspr(PMC4)
 ```
 
 ### mtpmc4
 
 ```c
-#define mtpmc4(_val)
+#define mtpmc4(_val) mtspr(PMC4,_val)
 ```
 
 ### mfhid0
 
 ```c
-#define mfhid0()
+#define mfhid0() mfspr(HID0)
 ```
 
 ### mthid0
 
 ```c
-#define mthid0(_val)
+#define mthid0(_val) mtspr(HID0,_val)
 ```
 
 ### mfhid1
 
 ```c
-#define mfhid1()
+#define mfhid1() mfspr(HID1)
 ```
 
 ### mthid1
 
 ```c
-#define mthid1(_val)
+#define mthid1(_val) mtspr(HID1,_val)
 ```
 
 ### mfhid2
 
 ```c
-#define mfhid2()
+#define mfhid2() mfspr(HID2)
 ```
 
 ### mthid2
 
 ```c
-#define mthid2(_val)
+#define mthid2(_val) mtspr(HID2,_val)
 ```
 
 ### mfhid4
 
 ```c
-#define mfhid4()
+#define mfhid4() mfspr(HID4)
 ```
 
 ### mthid4
 
 ```c
-#define mthid4(_val)
+#define mthid4(_val) mtspr(HID4,_val)
 ```
 
 ### mfthrm1
@@ -343,7 +343,7 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define mfthrm1()
+#define mfthrm1() mfspr(THRM1)
 ```
 
 ### mtthrm1
@@ -351,7 +351,7 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define mtthrm1(_val)
+#define mtthrm1(_val) mtspr(THRM1,_val)
 ```
 
 ### mfthrm2
@@ -359,7 +359,7 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define mfthrm2()
+#define mfthrm2() mfspr(THRM2)
 ```
 
 ### mtthrm2
@@ -367,7 +367,7 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define mtthrm2(_val)
+#define mtthrm2(_val) mtspr(THRM2,_val)
 ```
 
 ### mfthrm3
@@ -375,7 +375,7 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define mfthrm3()
+#define mfthrm3() mfspr(THRM3)
 ```
 
 ### mtthrm3
@@ -383,7 +383,7 @@ void writef32(u32 addr, f32 x);
 **New in libogc2**
 
 ```c
-#define mtthrm3(_val)
+#define mtthrm3(_val) mtspr(THRM3,_val)
 ```
 
 ### __lhbrx
@@ -451,7 +451,7 @@ u32 __lwbrx(const void *base, unsigned index);
 **Changed from libogc**
 
 ```c
-#define __sthbrx(base, index, value)
+#define __sthbrx(base, index, value) __asm__ __volatile__ ("sthbrx	%0,%1,%2" : : "r"((u16)(value)), "Ob"(index), "r"(base) : "memory")
 ```
 
 In libogc:
@@ -465,7 +465,7 @@ void __sthbrx(void *base, unsigned index, u16 value);
 **Changed from libogc**
 
 ```c
-#define __stwbrx(base, index, value)
+#define __stwbrx(base, index, value) __asm__ __volatile__ ("stwbrx	%0,%1,%2" : : "r"((u32)(value)), "Ob"(index), "r"(base) : "memory")
 ```
 
 In libogc:
@@ -479,7 +479,7 @@ void __stwbrx(void *base, unsigned index, u32 value);
 **New in libogc2**
 
 ```c
-#define __stswi(base, bytes, value)
+#define __stswi(base, bytes, value) __asm__ __volatile__ ("stswi	%1,%P0,%2" : "=Q"(*(u32*)(base)) : "r"((u32)(value)), "i"(bytes))
 ```
 
 ### __stsdi
@@ -487,7 +487,7 @@ void __stwbrx(void *base, unsigned index, u32 value);
 **New in libogc2**
 
 ```c
-#define __stsdi(base, bytes, value)
+#define __stsdi(base, bytes, value) __asm__ __volatile__ ("stswi	%1,%P0,%2" : "=Q"(*(u64*)(base)) : "r"((u64)(value)), "i"(bytes))
 ```
 
 ### __stswx
@@ -519,7 +519,7 @@ void __stwbrx(void *base, unsigned index, u32 value);
 **New in libogc2**
 
 ```c
-#define _CPU_MSR_SET(_msr_value)
+#define _CPU_MSR_SET(_msr_value) { __asm__ __volatile__ ("mtmsr %0" : "=&r" ((_msr_value)) : "0" ((_msr_value))); }
 ```
 
 ### _CPU_ISR_Enable

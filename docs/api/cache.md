@@ -6,7 +6,7 @@
 
 Cache subsystem.
 
-**Compared with libogc:** 11 new, 5 changed.
+**Compared with libogc:** 11 new, 1 changed.
 
 ## Functions
 
@@ -113,16 +113,8 @@ If any part of the range hits in the d-cache, the corresponding block will be in
 
 ### DCFlushRange
 
-**Changed from libogc**
-
 ```c
 void DCFlushRange(void *startaddress, u32 len);
-```
-
-In libogc:
-
-```c
-MK_INLINE void DCFlushRange(void *startaddress, u32 len);
 ```
 
 Flushes a given range.
@@ -136,16 +128,8 @@ If any part of the range hits in the d-cache the corresponding block will be flu
 
 ### DCStoreRange
 
-**Changed from libogc**
-
 ```c
 void DCStoreRange(void *startaddress, u32 len);
-```
-
-In libogc:
-
-```c
-MK_INLINE void DCStoreRange(void *startaddress, u32 len);
 ```
 
 Ensures a range of memory is updated with any modified data in the cache.
@@ -215,16 +199,8 @@ Loads a range of memory into cache.
 
 ### ICSync
 
-**Changed from libogc**
-
 ```c
 void ICSync(void);
-```
-
-In libogc:
-
-```c
-MK_INLINE void ICSync(void);
 ```
 
 Performs an instruction cache synchronization.
@@ -279,16 +255,8 @@ Old cache blocks will now be cast out on subsequent L1 misses. **NOTE:** In Powe
 
 ### ICBlockInvalidate
 
-**Changed from libogc**
-
 ```c
 void ICBlockInvalidate(void *startaddress);
-```
-
-In libogc:
-
-```c
-MK_INLINE void ICBlockInvalidate(void *startaddress);
 ```
 
 Invalidates a block in the i-cache.
@@ -469,7 +437,7 @@ void LCAllocTags(BOOL, void *, u32);
 ### LCGetBase
 
 ```c
-#define LCGetBase()
+#define LCGetBase() ((void*)LC_BASE)
 ```
 
 ## Constants

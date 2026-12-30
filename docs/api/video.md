@@ -6,7 +6,7 @@
 
 VIDEO subsystem.
 
-**Compared with libogc:** 13 new, 5 changed, 1 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 13 new, 4 changed, 1 [no longer there](#not-in-libogc2).
 
 ## Functions
 
@@ -165,7 +165,13 @@ void VIDEO_ConfigurePan(u16 xOrg, u16 yOrg, u16 width, u16 height);
 **New in libogc2**
 
 ```c
-void VIDEO_GetFrameBufferPan(u16 *xOrg, u16 *yOrg, u16 *width, u16 *height, u16 *stride);
+void VIDEO_GetFrameBufferPan(
+    u16 *xOrg,
+    u16 *yOrg,
+    u16 *width,
+    u16 *height,
+    u16 *stride
+);
 ```
 
 ### VIDEO_GetFrameBufferSize
@@ -313,7 +319,11 @@ void VIDEO_GetAdjustingValues(s16 *posX, s16 *posY);
 **New in libogc2**
 
 ```c
-void VIDEO_EnablePositionInterrupt(s16 posX, s16 posY, VIPositionCallback callback);
+void VIDEO_EnablePositionInterrupt(
+    s16 posX,
+    s16 posY,
+    VIPositionCallback callback
+);
 ```
 
 ### VIDEO_DisablePositionInterrupt
@@ -328,16 +338,8 @@ VIPositionCallback VIDEO_DisablePositionInterrupt(void);
 
 ### VIRetraceCallback
 
-**Changed from libogc**
-
 ```c
 typedef void(* VIRetraceCallback) (u32 retraceCount);
-```
-
-In libogc:
-
-```c
-typedef void(* VIRetraceCallback) (u32 retraceCnt);
 ```
 
 function pointer typedef for the user's retrace callback

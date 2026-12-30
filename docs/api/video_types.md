@@ -13,7 +13,7 @@ support header
 ### VIDEO_PadFramebufferWidth
 
 ```c
-#define VIDEO_PadFramebufferWidth(width)
+#define VIDEO_PadFramebufferWidth(width) ((u16)(((u16)(width) + 15) & ~15))
 ```
 
 macro to pad the width to a multiple of 16
@@ -21,7 +21,7 @@ macro to pad the width to a multiple of 16
 ### VI_TVMODE
 
 ```c
-#define VI_TVMODE(fmt, mode)
+#define VI_TVMODE(fmt, mode) ( ((fmt) << 2) + (mode) )
 ```
 
 ## Variables

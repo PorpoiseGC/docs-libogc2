@@ -4,7 +4,7 @@
 
 `#include <bte/bd_addr.h>`
 
-**Compared with libogc:** 1 changed, 2 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 2 [no longer there](#not-in-libogc2).
 
 ## Macros
 
@@ -30,19 +30,9 @@
 
 ### bd_addr
 
-**Changed from libogc**
-
 ```c
 struct bd_addr {
-    u8 addr[6];
-};
-```
-
-In libogc:
-
-```c
-struct bd_addr {
-    u8 addr[BD_ADDR_LEN];
+  u8 addr[6];
 };
 ```
 

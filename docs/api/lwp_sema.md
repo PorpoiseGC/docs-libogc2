@@ -13,7 +13,11 @@
 **New in libogc2**
 
 ```c
-void __lwp_sema_initialize(lwp_sema *sema, lwp_semattr *attrs, u32 init_count);
+void __lwp_sema_initialize(
+    lwp_sema *sema,
+    lwp_semattr *attrs,
+    u32 init_count
+);
 ```
 
 ### __lwp_sema_surrender

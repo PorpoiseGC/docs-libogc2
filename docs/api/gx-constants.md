@@ -26,8 +26,8 @@
 | `GX_ALPHA_BUMP` | `7` |  |
 | `GX_ALPHA_BUMPN` | `8` |  |
 | `GX_COLOR_NULL` | `0xff` | New |
-| `GX_COLORZERO` | `GX_COLOR_ZERO` | Was `6` |
-| `GX_COLORNULL` | `GX_COLOR_NULL` | Was `0xff` |
+| `GX_COLORZERO` | `GX_COLOR_ZERO` |  |
+| `GX_COLORNULL` | `GX_COLOR_NULL` |  |
 
 ### Matrix type
 
@@ -49,7 +49,7 @@
 | `GX_VTXFMT6` | `6` |  |
 | `GX_VTXFMT7` | `7` |  |
 | `GX_MAX_VTXFMT` | `8` | New |
-| `GX_MAXVTXFMT` | `GX_MAX_VTXFMT` | Was `8` |
+| `GX_MAXVTXFMT` | `GX_MAX_VTXFMT` |  |
 
 ### Vertex data input type
 
@@ -122,8 +122,8 @@
 | `GX_VA_NBT` | `25` |  |
 | `GX_VA_MAX_ATTR` | `26` | New |
 | `GX_VA_NULL` | `0xff` |  |
-| `GX_VA_PTNMTXIDX` | `GX_VA_PNMTXIDX` | Was `0` |
-| `GX_VA_MAXATTR` | `GX_VA_MAX_ATTR` | Was `26` |
+| `GX_VA_PTNMTXIDX` | `GX_VA_PNMTXIDX` |  |
+| `GX_VA_MAXATTR` | `GX_VA_MAX_ATTR` |  |
 
 ### Primitive type
 
@@ -156,8 +156,8 @@ Collection of primitive types that can be drawn by the GP.
 | `GX_LIGHT7` | `0x080` | Light 8 |  |
 | `GX_MAX_LIGHT` | `0x100` | All lights | New |
 | `GX_LIGHT_NULL` | `0x000` | No lights | New |
-| `GX_MAXLIGHT` | `GX_MAX_LIGHT` |  | Was `0x100` |
-| `GX_LIGHTNULL` | `GX_LIGHT_NULL` |  | Was `0x000` |
+| `GX_MAXLIGHT` | `GX_MAX_LIGHT` |  |  |
+| `GX_LIGHTNULL` | `GX_LIGHT_NULL` |  |  |
 
 ### Diffuse function
 
@@ -246,8 +246,8 @@ Collection of primitive types that can be drawn by the GP.
 | `GX_TEXCOORD7` | `0x7` |  |
 | `GX_MAX_TEXCOORD` | `0x8` | New |
 | `GX_TEXCOORD_NULL` | `0xff` | New |
-| `GX_MAXCOORD` | `GX_MAX_TEXCOORD` | Was `0x8` |
-| `GX_TEXCOORDNULL` | `GX_TEXCOORD_NULL` | Was `0xff` |
+| `GX_MAXCOORD` | `GX_MAX_TEXCOORD` |  |
+| `GX_TEXCOORDNULL` | `GX_TEXCOORD_NULL` |  |
 
 ### Texture format
 
@@ -262,11 +262,11 @@ Collection of primitive types that can be drawn by the GP.
 | `GX_TF_RGBA8` | `0x6` |  |  |
 | `GX_TF_CI4` | `0x8` |  |  |
 | `GX_TF_CI8` | `0x9` |  |  |
-| `GX_TF_CI14` | `0xA` |  | Was `0xa` |
+| `GX_TF_CI14` | `0xA` |  |  |
 | `GX_TF_CMPR` | `0xE` | Compressed |  |
-| `GX_TL_IA8` | `0x0` |  | Was `0x00` |
-| `GX_TL_RGB565` | `0x1` |  | Was `0x01` |
-| `GX_TL_RGB5A3` | `0x2` |  | Was `0x02` |
+| `GX_TL_IA8` | `0x0` |  |  |
+| `GX_TL_RGB565` | `0x1` |  |  |
+| `GX_TL_RGB5A3` | `0x2` |  |  |
 | `GX_MAX_TLUTFMT` | `0x3` |  | New |
 | `GX_CTF_R4` | `(0x0\|_GX_TF_CTF)` | For copying 4 bits from red |  |
 | `GX_CTF_RA4` | `(0x2\|_GX_TF_CTF)` | For copying 4 bits from red, 4 bits from alpha |  |
@@ -608,7 +608,7 @@ The GameCube's Graphics Processor (GP) can apply up to eight textures to a singl
 | `GX_KCOLOR2` | `2` | Constant register 2 |  |
 | `GX_KCOLOR3` | `3` | Constant register 3 |  |
 | `GX_MAX_KCOLOR` | `4` |  | New |
-| `GX_KCOLOR_MAX` | `GX_MAX_KCOLOR` |  | Was `4` |
+| `GX_KCOLOR_MAX` | `GX_MAX_KCOLOR` |  |  |
 
 ### TEV constant color selection
 
@@ -622,10 +622,10 @@ The GameCube's Graphics Processor (GP) can apply up to eight textures to a singl
 | `GX_TEV_KCSEL_3_8` | `0x05` | constant 3/8 |  |
 | `GX_TEV_KCSEL_2_8` | `0x06` | constant 1/4 | New |
 | `GX_TEV_KCSEL_1_8` | `0x07` | constant 1/8 |  |
-| `GX_TEV_KCSEL_1` | `GX_TEV_KCSEL_8_8` |  | Was `0x00` |
-| `GX_TEV_KCSEL_3_4` | `GX_TEV_KCSEL_6_8` |  | Was `0x02` |
-| `GX_TEV_KCSEL_1_2` | `GX_TEV_KCSEL_4_8` |  | Was `0x04` |
-| `GX_TEV_KCSEL_1_4` | `GX_TEV_KCSEL_2_8` |  | Was `0x06` |
+| `GX_TEV_KCSEL_1` | `GX_TEV_KCSEL_8_8` |  |  |
+| `GX_TEV_KCSEL_3_4` | `GX_TEV_KCSEL_6_8` |  |  |
+| `GX_TEV_KCSEL_1_2` | `GX_TEV_KCSEL_4_8` |  |  |
+| `GX_TEV_KCSEL_1_4` | `GX_TEV_KCSEL_2_8` |  |  |
 | `GX_TEV_KCSEL_K0` | `0x0C` | K0\[RGB\] register |  |
 | `GX_TEV_KCSEL_K1` | `0x0D` | K1\[RGB\] register |  |
 | `GX_TEV_KCSEL_K2` | `0x0E` | K2\[RGB\] register |  |
@@ -659,10 +659,10 @@ The GameCube's Graphics Processor (GP) can apply up to eight textures to a singl
 | `GX_TEV_KASEL_3_8` | `0x05` | constant 3/8 |  |
 | `GX_TEV_KASEL_2_8` | `0x06` | constant 1/4 | New |
 | `GX_TEV_KASEL_1_8` | `0x07` | constant 1/8 |  |
-| `GX_TEV_KASEL_1` | `GX_TEV_KASEL_8_8` |  | Was `0x00` |
-| `GX_TEV_KASEL_3_4` | `GX_TEV_KASEL_6_8` |  | Was `0x02` |
-| `GX_TEV_KASEL_1_2` | `GX_TEV_KASEL_4_8` |  | Was `0x04` |
-| `GX_TEV_KASEL_1_4` | `GX_TEV_KASEL_2_8` |  | Was `0x06` |
+| `GX_TEV_KASEL_1` | `GX_TEV_KASEL_8_8` |  |  |
+| `GX_TEV_KASEL_3_4` | `GX_TEV_KASEL_6_8` |  |  |
+| `GX_TEV_KASEL_1_2` | `GX_TEV_KASEL_4_8` |  |  |
+| `GX_TEV_KASEL_1_4` | `GX_TEV_KASEL_2_8` |  |  |
 | `GX_TEV_KASEL_K0_R` | `0x10` | K0\[R\] register |  |
 | `GX_TEV_KASEL_K1_R` | `0x11` | K1\[R\] register |  |
 | `GX_TEV_KASEL_K2_R` | `0x12` | K2\[R\] register |  |
@@ -1092,7 +1092,7 @@ Each table `GX_TLUT0`-`GX_TLUT15` contains 256 entries,16b per entry. `GX_BIGTLU
 | `GX_REPEAT` | `1` |  |  |
 | `GX_MIRROR` | `2` |  |  |
 | `GX_MAX_TEXWRAPMODE` | `3` |  | New |
-| `GX_MAXTEXWRAPMODE` | `GX_MAX_TEXWRAPMODE` |  | Was `3` |
+| `GX_MAXTEXWRAPMODE` | `GX_MAX_TEXWRAPMODE` |  |  |
 | `GX_CH_RED` | `0` |  |  |
 | `GX_CH_GREEN` | `1` |  |  |
 | `GX_CH_BLUE` | `2` |  |  |
@@ -1105,8 +1105,8 @@ Each table `GX_TLUT0`-`GX_TLUT15` contains 256 entries,16b per entry. `GX_BIGTLU
 | `GX_PF_U8` | `5` |  |  |
 | `GX_PF_V8` | `6` |  |  |
 | `GX_PF_YUV420` | `7` |  |  |
-| `GX_MAX_VTXDESC` | `GX_VA_MAX_ATTR` |  | Was `GX_VA_MAXATTR` |
-| `GX_MAX_VTXDESC_LISTSIZE` | `(GX_MAX_VTXDESC+1)` |  | Was `(GX_VA_MAXATTR+1)` |
-| `GX_MAX_VTXATTRFMT` | `GX_VA_MAX_ATTR` |  | Was `GX_VA_MAXATTR` |
-| `GX_MAX_VTXATTRFMT_LISTSIZE` | `(GX_MAX_VTXATTRFMT+1)` |  | Was `(GX_VA_MAXATTR+1)` |
+| `GX_MAX_VTXDESC` | `GX_VA_MAX_ATTR` |  |  |
+| `GX_MAX_VTXDESC_LISTSIZE` | `(GX_MAX_VTXDESC+1)` |  |  |
+| `GX_MAX_VTXATTRFMT` | `GX_VA_MAX_ATTR` |  |  |
+| `GX_MAX_VTXATTRFMT_LISTSIZE` | `(GX_MAX_VTXATTRFMT+1)` |  |  |
 | `GX_MAX_Z24` | `0x00ffffff` |  |  |

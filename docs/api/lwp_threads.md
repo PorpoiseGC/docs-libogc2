@@ -109,7 +109,15 @@ void __lwp_thread_ready(lwp_cntrl *);
 **New in libogc2**
 
 ```c
-u32 __lwp_thread_init(lwp_cntrl *, void *, u32, u32, bool, lwp_cpu_budget_algorithms, u32);
+u32 __lwp_thread_init(
+    lwp_cntrl *,
+    void *,
+    u32,
+    u32,
+    bool,
+    lwp_cpu_budget_algorithms,
+    u32
+);
 ```
 
 ### __lwp_thread_start
@@ -234,10 +242,8 @@ typedef struct _lwpwaitinfo {
 ```c
 typedef struct _lwpcntrl {
     lwp_obj object;
-    u8 cur_prio;
-    u8 real_prio;
-    u32 suspendcnt;
-    u32 res_cnt;
+    u8 cur_prio,real_prio;
+    u32 suspendcnt,res_cnt;
     u32 isr_level;
     u32 cur_state;
     u32 cpu_time_budget;
@@ -246,7 +252,7 @@ typedef struct _lwpcntrl {
     lwp_waitinfo wait;
     prio_cntrl priomap;
     wd_cntrl timer;
-    void *(*entry)(void *);
+    void* (*entry)(void *);
     void *arg;
     void *stack;
     u32 stack_size;
@@ -256,7 +262,7 @@ typedef struct _lwpcntrl {
     lwp_thrqueue join_list;
     frame_context context;
     struct _reent libc_reent;
-} lwp_cntrl;
+} lwp_cntrl, *lwp_cntrl_t;
 ```
 
 ## Types

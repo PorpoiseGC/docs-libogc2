@@ -63,7 +63,7 @@ void __lwp_wd_adjust(lwp_queue *queue, u32 dir, s64 interval);
 **New in libogc2**
 
 ```c
-#define LWP_WD_ABS(x)
+#define LWP_WD_ABS(x) ((s64)(x)>0?(s64)(x):-((s64)(x)))
 ```
 
 ## Structures

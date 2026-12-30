@@ -214,7 +214,11 @@ Join the given thread.
 **New in libogc2**
 
 ```c
-s32 LWP_TimedJoinThread(lwp_t thethread, void **value_ptr, const struct timespec *reltime);
+s32 LWP_TimedJoinThread(
+    lwp_t thethread,
+    void **value_ptr,
+    const struct timespec *reltime
+);
 ```
 
 Try to join the given thread until timeout.

@@ -57,10 +57,10 @@ bool MOUSE_IsConnected(void);
 **Wii only**
 
 ```c
-struct mouse_event {
+typedef struct {
     u8 button;
     int rx;
     int ry;
     int rz;
-};
+} mouse_event;
 ```

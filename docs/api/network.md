@@ -49,7 +49,13 @@ s32 if_config(char *local_ip, char *netmask, char *gateway, bool use_dhcp);
 In libogc:
 
 ```c
-s32 if_config(char *local_ip, char *netmask, char *gateway, bool use_dhcp, int max_retries);
+s32 if_config(
+    char *local_ip,
+    char *netmask,
+    char *gateway,
+    bool use_dhcp,
+    int max_retries
+);
 ```
 
 ### if_configex
@@ -57,13 +63,24 @@ s32 if_config(char *local_ip, char *netmask, char *gateway, bool use_dhcp, int m
 **Changed from libogc**
 
 ```c
-s32 if_configex(struct in_addr *local_ip, struct in_addr *netmask, struct in_addr *gateway, bool use_dhcp);
+s32 if_configex(
+    struct in_addr *local_ip,
+    struct in_addr *netmask,
+    struct in_addr *gateway,
+    bool use_dhcp
+);
 ```
 
 In libogc:
 
 ```c
-s32 if_configex(struct in_addr *local_ip, struct in_addr *netmask, struct in_addr *gateway, bool use_dhcp, int max_retries);
+s32 if_configex(
+    struct in_addr *local_ip,
+    struct in_addr *netmask,
+    struct in_addr *gateway,
+    bool use_dhcp,
+    int max_retries
+);
 ```
 
 ### if_indextoname
@@ -201,13 +218,27 @@ s32 net_send(s32 s, const void *data, s32 size, u32 flags);
 **Changed from libogc**
 
 ```c
-s32 net_sendto(s32 s, const void *data, size_t len, u32 flags, struct sockaddr *to, socklen_t tolen);
+s32 net_sendto(
+    s32 s,
+    const void *data,
+    size_t len,
+    u32 flags,
+    struct sockaddr *to,
+    socklen_t tolen
+);
 ```
 
 In libogc:
 
 ```c
-s32 net_sendto(s32 s, const void *data, s32 len, u32 flags, struct sockaddr *to, socklen_t tolen);
+s32 net_sendto(
+    s32 s,
+    const void *data,
+    s32 len,
+    u32 flags,
+    struct sockaddr *to,
+    socklen_t tolen
+);
 ```
 
 ### net_recv
@@ -229,13 +260,27 @@ s32 net_recv(s32 s, void *mem, s32 len, u32 flags);
 **Changed from libogc**
 
 ```c
-s32 net_recvfrom(s32 s, void *mem, size_t len, u32 flags, struct sockaddr *from, socklen_t *fromlen);
+s32 net_recvfrom(
+    s32 s,
+    void *mem,
+    size_t len,
+    u32 flags,
+    struct sockaddr *from,
+    socklen_t *fromlen
+);
 ```
 
 In libogc:
 
 ```c
-s32 net_recvfrom(s32 s, void *mem, s32 len, u32 flags, struct sockaddr *from, socklen_t *fromlen);
+s32 net_recvfrom(
+    s32 s,
+    void *mem,
+    s32 len,
+    u32 flags,
+    struct sockaddr *from,
+    socklen_t *fromlen
+);
 ```
 
 ### net_read
@@ -261,7 +306,13 @@ s32 net_close(s32 s);
 ### net_select
 
 ```c
-s32 net_select(s32 maxfdp1, fd_set *readset, fd_set *writeset, fd_set *exceptset, struct timeval *timeout);
+s32 net_select(
+    s32 maxfdp1,
+    fd_set *readset,
+    fd_set *writeset,
+    fd_set *exceptset,
+    struct timeval *timeout
+);
 ```
 
 ### net_getpeername
@@ -283,19 +334,37 @@ s32 net_getsockname(s32 s, struct sockaddr *name, socklen_t *namelen);
 **Changed from libogc**
 
 ```c
-s32 net_getsockopt(s32 s, u32 level, u32 optname, void *optval, socklen_t *optlen);
+s32 net_getsockopt(
+    s32 s,
+    u32 level,
+    u32 optname,
+    void *optval,
+    socklen_t *optlen
+);
 ```
 
 In libogc:
 
 ```c
-s32 net_getsockopt(s32 s, u32 level, u32 optname, const void *optval, socklen_t *optlen);
+s32 net_getsockopt(
+    s32 s,
+    u32 level,
+    u32 optname,
+    const void *optval,
+    socklen_t *optlen
+);
 ```
 
 ### net_setsockopt
 
 ```c
-s32 net_setsockopt(s32 s, u32 level, u32 optname, const void *optval, socklen_t optlen);
+s32 net_setsockopt(
+    s32 s,
+    u32 level,
+    u32 optname,
+    const void *optval,
+    socklen_t optlen
+);
 ```
 
 ### net_ioctl
@@ -333,13 +402,13 @@ struct hostent *net_gethostbyname(const char *addrString);
 ### IPTOS_TOS
 
 ```c
-#define IPTOS_TOS(tos)
+#define IPTOS_TOS(tos) ((tos) & IPTOS_TOS_MASK)
 ```
 
 ### IPTOS_PREC
 
 ```c
-#define IPTOS_PREC(tos)
+#define IPTOS_PREC(tos) ((tos) & IPTOS_PREC_MASK)
 ```
 
 ### _IO
@@ -347,7 +416,7 @@ struct hostent *net_gethostbyname(const char *addrString);
 **New in libogc2**
 
 ```c
-#define _IO(x, y)
+#define _IO(x, y) (IOC_VOID|((x)<<8)|(y))
 ```
 
 ### _IOR
@@ -355,7 +424,7 @@ struct hostent *net_gethostbyname(const char *addrString);
 **New in libogc2**
 
 ```c
-#define _IOR(x, y, t)
+#define _IOR(x, y, t) (IOC_OUT|(((long)sizeof(t)&IOCPARM_MASK)<<16)|((x)<<8)|(y))
 ```
 
 ### _IOW
@@ -363,7 +432,7 @@ struct hostent *net_gethostbyname(const char *addrString);
 **New in libogc2**
 
 ```c
-#define _IOW(x, y, t)
+#define _IOW(x, y, t) (IOC_IN|(((long)sizeof(t)&IOCPARM_MASK)<<16)|((x)<<8)|(y))
 ```
 
 ### _IOWR
@@ -371,31 +440,31 @@ struct hostent *net_gethostbyname(const char *addrString);
 **New in libogc2**
 
 ```c
-#define _IOWR(x, y, t)
+#define _IOWR(x, y, t) (IOC_INOUT|(((long)sizeof(t)&IOCPARM_MASK)<<16)|((x)<<8)|(y))
 ```
 
 ### FD_SET
 
 ```c
-#define FD_SET(n, p)
+#define FD_SET(n, p) ((p)->fd_bits[(n)/8] |=  (1 << ((n) & 7)))
 ```
 
 ### FD_CLR
 
 ```c
-#define FD_CLR(n, p)
+#define FD_CLR(n, p) ((p)->fd_bits[(n)/8] &= ~(1 << ((n) & 7)))
 ```
 
 ### FD_ISSET
 
 ```c
-#define FD_ISSET(n, p)
+#define FD_ISSET(n, p) ((p)->fd_bits[(n)/8] &   (1 << ((n) & 7)))
 ```
 
 ### FD_ZERO
 
 ```c
-#define FD_ZERO(p)
+#define FD_ZERO(p) memset((void*)(p),0,sizeof(*(p)))
 ```
 
 ### htons
@@ -403,7 +472,7 @@ struct hostent *net_gethostbyname(const char *addrString);
 **New in libogc2**
 
 ```c
-#define htons(x)
+#define htons(x) (x)
 ```
 
 ### ntohs
@@ -411,7 +480,7 @@ struct hostent *net_gethostbyname(const char *addrString);
 **New in libogc2**
 
 ```c
-#define ntohs(x)
+#define ntohs(x) (x)
 ```
 
 ### htonl
@@ -419,7 +488,7 @@ struct hostent *net_gethostbyname(const char *addrString);
 **New in libogc2**
 
 ```c
-#define htonl(x)
+#define htonl(x) (x)
 ```
 
 ### ntohl
@@ -427,37 +496,37 @@ struct hostent *net_gethostbyname(const char *addrString);
 **New in libogc2**
 
 ```c
-#define ntohl(x)
+#define ntohl(x) (x)
 ```
 
 ### IP4_ADDR
 
 ```c
-#define IP4_ADDR(ipaddr, a, b, c, d)
+#define IP4_ADDR(ipaddr, a, b, c, d) (ipaddr)->s_addr = htonl(((u32)(a&0xff)<<24)|((u32)(b&0xff)<<16)|((u32)(c&0xff)<<8)|(u32)(d&0xff))
 ```
 
 ### ip4_addr1
 
 ```c
-#define ip4_addr1(ipaddr)
+#define ip4_addr1(ipaddr) ((u32)(ntohl((ipaddr)->s_addr) >> 24) & 0xff)
 ```
 
 ### ip4_addr2
 
 ```c
-#define ip4_addr2(ipaddr)
+#define ip4_addr2(ipaddr) ((u32)(ntohl((ipaddr)->s_addr) >> 16) & 0xff)
 ```
 
 ### ip4_addr3
 
 ```c
-#define ip4_addr3(ipaddr)
+#define ip4_addr3(ipaddr) ((u32)(ntohl((ipaddr)->s_addr) >> 8) & 0xff)
 ```
 
 ### ip4_addr4
 
 ```c
-#define ip4_addr4(ipaddr)
+#define ip4_addr4(ipaddr) ((u32)(ntohl((ipaddr)->s_addr)) & 0xff)
 ```
 
 ## Structures
@@ -468,17 +537,17 @@ struct hostent *net_gethostbyname(const char *addrString);
 
 ```c
 struct linger {
-    int l_onoff;
-    int l_linger;
+       int l_onoff;
+       int l_linger;
 };
 ```
 
 ### fd_set
 
 ```c
-struct fd_set {
-    u8 fd_bits[(FD_SETSIZE+7)/8];
-};
+  typedef struct fd_set {
+    u8 fd_bits [(FD_SETSIZE+7)/8];
+  } fd_set;
 ```
 
 ### in_addr
@@ -487,7 +556,7 @@ struct fd_set {
 
 ```c
 struct in_addr {
-    u32 s_addr;
+  u32 s_addr;
 };
 ```
 
@@ -497,11 +566,11 @@ struct in_addr {
 
 ```c
 struct sockaddr_in {
-    u8 sin_len;
-    u8 sin_family;
-    u16 sin_port;
-    struct in_addr sin_addr;
-    s8 sin_zero[8];
+  u8 sin_len;
+  u8 sin_family;
+  u16 sin_port;
+  struct in_addr sin_addr;
+  s8 sin_zero[8];
 };
 ```
 
@@ -511,9 +580,9 @@ struct sockaddr_in {
 
 ```c
 struct sockaddr {
-    u8 sa_len;
-    u8 sa_family;
-    s8 sa_data[14];
+  u8 sa_len;
+  u8 sa_family;
+  s8 sa_data[14];
 };
 ```
 
@@ -523,11 +592,11 @@ struct sockaddr {
 
 ```c
 struct arpreq {
-    struct sockaddr arp_pa;
-    struct sockaddr arp_ha;
-    int arp_flags;
-    struct sockaddr arp_netmask;
-    char arp_dev[16];
+  struct sockaddr arp_pa;
+  struct sockaddr arp_ha;
+  int arp_flags;
+  struct sockaddr arp_netmask;
+  char arp_dev[16];
 };
 ```
 
@@ -537,11 +606,11 @@ struct arpreq {
 
 ```c
 struct hostent {
-    char *h_name;
-    char **h_aliases;
-    u16 h_addrtype;
-    u16 h_length;
-    char **h_addr_list;
+  char *h_name;
+  char **h_aliases;
+  u16 h_addrtype;
+  u16 h_length;
+  char **h_addr_list;
 };
 ```
 

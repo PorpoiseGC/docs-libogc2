@@ -11,7 +11,13 @@
 ### smbInitDevice
 
 ```c
-bool smbInitDevice(const char *name, const char *user, const char *password, const char *share, const char *ip);
+bool smbInitDevice(
+    const char *name,
+    const char *user,
+    const char *password,
+    const char *share,
+    const char *ip
+);
 ```
 
 Prototypes
@@ -19,7 +25,12 @@ Prototypes
 ### smbInit
 
 ```c
-bool smbInit(const char *user, const char *password, const char *share, const char *ip);
+bool smbInit(
+    const char *user,
+    const char *password,
+    const char *share,
+    const char *ip
+);
 ```
 
 ### smbClose
@@ -43,7 +54,13 @@ void smbSetSearchFlags(unsigned short flags);
 ### SMB_Connect
 
 ```c
-s32 SMB_Connect(SMBCONN *smbhndl, const char *user, const char *password, const char *share, const char *IP);
+s32 SMB_Connect(
+    SMBCONN *smbhndl,
+    const char *user,
+    const char *password,
+    const char *share,
+    const char *IP
+);
 ```
 
 ### SMB_Close
@@ -67,7 +84,12 @@ s32 SMB_PathInfo(const char *filename, SMBDIRENTRY *sdir, SMBCONN smbhndl);
 ### SMB_FindFirst
 
 ```c
-s32 SMB_FindFirst(const char *filename, unsigned short flags, SMBDIRENTRY *sdir, SMBCONN smbhndl);
+s32 SMB_FindFirst(
+    const char *filename,
+    unsigned short flags,
+    SMBDIRENTRY *sdir,
+    SMBCONN smbhndl
+);
 ```
 
 ### SMB_FindNext
@@ -85,7 +107,12 @@ s32 SMB_FindClose(SMBDIRENTRY *sdir, SMBCONN smbhndl);
 ### SMB_OpenFile
 
 ```c
-SMBFILE SMB_OpenFile(const char *filename, unsigned short access, unsigned short creation, SMBCONN smbhndl);
+SMBFILE SMB_OpenFile(
+    const char *filename,
+    unsigned short access,
+    unsigned short creation,
+    SMBCONN smbhndl
+);
 ```
 
 ### SMB_CloseFile
@@ -103,7 +130,12 @@ s32 SMB_ReadFile(char *buffer, size_t size, off_t offset, SMBFILE sfid);
 ### SMB_WriteFile
 
 ```c
-s32 SMB_WriteFile(const char *buffer, size_t size, off_t offset, SMBFILE sfid);
+s32 SMB_WriteFile(
+    const char *buffer,
+    size_t size,
+    off_t offset,
+    SMBFILE sfid
+);
 ```
 
 ### SMB_CreateDirectory

@@ -39,7 +39,7 @@ DISC_INTERFACE *get_io_gcsd2(void);
 **New in libogc2**
 
 ```c
-#define DEVICE_TYPE_GAMECUBE_SD(x)
+#define DEVICE_TYPE_GAMECUBE_SD(x) (('G'<<24)|('S'<<16)|('D'<<8)|('0'+(x)))
 ```
 
 ## Variables

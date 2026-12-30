@@ -14,9 +14,10 @@
 
 ```c
 typedef struct _lwpthrqueue {
-    lwp_queue fifo;
-    lwp_queue priority[LWP_THREADQ_NUM_PRIOHEADERS];
-    union _lwpthrqueue queues;
+    union {
+        lwp_queue fifo;
+        lwp_queue priority[LWP_THREADQ_NUM_PRIOHEADERS];
+    } queues;
     u32 sync_state;
     u32 mode;
     u32 state;

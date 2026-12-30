@@ -68,7 +68,11 @@ Sends a message to the given message queue.
 **New in libogc2**
 
 ```c
-BOOL MQ_TimedSend(mqbox_t mqbox, mqmsg_t msg, const struct timespec *reltime);
+BOOL MQ_TimedSend(
+    mqbox_t mqbox,
+    mqmsg_t msg,
+    const struct timespec *reltime
+);
 ```
 
 Sends a message to the given message queue, blocking until timeout.
@@ -136,7 +140,11 @@ Receives a message from the given message queue.
 **New in libogc2**
 
 ```c
-BOOL MQ_TimedReceive(mqbox_t mqbox, mqmsg_t *msg, const struct timespec *reltime);
+BOOL MQ_TimedReceive(
+    mqbox_t mqbox,
+    mqmsg_t *msg,
+    const struct timespec *reltime
+);
 ```
 
 Receives a message from the given message queue, blocking until timeout.

@@ -45,7 +45,13 @@ u32 MIC_GetErrorCount(s32 chan);
 **New in libogc2**
 
 ```c
-s32 MIC_MountAsync(s32 chan, s16 *buffer, s32 size, MICCallback detachCallback, MICCallback attachCallback);
+s32 MIC_MountAsync(
+    s32 chan,
+    s16 *buffer,
+    s32 size,
+    MICCallback detachCallback,
+    MICCallback attachCallback
+);
 ```
 
 ### MIC_Mount
@@ -101,7 +107,13 @@ s32 MIC_GetStatus(s32 chan, u32 *status);
 **New in libogc2**
 
 ```c
-s32 MIC_SetParamsAsync(s32 chan, s32 size, s32 rate, s32 gain, MICCallback setCallback);
+s32 MIC_SetParamsAsync(
+    s32 chan,
+    s32 size,
+    s32 rate,
+    s32 gain,
+    MICCallback setCallback
+);
 ```
 
 ### MIC_SetParams

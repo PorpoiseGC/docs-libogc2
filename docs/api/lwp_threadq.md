@@ -29,7 +29,11 @@ lwp_cntrl *__lwp_threadqueue_firstpriority(lwp_thrqueue *queue);
 **New in libogc2**
 
 ```c
-void __lwp_threadqueue_enqueuefifo(lwp_thrqueue *queue, lwp_cntrl *thethread, s64 timeout);
+void __lwp_threadqueue_enqueuefifo(
+    lwp_thrqueue *queue,
+    lwp_cntrl *thethread,
+    s64 timeout
+);
 ```
 
 ### __lwp_threadqueue_dequeuefifo
@@ -45,7 +49,11 @@ lwp_cntrl *__lwp_threadqueue_dequeuefifo(lwp_thrqueue *queue);
 **New in libogc2**
 
 ```c
-void __lwp_threadqueue_enqueuepriority(lwp_thrqueue *queue, lwp_cntrl *thethread, s64 timeout);
+void __lwp_threadqueue_enqueuepriority(
+    lwp_thrqueue *queue,
+    lwp_cntrl *thethread,
+    s64 timeout
+);
 ```
 
 ### __lwp_threadqueue_dequeuepriority
@@ -61,7 +69,12 @@ lwp_cntrl *__lwp_threadqueue_dequeuepriority(lwp_thrqueue *queue);
 **New in libogc2**
 
 ```c
-void __lwp_threadqueue_init(lwp_thrqueue *queue, u32 mode, u32 state, u32 timeout_status);
+void __lwp_threadqueue_init(
+    lwp_thrqueue *queue,
+    u32 mode,
+    u32 state,
+    u32 timeout_status
+);
 ```
 
 ### __lwp_threadqueue_first
@@ -109,7 +122,10 @@ void __lwp_threadqueue_extract(lwp_thrqueue *queue, lwp_cntrl *thethread);
 **New in libogc2**
 
 ```c
-void __lwp_threadqueue_extractfifo(lwp_thrqueue *queue, lwp_cntrl *thethread);
+void __lwp_threadqueue_extractfifo(
+    lwp_thrqueue *queue,
+    lwp_cntrl *thethread
+);
 ```
 
 ### __lwp_threadqueue_extractpriority
@@ -117,7 +133,10 @@ void __lwp_threadqueue_extractfifo(lwp_thrqueue *queue, lwp_cntrl *thethread);
 **New in libogc2**
 
 ```c
-void __lwp_threadqueue_extractpriority(lwp_thrqueue *queue, lwp_cntrl *thethread);
+void __lwp_threadqueue_extractpriority(
+    lwp_thrqueue *queue,
+    lwp_cntrl *thethread
+);
 ```
 
 ### __lwp_threadqueue_extractproxy

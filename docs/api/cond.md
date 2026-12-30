@@ -70,7 +70,11 @@ Broadcast all threads waiting on this condition variable to wake up.
 ### LWP_CondTimedWait
 
 ```c
-s32 LWP_CondTimedWait(cond_t cond, mutex_t mutex, const struct timespec *reltime);
+s32 LWP_CondTimedWait(
+    cond_t cond,
+    mutex_t mutex,
+    const struct timespec *reltime
+);
 ```
 
 Timed wait on a condition variable.

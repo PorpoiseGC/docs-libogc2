@@ -19,13 +19,16 @@ function checkout(lib) {
 
 /** Doxygen reads the headers twice, as a GameCube program sees them and as a Wii program does. */
 function doxygen(lib) {
-  const settings = (hw, out) => [`INPUT=/w/${lib.name}/${lib.headers}`, `STRIP_FROM_PATH=/w/${lib.name}/${lib.headers}`, `OUTPUT_DIRECTORY=${out}`, `PREDEFINED=${hw} GEKKO __extension__= __attribute__(x)= ATTRIBUTE_ALIGN(x)= ATTRIBUTE_PACKED=`, 'RECURSIVE=YES', 'FILE_PATTERNS=*.h', 'EXCLUDE_PATTERNS=*/lwip/* */netif/*', 'MARKDOWN_SUPPORT=NO', 'GENERATE_HTML=NO', 'GENERATE_LATEX=NO', 'GENERATE_XML=YES', 'XML_PROGRAMLISTING=NO', 'EXTRACT_ALL=YES', 'EXTRACT_STATIC=YES', 'OPTIMIZE_OUTPUT_FOR_C=YES', 'MACRO_EXPANSION=YES', 'EXPAND_ONLY_PREDEF=YES', 'QUIET=YES', 'WARNINGS=NO', 'WARN_IF_DOC_ERROR=NO', 'HAVE_DOT=NO'].join('\n');
+  const settings = (hw, out) => [`INPUT=/w/${lib.name}/${lib.headers}`, `STRIP_FROM_PATH=/w/${lib.name}/${lib.headers}`, `OUTPUT_DIRECTORY=${out}`, `PREDEFINED=${hw} GEKKO __extension__= __attribute__(x)= ATTRIBUTE_ALIGN(x)= ATTRIBUTE_PACKED= "MK_INLINE=static inline"`, 'RECURSIVE=YES', 'FILE_PATTERNS=*.h', 'EXCLUDE_PATTERNS=*/lwip/* */netif/*', 'MARKDOWN_SUPPORT=NO', 'GENERATE_HTML=NO', 'GENERATE_LATEX=NO', 'GENERATE_XML=YES', 'XML_PROGRAMLISTING=NO', 'EXTRACT_ALL=YES', 'EXTRACT_STATIC=YES', 'OPTIMIZE_OUTPUT_FOR_C=YES', 'MACRO_EXPANSION=YES', 'EXPAND_ONLY_PREDEF=YES', 'QUIET=YES', 'WARNINGS=NO', 'WARN_IF_DOC_ERROR=NO', 'HAVE_DOT=NO'].join('\n');
   for (const [id, hw] of Object.entries(PLATFORMS)) { const out = `xml/${lib.name}-${id}`; rmSync(join(cache, out), { recursive: true, force: true }); mkdirSync(join(cache, out), { recursive: true }); execFileSync('docker', ['run', '--rm', '-i', '-v', `${cache}:/w`, 'docs-libogc-doxygen', 'doxygen', '-'], { input: settings(hw, `/w/${out}`), stdio: ['pipe', 'ignore', 'ignore'] }); }
 }
 
 const squash = (s) => s.replace(/\s+/g, ' ').trim();
 /** Everything in one library's headers, by name, with the platforms that have it. */
 function read(lib) {
+  // Structures are shown as they are in the header, without the comments: Doxygen's own list loses the unions inside them.
+  const sources = new Map(), written = ({ bodyfile, bodystart, bodyend }) => { if (!bodyfile || +bodyend < +bodystart) return null; if (!sources.has(bodyfile)) sources.set(bodyfile, readFileSync(join(cache, lib.name, lib.headers, bodyfile), 'utf8').split('\n'));
+    const body = sources.get(bodyfile).slice(bodystart - 1, +bodyend).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*/g, '').replace(/\r|ATTRIBUTE_PACKED|__attribute__\s*\(\(\w+\)\)/g, '').split('\n').map(l => l.trimEnd().replace(/\t+(?=[^\t])/g, (t, at) => at ? ' ' : '    '.repeat(t.length)).replace(/(\S) {2,}/g, '$1 ').replace(/ +;$/, ';')).filter(l => l.trim()); return /^\s*(typedef\s+)?(struct|union)\b/.test(body[0] || '') && /}/.test(body.at(-1)) ? body.join('\n') : null; };
   const things = new Map(), byId = new Map(), files = new Map();
   for (const platform of Object.keys(PLATFORMS)) {
     const dir = join(cache, `xml/${lib.name}-${platform}/xml`);
@@ -34,24 +37,37 @@ function read(lib) {
       if (kind === 'file') { const path = place.at.file; if (!files.has(path)) files.set(path, { path, brief: c.one('briefdescription'), detail: c.one('detaileddescription') }); }
       const group = kind === 'group' ? { id: c.at.id, title: squash(text(c.one('title'))), detail: c.one('detaileddescription'), brief: c.one('briefdescription') } : null; if (group) byId.set(group.id, group);
       if (kind === 'struct' || kind === 'union') { const name = text(c.one('compoundname')), fields = c.children('sectiondef').flatMap(s => s.children('memberdef')).map(m => ({ name: text(m.one('name')), type: squash(text(m.one('type'))), args: squash(text(m.one('argsstring') || '')), doc: [m.one('briefdescription'), m.one('detaileddescription')], line: +m.one('location').at.line })).sort((a, b) => a.line - b.line);
-        add(`type ${name}`, { id: c.at.id, kind, name, file: place.at.file, line: +place.at.line, fields, brief: c.one('briefdescription'), detail: c.one('detaileddescription') }); continue; }
+        add(`type ${name}`, { id: c.at.id, kind, name, source: written(place.at),  file: place.at.file, line: +place.at.line, fields, brief: c.one('briefdescription'), detail: c.one('detaileddescription') }); continue; }
       for (const m of c.children('sectiondef').flatMap(s => s.children('memberdef'))) {
-        const at = m.one('location').at, name = text(m.one('name')), kind = m.at.kind, params = m.children('param').map(p => ({ type: squash(text(p.one('type') || '')), name: text(p.one('declname') || p.one('defname') || ''), array: text(p.one('array') || '') }));
+        const at = m.one('location').at, kind = m.at.kind, bare = text(m.one('name')), unnamed = kind === 'enum' && /^(@|$)/.test(bare), name = unnamed ? `${text(m.one('enumvalue').one('name'))} and others` : bare, params = m.children('param').map(p => ({ type: squash(text(p.one('type') || '')), name: text(p.one('declname') || p.one('defname') || ''), array: text(p.one('array') || '') }));
         if (kind === 'define' && /^_{0,2}\w+_H_{0,2}$/.test(name) && !text(m.one('initializer') || '')) continue; // an include guard
         const shown = /^(define|enum)$/.test(kind) || !group ? group : null, space = { function: 'function', define: m.children('param').length ? 'function' : 'constant', enum: 'enum', typedef: 'typedef', variable: 'variable' }[kind];
-        add(`${space} ${name.startsWith('@') ? m.at.id : name}`, { id: m.at.id, kind: kind === 'define' && params.length ? 'macro' : kind, name, file: at.file, line: +at.line, group: shown, params, type: squash(text(m.one('type') || '')), args: squash(text(m.one('argsstring') || '')), definition: squash(text(m.one('definition') || '')), value: text(m.one('initializer') || '').replace(/\s*\\\n\s*/g, '\n').trim(), values: m.children('enumvalue').map(v => ({ name: text(v.one('name')), value: squash(text(v.one('initializer') || '')).replace(/^=\s*/, ''), doc: [v.one('briefdescription'), v.one('detaileddescription')] })), static: m.at.static === 'yes', brief: m.one('briefdescription'), detail: m.one('detaileddescription') });
+        add(`${space} ${name}`, { id: m.at.id, unnamed, kind: kind === 'define' && params.length ? 'macro' : kind, name, file: at.file, line: +at.line, group: shown, params, type: squash(text(m.one('type') || '')), args: squash(text(m.one('argsstring') || '')), definition: squash(text(m.one('definition') || '')), value: text(m.one('initializer') || '').replace(/\s*\\\n\s*/g, '\n').trim(), values: m.children('enumvalue').map(v => ({ name: text(v.one('name')), value: squash(text(v.one('initializer') || '')).replace(/^=\s*/, ''), doc: [v.one('briefdescription'), v.one('detaileddescription')] })), static: m.at.static === 'yes', brief: m.one('briefdescription'), detail: m.one('detaileddescription') });
       }
     }
   }
   // `typedef struct _x { … } x;` is one thing with the name people use.
   for (const [key, t] of things) if (t.kind === 'typedef') { const of = things.get(`type ${t.type.replace(/^(struct|union) /, '')}`); if (of && !t.args && (!of.alias || of.alias === t.name)) { of.alias = t.name; if (!documented(of) && documented(t)) { of.brief = t.brief; of.detail = t.detail; } byId.set(t.id, of); things.delete(key); } }
+  // A comment such as "\\struct guVector" makes an empty structure of that name. Its text belongs to the real one.
+  for (const [key, t] of things) if (/struct|union/.test(t.kind) && !t.fields.length && !t.source) { const real = [...things.values()].find(o => o !== t && o.fields && (o.alias === t.name)); if (real) { if (!documented(real)) { real.brief = t.brief; real.detail = t.detail; } byId.set(t.id, real); things.delete(key); } }
+  for (const t of things.values()) t.within = things;
   return { files, things, byId };
 }
 const documented = (t) => !!squash(text(t.brief || '') + text(t.detail || ''));
 const nameOf = (t) => t.alias || t.name;
+/** The number a constant stands for, if it is only numbers, operators and other such constants: (1<<4) and 0x10 are the same. */
+function numberOf(value, things, depth = 0) {
+  if (depth > 8 || !value) return null; let known = true;
+  const sum = value.replace(/\b([A-Za-z_]\w*)\((\w+)\)/g, (all, n, arg) => { const m = things.get(`function ${n}`); return m?.kind === 'macro' && m.params.length === 1 ? `(${m.value.replace(new RegExp(`\\b${m.params[0].name}\\b`, 'g'), arg)})` : all; }).replace(/\b(0x[\da-f]+|\d+)[ul]+\b/gi, '$1').replace(/\((?:u8|u16|u32|s8|s16|s32|int)\)/g, '').replace(/\b[A-Za-z_]\w*\b/g, (n) => { const v = numberOf(things.get(`constant ${n}`)?.value, things, depth + 1); if (v === null) known = false; return `(${v})`; });
+  if (!known || !/^[\s\da-fx()<>|&~+*-]+$/i.test(sum)) return null; try { return String(BigInt.asUintN(32, eval(sum.replace(/0x[\da-f]+|\d+/gi, '$&n')))); } catch { return null; }
+}
 const plainType = (s) => s.replace(/\bstruct |\bunion |\bextern |\bstatic |\binline /g, '').replace(/\s*\*\s*/g, '*').replace(/\s*,\s*/g, ',').trim();
-const shape = (t) => ({ function: () => plainType(t.type) + '(' + t.params.map(p => plainType(p.type) + p.array).join() + ')', macro: () => 'macro(' + t.params.length + ')', define: () => squash(t.value).replace(/\s/g, ''), struct: () => t.fields.map(f => plainType(f.type) + ' ' + f.name + f.args).join(';'), union: () => t.fields.map(f => plainType(f.type) + ' ' + f.name + f.args).join(';'), enum: () => t.values.map(v => v.name + v.value).join(), typedef: () => plainType(t.type) + t.args, variable: () => plainType(t.type) + t.args })[t.kind]();
-const signature = (t) => t.kind === 'macro' ? `#define ${t.name}(${t.params.map(p => p.name).join(', ')})` : `${t.type.replace(/^static inline /, '')}${t.type.endsWith('*') ? '' : ' '}${t.name}(${t.params.map(p => p.type === 'void' && !p.name ? 'void' : /\(\*\s*\)?$/.test(p.type) ? p.type + p.name + p.array : `${p.type}${p.name && !p.type.endsWith('*') ? ' ' : ''}${p.name}${p.array}`).join(', ') || 'void'});`.replace(/\( (\*)/g, '($1');
+const SCALAR = /^const (?=(char|int|bool|unsigned|[us](8|16|32|64)|f32|f64)$)/;
+const fields = (t) => (t.source ? t.source.replace(/^[^{]*/, '').replace(/}[^}]*$/, '') : t.fields.map(f => plainType(f.type) + ' ' + f.name + f.args).join(';')).replace(/\[(\w+)\]/g, (all, n) => `[${numberOf(n, t.within) ?? n}]`).replace(/\s+/g, ' ').replace(/ ?([;,{}[\]*:]) ?/g, '$1');
+const unnamed = (args) => args.replace(/([\w*]\s*[\s*])\w+(?=\s*(,|\)$))/g, '$1').replace(/\s+/g, '');
+const shape = (t) => ({ function: () => plainType(t.type) + '(' + t.params.map(p => plainType(p.type).replace(SCALAR, '').replace(/^(\w+) const\*const$/, 'const $1*') + p.array).join() + ')', macro: () => 'macro(' + t.params.length + ')', define: () => numberOf(t.value, t.within) ?? squash(t.value).replace(/\s/g, ''), struct: () => fields(t), union: () => fields(t), enum: () => t.values.map(v => v.name + v.value).join(), typedef: () => plainType(t.type) + unnamed(t.args), variable: () => plainType(t.type) + t.args })[t.kind]();
+const signature = (t) => { const line = oneLine(t), at = line.indexOf('('); return t.kind === 'macro' || line.length < 78 || /\(.*\(/.test(line) ? line : `${line.slice(0, at + 1)}\n    ${line.slice(at + 1, -2).split(', ').join(',\n    ')}\n);`; };
+const oneLine = (t) => t.kind === 'macro' ? `#define ${t.name}(${t.params.map(p => p.name).join(', ')})${t.value && t.value.length < 100 && !t.value.includes('\n') ? ` ${t.value}` : ''}` : `${t.type.replace(/^static inline /, '')}${t.type.endsWith('*') ? '' : ' '}${t.name}(${t.params.map(p => p.type === 'void' && !p.name ? 'void' : /\(\*\s*\)?$/.test(p.type) ? p.type + p.name + p.array : `${p.type}${p.name && !p.type.endsWith('*') ? ' ' : ''}${p.name}${p.array}`).join(', ') || 'void'});`.replace(/\( (\*)/g, '($1');
 
 // Pages.
 const lib = config, all = [lib, ...(lib.compare ? [lib.compare] : [])];
@@ -63,7 +79,7 @@ const anchor = (t) => t.title ? slug(t.title) : t.kind === 'define' ? slug(t.gro
 const groupFile = new Map(kept.filter(t => t.group && t.kind === 'define').map(t => [t.group.id, t.file])), groupFirst = new Map(kept.filter(t => t.group).reverse().map(t => [t.group.id, t]));
 const linkTo = (t, here) => { if (t.title && !groupFile.has(t.id)) { t = groupFirst.get(t.id); if (!t) return null; } /* a group with no constants: its first function */ const file = t.title ? groupFile.get(t.id) : byFile.get(t.file)?.includes(t) && t.file; if (!file) return null; const page = t.kind === 'define' || t.title ? constantsPage(file) : pageOf(file); return `${page === here ? '' : page + '.md'}#${anchor(t)}`; };
 const isBig = (file) => { const list = byFile.get(file) || []; return list.filter(t => t.kind === 'define').length > 150 && list.some(t => t.kind === 'function'); }, constantsPage = (file) => pageOf(file) + (isBig(file) ? '-constants' : '');
-const esc = (s) => s.replace(/[\\`*<>[\]|]/g, '\\$&').replace(/(^|[^\w])_|_(?=$|[^\w])/g, m => m.replace('_', '\\_')), cell = (s) => squash(s.replace(/\n+/g, ' ')), code = (s) => { s = squash(s); return s.includes('`') ? s : `\`${s.replaceAll('|', '\\|')}\``; };
+const esc = (s) => s.replace(/[\\`*<>[\]|]/g, '\\$&').replaceAll('\\](', '\\]\\(').replace(/(^|[^\w])_|_(?=$|[^\w])/g, m => m.replace('_', '\\_')), cell = (s) => squash(s.replace(/\n+/g, ' ')), code = (s) => { s = squash(s); return s.includes('`') ? s : `\`${s.replaceAll('|', '\\|')}\``; };
 
 /** One Doxygen description as Markdown. Parameters and results come out on their own. */
 function markdown(nodes, here) {
@@ -99,7 +115,7 @@ const inTheirs = (t) => theirs.get(`${SPACE[t.kind]} ${nameOf(t)}`) || theirs.ge
 const state = (t) => { if (!other) return null; const o = inTheirs(t); if (!o) return { kind: 'new' }; return shape(o) === shape(t) ? null : { kind: 'changed', from: o }; };
 const only = (t) => t.on.size === 2 ? '' : t.on.has('gc') ? 'GameCube only' : 'Wii only';
 const badges = (t) => [state(t)?.kind === 'new' && `New in ${lib.name}`, state(t)?.kind === 'changed' && `Changed from ${lib.compare.name}`, only(t)].filter(Boolean).map(b => `**${b}**`).join(' · ');
-const structCode = (t) => `${t.alias && t.alias !== t.name ? `typedef ${t.kind} ${t.name.startsWith('@') ? '' : t.name + ' '}` : `${t.kind} ${t.name} `}{\n${t.fields.map(f => `    ${/\(\*$/.test(f.type) ? f.type + f.name : `${f.type}${f.type.endsWith('*') ? '' : ' '}${f.name}`}${f.args};`).join('\n')}\n}${t.alias && t.alias !== t.name ? ' ' + t.alias : ''};`;
+const structCode = (t) => t.source ? t.source + (/;\s*$/.test(t.source) ? '' : ';') + (t.alias && !new RegExp(`}[^}]*\\b${t.alias}\\b[^}]*$`).test(t.source) ? `\ntypedef ${t.kind} ${t.name} ${t.alias};` : '') : `${t.alias && t.alias !== t.name ? `typedef ${t.kind} ${t.name.startsWith('@') ? '' : t.name + ' '}` : `${t.kind} ${t.name} `}{\n${t.fields.map(f => `    ${/\(\*$/.test(f.type) ? f.type + f.name : `${f.type}${f.type.endsWith('*') ? '' : ' '}${f.name}`}${f.args};`).join('\n')}\n}${t.alias && t.alias !== t.name ? ' ' + t.alias : ''};`;
 
 const count = { functions: 0, documented: 0, written: 0, new: 0, changed: 0 }, pages = [], differences = [];
 function entry(t, here) {
@@ -107,7 +123,7 @@ function entry(t, here) {
   if (own && documented(t)) throw new Error(`${nameOf(t)} is described in the headers now. Take it out of written/.`);
   if (isCall) { count.functions++; if (documented(t)) count.documented++; else if (own) count.written++; }
   if (badges(t)) out.push(badges(t));
-  const show = (t) => '```c\n' + (isCall ? signature(t) : t.kind === 'typedef' ? `${/^typedef/.test(t.definition) ? '' : 'typedef '}${t.definition};` : t.kind === 'enum' ? `enum ${t.name} {\n${t.values.map(v => `    ${v.name}${v.value ? ` = ${v.value}` : ''},`).join('\n')}\n};` : structCode(t)) + '\n```'; out.push(show(t));
+  const show = (t) => '```c\n' + (isCall ? signature(t) : t.kind === 'typedef' ? `${/^typedef/.test(t.definition) ? '' : 'typedef '}${t.definition};` : t.kind === 'enum' ? `enum ${t.unnamed ? '' : t.name + ' '}{\n${t.values.map(v => `    ${v.name}${v.value ? ` = ${v.value}` : ''},`).join('\n')}\n};` : structCode(t)) + '\n```'; out.push(show(t));
   if (s?.kind === 'changed') out.push(`In ${lib.compare.name}:\n\n${show(s.from)}`);
   if (d.body) out.push(d.body); if (own) out.push(own);
   if (isCall) { const rows = d.params.filter(p => p.name !== 'none' && p.doc).map(p => [code(p.name), (p.out ? '*Written to.* ' : '') + p.doc]); if (rows.length) out.push(table(['Parameter', 'Meaning'], rows)); }
@@ -143,5 +159,5 @@ const pagesIn = (folder) => readdirSync(join(root, folder)).filter(f => f.endsWi
 const yaml = (list) => list.map(([p, t]) => `            ${p}: ${JSON.stringify(t)}`).join('\n');
 writeFileSync(join(root, 'toc.yaml'), `# Made by tools/generate.mjs. The order of the pages on gamecube.guide.\nrootPage: index\nfiles:\n    index: README.md\n    api: docs/api/README.md\nheadings: { index: ${JSON.stringify(`${lib.name} docs`)} }\nsections:\n${guides.length ? `    "Start":\n        pages:\n${yaml(guides.sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)))}\n` : ''}    "API reference":\n        pages:\n${yaml([['api', 'All headers'], ...(other ? [['api/differences', `Differences from ${lib.compare.name}`]] : [])])}\n${groups.map(([name, list]) => `    ${JSON.stringify(name)}:\n        folded: true\n        pages:\n${yaml(list.flatMap(p => [[`api/${p.page}`, p.file], ...(p.big ? [[`api/${p.page}-constants`, `${p.file}: constants`]] : [])]))}`).join('\n')}\n`);
 // The version, in README.md.
-const readme = join(root, 'README.md'), says = `These docs describe **[${lib.name} ${lib.version}](${lib.repo}/tree/${lib.commit})**, of ${lib.date}${lib.compare ? `, compared with [${lib.compare.name} ${lib.compare.version}](${lib.compare.repo}/tree/${lib.compare.commit}), of ${lib.compare.date}` : ''}.`; if (existsSync(readme)) writeFileSync(readme, readFileSync(readme, 'utf8').replace(/(<!-- version -->\n)[\s\S]*?(\n<!-- \/version -->)/, (_, a, b) => a + says + b));
+const readme = join(root, 'README.md'), says = `These docs describe **[${lib.name} ${lib.version}](${lib.repo}/tree/${lib.commit})**, of ${lib.date}${lib.compare ? `, compared with [${lib.compare.name} ${lib.compare.version}](${lib.compare.repo}/tree/${lib.compare.commit}), of ${lib.compare.date}` : ''}.`; if (existsSync(readme)) writeFileSync(readme, readFileSync(readme, 'utf8').replace(/^These docs describe .*/m, () => says));
 console.log(`${lib.name} ${lib.version}: ${pages.length} headers, ${count.functions} functions and macros, ${count.documented} described in the headers, ${count.written} in written/${other ? `, ${count.new} new, ${count.changed} changed` : ''}`);

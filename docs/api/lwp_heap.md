@@ -11,7 +11,12 @@
 ### __lwp_heap_init
 
 ```c
-u32 __lwp_heap_init(heap_cntrl *theheap, void *start_addr, u32 size, u32 pg_size);
+u32 __lwp_heap_init(
+    heap_cntrl *theheap,
+    void *start_addr,
+    u32 size,
+    u32 pg_size
+);
 ```
 
 ### __lwp_heap_allocate
@@ -37,12 +42,13 @@ u32 __lwp_heap_getinfo(heap_cntrl *theheap, heap_iblock *theinfo);
 ### heap_block
 
 ```c
-typedef struct _heap_block_st {
+struct _heap_block_st {
     u32 back_flag;
     u32 front_flag;
     heap_block *next;
     heap_block *prev;
-} heap_block;
+};
+typedef struct _heap_block_st heap_block;
 ```
 
 ### heap_iblock

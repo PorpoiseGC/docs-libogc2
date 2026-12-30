@@ -285,7 +285,12 @@ void *mspace_realloc_in_place(mspace msp, void *mem, size_t newsize);
 **New in libogc2**
 
 ```c
-void *mspace_reallocarray(mspace msp, void *mem, size_t n_elements, size_t elem_size);
+void *mspace_reallocarray(
+    mspace msp,
+    void *mem,
+    size_t n_elements,
+    size_t elem_size
+);
 ```
 
 ### mspace_reallocarr
@@ -293,7 +298,12 @@ void *mspace_reallocarray(mspace msp, void *mem, size_t n_elements, size_t elem_
 **New in libogc2**
 
 ```c
-int mspace_reallocarr(mspace msp, void *, size_t n_elements, size_t elem_size);
+int mspace_reallocarr(
+    mspace msp,
+    void *,
+    size_t n_elements,
+    size_t elem_size
+);
 ```
 
 ### mspace_memalign
@@ -309,7 +319,12 @@ void *mspace_memalign(mspace msp, size_t alignment, size_t bytes);
 **New in libogc2**
 
 ```c
-int mspace_posix_memalign(mspace msp, void **, size_t alignment, size_t bytes);
+int mspace_posix_memalign(
+    mspace msp,
+    void **,
+    size_t alignment,
+    size_t bytes
+);
 ```
 
 ### mspace_aligned_alloc
@@ -341,7 +356,12 @@ void *mspace_pvalloc(mspace msp, size_t bytes);
 **New in libogc2**
 
 ```c
-void **mspace_independent_calloc(mspace msp, size_t n_elements, size_t elem_size, void *chunks[]);
+void **mspace_independent_calloc(
+    mspace msp,
+    size_t n_elements,
+    size_t elem_size,
+    void *chunks[]
+);
 ```
 
 ### mspace_independent_comalloc
@@ -349,7 +369,12 @@ void **mspace_independent_calloc(mspace msp, size_t n_elements, size_t elem_size
 **New in libogc2**
 
 ```c
-void **mspace_independent_comalloc(mspace msp, size_t n_elements, size_t sizes[], void *chunks[]);
+void **mspace_independent_comalloc(
+    mspace msp,
+    size_t n_elements,
+    size_t sizes[],
+    void *chunks[]
+);
 ```
 
 ### mspace_bulk_free
@@ -432,16 +457,16 @@ void mspace_inspect_all(mspace msp, void(*)(void *, void *, size_t, void *) hand
 
 ```c
 struct mallinfo {
-    size_t arena;
-    size_t ordblks;
-    size_t smblks;
-    size_t hblks;
-    size_t hblkhd;
-    size_t usmblks;
-    size_t fsmblks;
-    size_t uordblks;
-    size_t fordblks;
-    size_t keepcost;
+  size_t arena;
+  size_t ordblks;
+  size_t smblks;
+  size_t hblks;
+  size_t hblkhd;
+  size_t usmblks;
+  size_t fsmblks;
+  size_t uordblks;
+  size_t fordblks;
+  size_t keepcost;
 };
 ```
 

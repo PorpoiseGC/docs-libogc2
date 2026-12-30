@@ -4,7 +4,7 @@
 
 `#include <ogcsys.h>`
 
-**Compared with libogc:** 2 new, 3 changed, 1 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 2 new, 2 changed, 1 [no longer there](#not-in-libogc2).
 
 ## Constants
 
@@ -27,7 +27,7 @@
 | `TB_DAYSPERYR` | `365` |  |
 | `TB_HRSPERDAY` | `24` |  |
 | `TB_SECSPERHR` | `(TB_SECSPERMIN*TB_MINSPERHR)` | New |
-| `TB_SECSPERDAY` | `(TB_SECSPERHR*TB_HRSPERDAY)` | Was `(TB_SECSPERMIN*TB_MINSPERHR*TB_HRSPERDAY)` |
+| `TB_SECSPERDAY` | `(TB_SECSPERHR*TB_HRSPERDAY)` |  |
 | `TB_SECSPERYR` | `(TB_SECSPERDAY*TB_DAYSPERYR)` | New |
 
 ## Not in libogc2

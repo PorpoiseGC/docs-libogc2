@@ -45,7 +45,9 @@ s32 SI_ReadSteering(s32 chan, SISteeringStatus *status);
 **New in libogc2**
 
 ```c
-SISteeringSamplingCallback SI_SetSteeringSamplingCallback(SISteeringSamplingCallback callback);
+SISteeringSamplingCallback SI_SetSteeringSamplingCallback(
+    SISteeringSamplingCallback callback
+);
 ```
 
 ### SI_ControlSteering
@@ -63,7 +65,7 @@ void SI_ControlSteering(s32 chan, u32 control, s32 steering);
 **New in libogc2**
 
 ```c
-struct SISteeringStatus {
+typedef struct SISteeringStatus {
     u16 button;
     u8 status;
     s8 steering;
@@ -72,7 +74,7 @@ struct SISteeringStatus {
     u8 left;
     u8 right;
     s8 err;
-};
+} SISteeringStatus;
 ```
 
 ## Types

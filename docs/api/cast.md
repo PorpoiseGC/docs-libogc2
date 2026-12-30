@@ -215,7 +215,7 @@ void castf32s16(f32 *in, vs16 *out);
 ### __set_gqr
 
 ```c
-#define __set_gqr(_reg, _val)
+#define __set_gqr(_reg, _val) __asm__ __volatile__("mtgqr %0,%1" : : "i"(_reg), "r"(_val))
 ```
 
 ## Constants

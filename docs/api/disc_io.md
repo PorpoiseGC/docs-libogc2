@@ -13,7 +13,7 @@
 **Changed from libogc**
 
 ```c
-typedef struct DISC_INTERFACE_STRUCT {
+struct DISC_INTERFACE_STRUCT {
     DISC_INTERFACE_CONST uint32_t ioType;
     DISC_INTERFACE_CONST uint32_t features;
     DISC_INTERFACE_CONST FN_MEDIUM_STARTUP startup;
@@ -26,13 +26,14 @@ typedef struct DISC_INTERFACE_STRUCT {
     DISC_INTERFACE_CONST sec_t numberOfSectors;
     DISC_INTERFACE_CONST uint32_t sectorsPerBlock;
     DISC_INTERFACE_CONST uint32_t bytesPerSector;
-} DISC_INTERFACE;
+};
+typedef struct DISC_INTERFACE_STRUCT DISC_INTERFACE;
 ```
 
 In libogc:
 
 ```c
-typedef struct DISC_INTERFACE_STRUCT {
+struct DISC_INTERFACE_STRUCT {
     unsigned long ioType;
     unsigned long features;
     FN_MEDIUM_STARTUP startup;
@@ -41,7 +42,8 @@ typedef struct DISC_INTERFACE_STRUCT {
     FN_MEDIUM_WRITESECTORS writeSectors;
     FN_MEDIUM_CLEARSTATUS clearStatus;
     FN_MEDIUM_SHUTDOWN shutdown;
-} DISC_INTERFACE;
+};
+typedef struct DISC_INTERFACE_STRUCT DISC_INTERFACE;
 ```
 
 ## Types

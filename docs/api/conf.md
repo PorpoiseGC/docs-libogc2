@@ -6,7 +6,7 @@
 
 **Wii only**
 
-**Compared with libogc:** 8 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 1 changed, 8 [no longer there](#not-in-libogc2).
 
 ## Functions
 
@@ -233,10 +233,11 @@ s32 CONF_GetVideo(void);
 **Wii only**
 
 ```c
-typedef struct _conf_pad_device {
+struct _conf_pad_device {
     u8 bdaddr[6];
     char name[0x40];
-} conf_pad_device;
+};
+typedef struct _conf_pad_device conf_pad_device;
 ```
 
 ### conf_pads
@@ -244,13 +245,168 @@ typedef struct _conf_pad_device {
 **Wii only**
 
 ```c
-typedef struct _conf_pads {
+struct _conf_pads {
     u8 num_registered;
     conf_pad_device registered[CONF_PAD_MAX_REGISTERED];
     conf_pad_device active[CONF_PAD_MAX_ACTIVE];
     conf_pad_device balance_board;
     conf_pad_device unknown;
-} conf_pads;
+};
+typedef struct _conf_pads conf_pads;
+```
+
+## Types
+
+### CONF_BIGARRAY and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_BIGARRAY = 1,
+    CONF_SMALLARRAY,
+    CONF_BYTE,
+    CONF_SHORT,
+    CONF_LONG,
+    CONF_BOOL = 7,
+};
+```
+
+### CONF_VIDEO_NTSC and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_VIDEO_NTSC = 0,
+    CONF_VIDEO_PAL,
+    CONF_VIDEO_MPAL,
+};
+```
+
+### CONF_REGION_JP and others
+
+**Changed from libogc** · **Wii only**
+
+```c
+enum {
+    CONF_REGION_JP = 0,
+    CONF_REGION_US,
+    CONF_REGION_EU,
+    CONF_REGION_ALL,
+    CONF_REGION_KR,
+    CONF_REGION_CN,
+};
+```
+
+In libogc:
+
+```c
+enum {
+    CONF_REGION_JP = 0,
+    CONF_REGION_US = 1,
+    CONF_REGION_EU = 2,
+    CONF_REGION_KR = 4,
+    CONF_REGION_CN = 5,
+};
+```
+
+### CONF_AREA_JPN and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_AREA_JPN = 0,
+    CONF_AREA_USA,
+    CONF_AREA_EUR,
+    CONF_AREA_AUS,
+    CONF_AREA_BRA,
+    CONF_AREA_TWN,
+    CONF_AREA_ROC,
+    CONF_AREA_KOR,
+    CONF_AREA_HKG,
+    CONF_AREA_ASI,
+    CONF_AREA_LTN,
+    CONF_AREA_SAF,
+    CONF_AREA_CHN,
+};
+```
+
+### CONF_SHUTDOWN_STANDBY and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_SHUTDOWN_STANDBY = 0,
+    CONF_SHUTDOWN_IDLE,
+};
+```
+
+### CONF_LED_OFF and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_LED_OFF = 0,
+    CONF_LED_DIM,
+    CONF_LED_BRIGHT,
+};
+```
+
+### CONF_SOUND_MONO and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_SOUND_MONO = 0,
+    CONF_SOUND_STEREO,
+    CONF_SOUND_SURROUND,
+};
+```
+
+### CONF_LANG_JAPANESE and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_LANG_JAPANESE = 0,
+    CONF_LANG_ENGLISH,
+    CONF_LANG_GERMAN,
+    CONF_LANG_FRENCH,
+    CONF_LANG_SPANISH,
+    CONF_LANG_ITALIAN,
+    CONF_LANG_DUTCH,
+    CONF_LANG_SIMP_CHINESE,
+    CONF_LANG_TRAD_CHINESE,
+    CONF_LANG_KOREAN,
+};
+```
+
+### CONF_ASPECT_4_3 and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_ASPECT_4_3 = 0,
+    CONF_ASPECT_16_9,
+};
+```
+
+### CONF_SENSORBAR_BOTTOM and others
+
+**Wii only**
+
+```c
+enum {
+    CONF_SENSORBAR_BOTTOM = 0,
+    CONF_SENSORBAR_TOP,
+};
 ```
 
 ## Constants

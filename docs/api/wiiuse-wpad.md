@@ -4,7 +4,7 @@
 
 `#include <wiiuse/wpad.h>`
 
-**Compared with libogc:** 6 new, 38 changed, 22 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 6 new, 37 changed, 22 [no longer there](#not-in-libogc2).
 
 ## Functions
 
@@ -153,13 +153,27 @@ s32 WPAD_Rumble(s32 chan, int status);
 ### WPAD_SetIdleThresholds
 
 ```c
-s32 WPAD_SetIdleThresholds(s32 chan, s32 btns, s32 ir, s32 accel, s32 js, s32 wb, s32 mp);
+s32 WPAD_SetIdleThresholds(
+    s32 chan,
+    s32 btns,
+    s32 ir,
+    s32 accel,
+    s32 js,
+    s32 wb,
+    s32 mp
+);
 ```
 
 ### WPAD_EncodeData
 
 ```c
-void WPAD_EncodeData(WPADEncStatus *info, u32 flag, const s16 *pcmSamples, s32 numSamples, u8 *encData);
+void WPAD_EncodeData(
+    WPADEncStatus *info,
+    u32 flag,
+    const s16 *pcmSamples,
+    s32 numSamples,
+    u8 *encData
+);
 ```
 
 ### WPAD_Data
@@ -253,6 +267,70 @@ typedef struct _wpad_encstatus {
 
 ## Types
 
+### WPAD_CHAN_ALL and others
+
+**Changed from libogc**
+
+```c
+enum {
+    WPAD_CHAN_ALL = -1,
+    WPAD_CHAN_0,
+    WPAD_CHAN_1,
+    WPAD_CHAN_2,
+    WPAD_CHAN_3,
+    WPAD_BALANCE_BOARD,
+    WPAD_MAX_WIIMOTES,
+};
+```
+
+In libogc:
+
+```c
+enum {
+    WPAD_CHAN_ALL = -1,
+    WPAD_CHAN_0,
+    WPAD_CHAN_1,
+    WPAD_CHAN_2,
+    WPAD_CHAN_3,
+    WPAD_BALANCE_BOARD,
+    WPAD_CHAN_UNKNOWN,
+    WPAD_MAX_DEVICES,
+};
+```
+
+### WPAD_EXP_NONE and others
+
+```c
+enum {
+    WPAD_EXP_NONE = 0,
+    WPAD_EXP_NUNCHUK,
+    WPAD_EXP_CLASSIC,
+    WPAD_EXP_GUITARHERO3,
+    WPAD_EXP_WIIBOARD,
+    WPAD_EXP_UNKNOWN = 255,
+};
+```
+
+### WPAD_FMT_BTNS and others
+
+```c
+enum {
+    WPAD_FMT_BTNS = 0,
+    WPAD_FMT_BTNS_ACC,
+    WPAD_FMT_BTNS_ACC_IR,
+};
+```
+
+### WPAD_STATE_DISABLED and others
+
+```c
+enum {
+    WPAD_STATE_DISABLED,
+    WPAD_STATE_ENABLING,
+    WPAD_STATE_ENABLED,
+};
+```
+
 ### WPADDataCallback
 
 ```c
@@ -288,8 +366,8 @@ typedef void(* WPADShutdownCallback) (s32 chan);
 | `WPAD_BUTTON_A` | `0x0800` | Was `0x0008` |
 | `WPAD_BUTTON_MINUS` | `0x1000` | Was `0x0010` |
 | `WPAD_BUTTON_HOME` | `0x8000` | Was `0x0080` |
-| `WPAD_NUNCHUK_BUTTON_Z` | `(0x0001u<<16)` | Was `(0x0001<<16)` |
-| `WPAD_NUNCHUK_BUTTON_C` | `(0x0002u<<16)` | Was `(0x0002<<16)` |
+| `WPAD_NUNCHUK_BUTTON_Z` | `(0x0001u<<16)` |  |
+| `WPAD_NUNCHUK_BUTTON_C` | `(0x0002u<<16)` |  |
 | `WPAD_CLASSIC_BUTTON_FULL_R` | `(0x0002u<<16)` | Was `(0x0200u<<16)` |
 | `WPAD_CLASSIC_BUTTON_PLUS` | `(0x0004u<<16)` | Was `(0x0400u<<16)` |
 | `WPAD_CLASSIC_BUTTON_HOME` | `(0x0008u<<16)` | Was `(0x0800u<<16)` |

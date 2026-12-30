@@ -15,13 +15,27 @@ Console subsystem.
 **Changed from libogc**
 
 ```c
-s32 CON_Init(void *framebuffer, int xstart, int ystart, int xres, int yres, int stride);
+s32 CON_Init(
+    void *framebuffer,
+    int xstart,
+    int ystart,
+    int xres,
+    int yres,
+    int stride
+);
 ```
 
 In libogc:
 
 ```c
-void CON_Init(void *framebuffer, int xstart, int ystart, int xres, int yres, int stride);
+void CON_Init(
+    void *framebuffer,
+    int xstart,
+    int ystart,
+    int xres,
+    int yres,
+    int stride
+);
 ```
 
 Initializes the console subsystem with given parameters.
@@ -40,7 +54,13 @@ Initializes the console subsystem with given parameters.
 ### CON_InitEx
 
 ```c
-s32 CON_InitEx(GXRModeObj *rmode, s32 conXOrigin, s32 conYOrigin, s32 conWidth, s32 conHeight);
+s32 CON_InitEx(
+    GXRModeObj *rmode,
+    s32 conXOrigin,
+    s32 conYOrigin,
+    s32 conWidth,
+    s32 conHeight
+);
 ```
 
 Initialize stdout console.

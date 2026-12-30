@@ -119,7 +119,11 @@ void *mem1_pvalloc(size_t bytes);
 **New in libogc2** · **Wii only**
 
 ```c
-void **mem1_independent_calloc(size_t n_elements, size_t elem_size, void *chunks[]);
+void **mem1_independent_calloc(
+    size_t n_elements,
+    size_t elem_size,
+    void *chunks[]
+);
 ```
 
 ### mem1_independent_comalloc
@@ -127,7 +131,11 @@ void **mem1_independent_calloc(size_t n_elements, size_t elem_size, void *chunks
 **New in libogc2** · **Wii only**
 
 ```c
-void **mem1_independent_comalloc(size_t n_elements, size_t sizes[], void *chunks[]);
+void **mem1_independent_comalloc(
+    size_t n_elements,
+    size_t sizes[],
+    void *chunks[]
+);
 ```
 
 ### mem1_bulk_free
@@ -327,7 +335,11 @@ void *mem2_pvalloc(size_t bytes);
 **New in libogc2** · **Wii only**
 
 ```c
-void **mem2_independent_calloc(size_t n_elements, size_t elem_size, void *chunks[]);
+void **mem2_independent_calloc(
+    size_t n_elements,
+    size_t elem_size,
+    void *chunks[]
+);
 ```
 
 ### mem2_independent_comalloc
@@ -335,7 +347,11 @@ void **mem2_independent_calloc(size_t n_elements, size_t elem_size, void *chunks
 **New in libogc2** · **Wii only**
 
 ```c
-void **mem2_independent_comalloc(size_t n_elements, size_t sizes[], void *chunks[]);
+void **mem2_independent_comalloc(
+    size_t n_elements,
+    size_t sizes[],
+    void *chunks[]
+);
 ```
 
 ### mem2_bulk_free

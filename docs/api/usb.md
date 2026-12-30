@@ -71,7 +71,14 @@ void USB_FreeDescriptors(usb_devdesc *udd);
 **Wii only**
 
 ```c
-s32 USB_GetGenericDescriptor(s32 fd, u8 type, u8 index, u8 interface, void *data, u32 size);
+s32 USB_GetGenericDescriptor(
+    s32 fd,
+    u8 type,
+    u8 index,
+    u8 interface,
+    void *data,
+    u32 size
+);
 ```
 
 ### USB_GetHIDDescriptor
@@ -103,7 +110,11 @@ s32 USB_DeviceRemovalNotifyAsync(s32 fd, usbcallback cb, void *userdata);
 **Wii only**
 
 ```c
-s32 USB_DeviceChangeNotifyAsync(u8 interface_class, usbcallback cb, void *userdata);
+s32 USB_DeviceChangeNotifyAsync(
+    u8 interface_class,
+    usbcallback cb,
+    void *userdata
+);
 ```
 
 ### USB_SuspendDevice
@@ -127,7 +138,13 @@ s32 USB_ResumeDevice(s32 fd);
 **Wii only**
 
 ```c
-s32 USB_ReadIsoMsg(s32 fd, u8 bEndpoint, u8 bPackets, u16 *rpPacketSizes, void *rpData);
+s32 USB_ReadIsoMsg(
+    s32 fd,
+    u8 bEndpoint,
+    u8 bPackets,
+    u16 *rpPacketSizes,
+    void *rpData
+);
 ```
 
 ### USB_ReadIsoMsgAsync
@@ -135,7 +152,15 @@ s32 USB_ReadIsoMsg(s32 fd, u8 bEndpoint, u8 bPackets, u16 *rpPacketSizes, void *
 **Wii only**
 
 ```c
-s32 USB_ReadIsoMsgAsync(s32 fd, u8 bEndpoint, u8 bPackets, u16 *rpPacketSizes, void *rpData, usbcallback cb, void *userdata);
+s32 USB_ReadIsoMsgAsync(
+    s32 fd,
+    u8 bEndpoint,
+    u8 bPackets,
+    u16 *rpPacketSizes,
+    void *rpData,
+    usbcallback cb,
+    void *userdata
+);
 ```
 
 ### USB_ReadIntrMsg
@@ -151,7 +176,14 @@ s32 USB_ReadIntrMsg(s32 fd, u8 bEndpoint, u16 wLength, void *rpData);
 **Wii only**
 
 ```c
-s32 USB_ReadIntrMsgAsync(s32 fd, u8 bEndpoint, u16 wLength, void *rpData, usbcallback cb, void *usrdata);
+s32 USB_ReadIntrMsgAsync(
+    s32 fd,
+    u8 bEndpoint,
+    u16 wLength,
+    void *rpData,
+    usbcallback cb,
+    void *usrdata
+);
 ```
 
 ### USB_ReadBlkMsg
@@ -167,7 +199,14 @@ s32 USB_ReadBlkMsg(s32 fd, u8 bEndpoint, u16 wLength, void *rpData);
 **Wii only**
 
 ```c
-s32 USB_ReadBlkMsgAsync(s32 fd, u8 bEndpoint, u16 wLength, void *rpData, usbcallback cb, void *usrdata);
+s32 USB_ReadBlkMsgAsync(
+    s32 fd,
+    u8 bEndpoint,
+    u16 wLength,
+    void *rpData,
+    usbcallback cb,
+    void *usrdata
+);
 ```
 
 ### USB_ReadCtrlMsg
@@ -175,7 +214,15 @@ s32 USB_ReadBlkMsgAsync(s32 fd, u8 bEndpoint, u16 wLength, void *rpData, usbcall
 **Wii only**
 
 ```c
-s32 USB_ReadCtrlMsg(s32 fd, u8 bmRequestType, u8 bmRequest, u16 wValue, u16 wIndex, u16 wLength, void *rpData);
+s32 USB_ReadCtrlMsg(
+    s32 fd,
+    u8 bmRequestType,
+    u8 bmRequest,
+    u16 wValue,
+    u16 wIndex,
+    u16 wLength,
+    void *rpData
+);
 ```
 
 ### USB_ReadCtrlMsgAsync
@@ -183,7 +230,17 @@ s32 USB_ReadCtrlMsg(s32 fd, u8 bmRequestType, u8 bmRequest, u16 wValue, u16 wInd
 **Wii only**
 
 ```c
-s32 USB_ReadCtrlMsgAsync(s32 fd, u8 bmRequestType, u8 bmRequest, u16 wValue, u16 wIndex, u16 wLength, void *rpData, usbcallback cb, void *usrdata);
+s32 USB_ReadCtrlMsgAsync(
+    s32 fd,
+    u8 bmRequestType,
+    u8 bmRequest,
+    u16 wValue,
+    u16 wIndex,
+    u16 wLength,
+    void *rpData,
+    usbcallback cb,
+    void *usrdata
+);
 ```
 
 ### USB_WriteIsoMsg
@@ -191,7 +248,13 @@ s32 USB_ReadCtrlMsgAsync(s32 fd, u8 bmRequestType, u8 bmRequest, u16 wValue, u16
 **Wii only**
 
 ```c
-s32 USB_WriteIsoMsg(s32 fd, u8 bEndpoint, u8 bPackets, u16 *rpPacketSizes, void *rpData);
+s32 USB_WriteIsoMsg(
+    s32 fd,
+    u8 bEndpoint,
+    u8 bPackets,
+    u16 *rpPacketSizes,
+    void *rpData
+);
 ```
 
 ### USB_WriteIsoMsgAsync
@@ -199,7 +262,15 @@ s32 USB_WriteIsoMsg(s32 fd, u8 bEndpoint, u8 bPackets, u16 *rpPacketSizes, void 
 **Wii only**
 
 ```c
-s32 USB_WriteIsoMsgAsync(s32 fd, u8 bEndpoint, u8 bPackets, u16 *rpPacketSizes, void *rpData, usbcallback cb, void *userdata);
+s32 USB_WriteIsoMsgAsync(
+    s32 fd,
+    u8 bEndpoint,
+    u8 bPackets,
+    u16 *rpPacketSizes,
+    void *rpData,
+    usbcallback cb,
+    void *userdata
+);
 ```
 
 ### USB_WriteIntrMsg
@@ -215,7 +286,14 @@ s32 USB_WriteIntrMsg(s32 fd, u8 bEndpoint, u16 wLength, void *rpData);
 **Wii only**
 
 ```c
-s32 USB_WriteIntrMsgAsync(s32 fd, u8 bEndpoint, u16 wLength, void *rpData, usbcallback cb, void *usrdata);
+s32 USB_WriteIntrMsgAsync(
+    s32 fd,
+    u8 bEndpoint,
+    u16 wLength,
+    void *rpData,
+    usbcallback cb,
+    void *usrdata
+);
 ```
 
 ### USB_WriteBlkMsg
@@ -231,7 +309,14 @@ s32 USB_WriteBlkMsg(s32 fd, u8 bEndpoint, u16 wLength, void *rpData);
 **Wii only**
 
 ```c
-s32 USB_WriteBlkMsgAsync(s32 fd, u8 bEndpoint, u16 wLength, void *rpData, usbcallback cb, void *usrdata);
+s32 USB_WriteBlkMsgAsync(
+    s32 fd,
+    u8 bEndpoint,
+    u16 wLength,
+    void *rpData,
+    usbcallback cb,
+    void *usrdata
+);
 ```
 
 ### USB_WriteCtrlMsg
@@ -239,7 +324,15 @@ s32 USB_WriteBlkMsgAsync(s32 fd, u8 bEndpoint, u16 wLength, void *rpData, usbcal
 **Wii only**
 
 ```c
-s32 USB_WriteCtrlMsg(s32 fd, u8 bmRequestType, u8 bmRequest, u16 wValue, u16 wIndex, u16 wLength, void *rpData);
+s32 USB_WriteCtrlMsg(
+    s32 fd,
+    u8 bmRequestType,
+    u8 bmRequest,
+    u16 wValue,
+    u16 wIndex,
+    u16 wLength,
+    void *rpData
+);
 ```
 
 ### USB_WriteCtrlMsgAsync
@@ -247,7 +340,17 @@ s32 USB_WriteCtrlMsg(s32 fd, u8 bmRequestType, u8 bmRequest, u16 wValue, u16 wIn
 **Wii only**
 
 ```c
-s32 USB_WriteCtrlMsgAsync(s32 fd, u8 bmRequestType, u8 bmRequest, u16 wValue, u16 wIndex, u16 wLength, void *rpData, usbcallback cb, void *usrdata);
+s32 USB_WriteCtrlMsgAsync(
+    s32 fd,
+    u8 bmRequestType,
+    u8 bmRequest,
+    u16 wValue,
+    u16 wIndex,
+    u16 wLength,
+    void *rpData,
+    usbcallback cb,
+    void *usrdata
+);
 ```
 
 ### USB_GetConfiguration
@@ -287,7 +390,12 @@ s32 USB_ClearHalt(s32 fd, u8 endpointAddress);
 **Wii only**
 
 ```c
-s32 USB_GetDeviceList(usb_device_entry *descr_buffer, u8 num_descr, u8 interface_class, u8 *cnt_descr);
+s32 USB_GetDeviceList(
+    usb_device_entry *descr_buffer,
+    u8 num_descr,
+    u8 interface_class,
+    u8 *cnt_descr
+);
 ```
 
 ### USB_GetAsciiString
@@ -295,7 +403,13 @@ s32 USB_GetDeviceList(usb_device_entry *descr_buffer, u8 num_descr, u8 interface
 **Wii only**
 
 ```c
-s32 USB_GetAsciiString(s32 fd, u8 bIndex, u16 wLangID, u16 wLength, void *rpData);
+s32 USB_GetAsciiString(
+    s32 fd,
+    u8 bIndex,
+    u16 wLangID,
+    u16 wLength,
+    void *rpData
+);
 ```
 
 ## Structures

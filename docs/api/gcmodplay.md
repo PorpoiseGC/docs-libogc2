@@ -85,7 +85,7 @@ typedef struct _modsndbuf {
     u32 chans;
     f32 samples;
     void *usr_data;
-    void(*callback)(void *, u8 *, u32);
+    void (*callback)(void *,u8 *,u32);
 } MODSNDBUF;
 ```
 
@@ -94,13 +94,9 @@ typedef struct _modsndbuf {
 ```c
 typedef struct _modplay {
     MOD mod;
-    BOOL playing;
-    BOOL paused;
-    BOOL bits;
-    BOOL stereo;
-    BOOL manual_polling;
-    u32 playfreq;
-    u32 numSFXChans;
+    BOOL playing,paused;
+    BOOL bits,stereo,manual_polling;
+    u32 playfreq,numSFXChans;
     MODSNDBUF soundBuf;
 } MODPlay;
 ```

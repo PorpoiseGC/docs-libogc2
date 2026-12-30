@@ -81,7 +81,12 @@ int usb_recvbuffer_safe_ex(s32 chn, void *buffer, int size, int retries);
 ### usb_sendbuffer_safe_ex
 
 ```c
-int usb_sendbuffer_safe_ex(s32 chn, const void *buffer, int size, int retries);
+int usb_sendbuffer_safe_ex(
+    s32 chn,
+    const void *buffer,
+    int size,
+    int retries
+);
 ```
 
 ### usb_flashread

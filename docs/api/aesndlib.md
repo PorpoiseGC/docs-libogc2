@@ -147,19 +147,38 @@ void AESND_SetVoiceBuffer(AESNDPB *pb, const void *buffer, u32 len);
 **Changed from libogc**
 
 ```c
-void AESND_PlayVoice(AESNDPB *pb, u32 format, const void *buffer, u32 len, u32 freq, u32 delay, bool looped);
+void AESND_PlayVoice(
+    AESNDPB *pb,
+    u32 format,
+    const void *buffer,
+    u32 len,
+    u32 freq,
+    u32 delay,
+    bool looped
+);
 ```
 
 In libogc:
 
 ```c
-void AESND_PlayVoice(AESNDPB *pb, u32 format, const void *buffer, u32 len, f32 freq, u32 delay, bool looped);
+void AESND_PlayVoice(
+    AESNDPB *pb,
+    u32 format,
+    const void *buffer,
+    u32 len,
+    f32 freq,
+    u32 delay,
+    bool looped
+);
 ```
 
 ### AESND_RegisterVoiceCallback
 
 ```c
-AESNDVoiceCallback AESND_RegisterVoiceCallback(AESNDPB *pb, AESNDVoiceCallback cb);
+AESNDVoiceCallback AESND_RegisterVoiceCallback(
+    AESNDPB *pb,
+    AESNDVoiceCallback cb
+);
 ```
 
 ## Types

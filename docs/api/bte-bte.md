@@ -4,7 +4,7 @@
 
 `#include <bte/bte.h>`
 
-**Compared with libogc:** 3 new, 2 changed, 27 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 3 new, 1 changed, 27 [no longer there](#not-in-libogc2).
 
 ## Functions
 
@@ -41,7 +41,11 @@ s32 BTE_InitSub(btecallback cb);
 ### BTE_ReadStoredLinkKey
 
 ```c
-s32 BTE_ReadStoredLinkKey(struct linkkey_info *keys, u8 max_cnt, btecallback cb);
+s32 BTE_ReadStoredLinkKey(
+    struct linkkey_info *keys,
+    u8 max_cnt,
+    btecallback cb
+);
 ```
 
 ### BTE_ReadBdAddr
@@ -147,21 +151,10 @@ struct inquiry_info_ex {
 
 ### linkkey_info
 
-**Changed from libogc**
-
 ```c
 struct linkkey_info {
     struct bd_addr bdaddr;
     u8 key[16];
-};
-```
-
-In libogc:
-
-```c
-struct linkkey_info {
-    struct bd_addr bdaddr;
-    u8 key[BD_LINK_KEY_LEN];
 };
 ```
 

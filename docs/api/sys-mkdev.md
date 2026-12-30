@@ -4,20 +4,20 @@
 
 `#include <sys/mkdev.h>`
 
-**Compared with libogc:** 1 new, 1 changed, 1 [no longer there](#not-in-libogc2).
+**Compared with libogc:** 1 new, 2 changed, 1 [no longer there](#not-in-libogc2).
 
 ## Macros
 
 ### major
 
 ```c
-#define major(dev)
+#define major(dev) ((unsigned int) ((dev) >> MINORBITS))
 ```
 
 ### minor
 
 ```c
-#define minor(dev)
+#define minor(dev) ((unsigned int) ((dev) & MINORMASK))
 ```
 
 ### makedev
@@ -25,7 +25,7 @@
 **New in libogc2**
 
 ```c
-#define makedev(ma, mi)
+#define makedev(ma, mi) (((ma) << MINORBITS) | (mi))
 ```
 
 ## Constants
@@ -35,7 +35,7 @@
 | Name | Value | Compared |
 | --- | --- | --- |
 | `MINORBITS` | `0` | Was `20` |
-| `MINORMASK` | `((1U << MINORBITS) - 1)` |  |
+| `MINORMASK` | `((1U << MINORBITS) - 1)` | Was `((1U << MINORBITS) - 1)` |
 
 ## Not in libogc2
 

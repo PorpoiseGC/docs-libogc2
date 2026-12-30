@@ -65,7 +65,12 @@ s32 IOS_Open(const char *filepath, u32 mode);
 ### IOS_OpenAsync
 
 ```c
-s32 IOS_OpenAsync(const char *filepath, u32 mode, ipccallback ipc_cb, void *usrdata);
+s32 IOS_OpenAsync(
+    const char *filepath,
+    u32 mode,
+    ipccallback ipc_cb,
+    void *usrdata
+);
 ```
 
 ### IOS_Close
@@ -89,7 +94,13 @@ s32 IOS_Seek(s32 fd, s32 where, s32 whence);
 ### IOS_SeekAsync
 
 ```c
-s32 IOS_SeekAsync(s32 fd, s32 where, s32 whence, ipccallback ipc_cb, void *usrdata);
+s32 IOS_SeekAsync(
+    s32 fd,
+    s32 where,
+    s32 whence,
+    ipccallback ipc_cb,
+    void *usrdata
+);
 ```
 
 ### IOS_Read
@@ -101,7 +112,13 @@ s32 IOS_Read(s32 fd, void *buf, s32 len);
 ### IOS_ReadAsync
 
 ```c
-s32 IOS_ReadAsync(s32 fd, void *buf, s32 len, ipccallback ipc_cb, void *usrdata);
+s32 IOS_ReadAsync(
+    s32 fd,
+    void *buf,
+    s32 len,
+    ipccallback ipc_cb,
+    void *usrdata
+);
 ```
 
 ### IOS_Write
@@ -113,19 +130,41 @@ s32 IOS_Write(s32 fd, const void *buf, s32 len);
 ### IOS_WriteAsync
 
 ```c
-s32 IOS_WriteAsync(s32 fd, const void *buf, s32 len, ipccallback ipc_cb, void *usrdata);
+s32 IOS_WriteAsync(
+    s32 fd,
+    const void *buf,
+    s32 len,
+    ipccallback ipc_cb,
+    void *usrdata
+);
 ```
 
 ### IOS_Ioctl
 
 ```c
-s32 IOS_Ioctl(s32 fd, s32 ioctl, void *buffer_in, s32 len_in, void *buffer_io, s32 len_io);
+s32 IOS_Ioctl(
+    s32 fd,
+    s32 ioctl,
+    void *buffer_in,
+    s32 len_in,
+    void *buffer_io,
+    s32 len_io
+);
 ```
 
 ### IOS_IoctlAsync
 
 ```c
-s32 IOS_IoctlAsync(s32 fd, s32 ioctl, void *buffer_in, s32 len_in, void *buffer_io, s32 len_io, ipccallback ipc_cb, void *usrdata);
+s32 IOS_IoctlAsync(
+    s32 fd,
+    s32 ioctl,
+    void *buffer_in,
+    s32 len_in,
+    void *buffer_io,
+    s32 len_io,
+    ipccallback ipc_cb,
+    void *usrdata
+);
 ```
 
 ### IOS_Ioctlv
@@ -137,7 +176,15 @@ s32 IOS_Ioctlv(s32 fd, s32 ioctl, s32 cnt_in, s32 cnt_io, ioctlv *argv);
 ### IOS_IoctlvAsync
 
 ```c
-s32 IOS_IoctlvAsync(s32 fd, s32 ioctl, s32 cnt_in, s32 cnt_io, ioctlv *argv, ipccallback ipc_cb, void *usrdata);
+s32 IOS_IoctlvAsync(
+    s32 fd,
+    s32 ioctl,
+    s32 cnt_in,
+    s32 cnt_io,
+    ioctlv *argv,
+    ipccallback ipc_cb,
+    void *usrdata
+);
 ```
 
 ### IOS_IoctlvFormat
@@ -149,19 +196,39 @@ s32 IOS_IoctlvFormat(s32 hId, s32 fd, s32 ioctl, const char *format, ...);
 ### IOS_IoctlvFormatAsync
 
 ```c
-s32 IOS_IoctlvFormatAsync(s32 hId, s32 fd, s32 ioctl, ipccallback usr_cb, void *usr_data, const char *format, ...);
+s32 IOS_IoctlvFormatAsync(
+    s32 hId,
+    s32 fd,
+    s32 ioctl,
+    ipccallback usr_cb,
+    void *usr_data,
+    const char *format,
+    ...
+);
 ```
 
 ### IOS_IoctlvReboot
 
 ```c
-s32 IOS_IoctlvReboot(s32 fd, s32 ioctl, s32 cnt_in, s32 cnt_io, ioctlv *argv);
+s32 IOS_IoctlvReboot(
+    s32 fd,
+    s32 ioctl,
+    s32 cnt_in,
+    s32 cnt_io,
+    ioctlv *argv
+);
 ```
 
 ### IOS_IoctlvRebootBackground
 
 ```c
-s32 IOS_IoctlvRebootBackground(s32 fd, s32 ioctl, s32 cnt_in, s32 cnt_io, ioctlv *argv);
+s32 IOS_IoctlvRebootBackground(
+    s32 fd,
+    s32 ioctl,
+    s32 cnt_in,
+    s32 cnt_io,
+    ioctlv *argv
+);
 ```
 
 ## Structures

@@ -2,13 +2,13 @@
 
 [libogc2](https://github.com/extremscorner/libogc2) is Extrems' C library for GameCube and Wii homebrew. It began as the same code as [libogc](https://github.com/devkitPro/libogc) and has changed a lot since.
 
-<!-- version -->
-<!-- /version -->
+These docs describe **[libogc2 r2527.dfcb7e4](https://github.com/extremscorner/libogc2/tree/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c)**, of 2026-12-23, compared with [libogc v3.2.1](https://github.com/devkitPro/libogc/tree/959871c08ed80d1a63b258bc207218623ea1b0e5), of 2026-10-15.
 
 These are not the official docs. The libogc2 project does not maintain them.
 
 - [API reference](docs/api/README.md): every public header, made from the comments in the headers.
 - [Differences from libogc](docs/api/differences.md): what is new, changed or gone, by header.
+- [Coming from libogc](docs/coming-from-libogc.md): how to move a program over.
 
 ## Regenerate
 
