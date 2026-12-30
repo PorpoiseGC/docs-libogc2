@@ -218,9 +218,13 @@ def play(name, test):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('names', nargs='*'); a.add_argument('--build', action='store_true', help='only build the programs'); a.add_argument('--image', default=json.loads((ROOT / 'library.json').read_text())['image']); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('names', nargs='*'); a.add_argument('--build', action='store_true', help='only build the programs'); a.add_argument('--change', metavar='OLD=NEW', help='with --build and names: replace a text in the programs first'); a.add_argument('--image', default=json.loads((ROOT / 'library.json').read_text())['image']); a = a.parse_args()
     makefile, headers, found = programs()
     spec = importlib.util.spec_from_file_location('samples', ROOT / 'tests/samples.py'); tests = importlib.util.module_from_spec(spec); spec.loader.exec_module(tests)
+    if a.change:
+        old, _, new = a.change.partition('=')
+        if not a.build or not a.names or not old or any(old not in found.get(n, '') for n in a.names): sys.exit('--change needs --build, and names of programs that have the old text')
+        found = {n + '-changed': found[n].replace(old, new) for n in a.names}; a.names = list(found)
     if a.build: build(makefile, headers, {n: c for n, c in found.items() if not a.names or n in a.names}, a.image); return print('Every program builds without errors and warnings')
     untested = set(found) - {t.split(':')[0] for t in tests.TESTS}
     if untested and not a.names: sys.exit('No test in tests/samples.py for: ' + ', '.join(sorted(untested)))

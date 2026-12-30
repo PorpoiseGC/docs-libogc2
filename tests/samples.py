@@ -126,7 +126,8 @@ DISC = {'hello.txt': b'Hello from the disc\n'}
 def discs(gc): gc.see(r'The disc is called ?\n\s*Hello from the disc')      # this disc has Joliet names, so no label
 def disc_data(gc): gc.see('The game code is GTSE00')
 def disc_none(gc): gc.wait(8); gc.expect(gc.alive() and not gc.on_tv().strip(), 'the program does not wait for a disc: ' + gc.on_tv())
-discs.disc = disc_data.disc = DISC
+def disc_change(gc): gc.see(r'Disc 1\n.*\n\s*mounted 1, file 1: Hello from the disc\n(.*\n)*\s*Change the disc'); gc.wait(1); leave(gc)   # the rest needs a real drive
+discs.disc = disc_data.disc = disc_change.disc = DISC
 def network(gc): gc.see(r'The address of this console is 192\.168\.1\.21\n\s*HTTP/1\.0 200 OK\n\n<p>It works</p>')
 network.web = True
 def network_none(gc): gc.see('There is no network', 60)
@@ -137,4 +138,4 @@ rate_pal.region = 'PAL'
 
 TESTS = {'hello': hello, 'loop': loop, 'loop:pal': loop_pal, 'text': text, 'text:color': text_color, 'time': clock, 'players': players, 'ports:empty': ports_empty, 'buttons': buttons, 'menu': menu, 'rumble': rumble, 'ports': ports, 'list': list_empty, 'save': save, 'save:again': save_again, 'list:files': save_list, 'save:delete': save_delete,
          'save:no-card': save_no_card, 'list:no-card': list_no_card, 'worker': worker, 'worker:stop': worker_stop, 'lock': lock, 'jobs': jobs, 'jobs:stop': jobs_stop, 'claims': claims, 'timed': timed, 'both': both,
-         'ball': ball, 'cube': cube, 'sound': sound, 'files': files, 'files:no-card': files_no_card, 'discs': discs, 'discs:none': disc_none, 'disc-data': disc_data, 'disc-data:none': disc_none, 'network': network, 'network:none': network_none, 'memory': memory, 'rate': rate, 'rate:pal': rate_pal}
+         'ball': ball, 'cube': cube, 'sound': sound, 'files': files, 'files:no-card': files_no_card, 'discs': discs, 'discs:none': disc_none, 'disc-data': disc_data, 'disc-change': disc_change, 'disc-data:none': disc_none, 'network': network, 'network:none': network_none, 'memory': memory, 'rate': rate, 'rate:pal': rate_pal}
