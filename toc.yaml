@@ -7,12 +7,15 @@ headings: { index: "libogc2 docs" }
 sections:
     "Start":
         pages:
+            getting-started: "Getting started"
             coming-from-libogc: "Coming from libogc"
     "API reference":
+        side: API
         pages:
             api: "All headers"
             api/differences: "Differences from libogc"
     "Graphics and video":
+        side: API
         folded: true
         pages:
             api/gx: "ogc/gx.h"
@@ -26,6 +29,7 @@ sections:
             api/tpl: "ogc/tpl.h"
             api/consol: "ogc/consol.h"
     "Controllers and serial ports":
+        side: API
         folded: true
         pages:
             api/pad: "ogc/pad.h"
@@ -33,6 +37,7 @@ sections:
             api/si_steering: "ogc/si_steering.h"
             api/n64: "ogc/n64.h"
     "Sound":
+        side: API
         folded: true
         pages:
             api/audio: "ogc/audio.h"
@@ -43,6 +48,7 @@ sections:
             api/gcmodplay: "gcmodplay.h"
             api/mic: "ogc/mic.h"
     "Discs, cards and storage":
+        side: API
         folded: true
         pages:
             api/dvd: "ogc/dvd.h"
@@ -60,11 +66,13 @@ sections:
             api/iso9660: "iso9660.h"
             api/usbgecko: "ogc/usbgecko.h"
     "Network":
+        side: API
         folded: true
         pages:
             api/network: "network.h"
             api/smb: "smb.h"
     "Threads and time":
+        side: API
         folded: true
         pages:
             api/lwp: "ogc/lwp.h"
@@ -75,6 +83,7 @@ sections:
             api/lwp_watchdog: "ogc/lwp_watchdog.h"
             api/timesupp: "ogc/timesupp.h"
     "System":
+        side: API
         folded: true
         pages:
             api/gccore: "gccore.h"
@@ -94,6 +103,7 @@ sections:
             api/sys-string: "sys/string.h"
             api/sys-mkdev: "sys/mkdev.h"
     "Wii":
+        side: API
         folded: true
         pages:
             api/ipc: "ogc/ipc.h"
@@ -116,6 +126,7 @@ sections:
             api/wiikeyboard-usbkeyboard: "wiikeyboard/usbkeyboard.h"
             api/wiikeyboard-wsksymdef: "wiikeyboard/wsksymdef.h"
     "Internals":
+        side: API
         folded: true
         pages:
             api/lwp_config: "ogc/lwp_config.h"

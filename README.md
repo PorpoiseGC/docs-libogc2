@@ -6,6 +6,7 @@ These docs describe **[libogc2 r2527.dfcb7e4](https://github.com/extremscorner/l
 
 These are not the official docs. The libogc2 project does not maintain them.
 
+- [Getting started](docs/getting-started.md): get the library and build a program.
 - [API reference](docs/api/README.md): every public header, made from the comments in the headers.
 - [Differences from libogc](docs/api/differences.md): what is new, changed or gone, by header.
 - [Coming from libogc](docs/coming-from-libogc.md): how to move a program over.
