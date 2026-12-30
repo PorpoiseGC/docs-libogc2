@@ -622,7 +622,7 @@ Does what `DVD_PrepareStreamAbs` does, but returns at once and calls `cb` when i
 s32 DVD_CancelStream(dvdcmdblk *block);
 ```
 
-Stops streamed audio now. Waits until the drive is done.
+Stops streamed audio at once. Waits until the drive is done.
 
 **Returns** `DVD_ERROR_OK`, `DVD_ERROR_FATAL` or `DVD_ERROR_CANCELED`.
 

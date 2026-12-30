@@ -12,7 +12,7 @@ printf("  %d frames in a second\n", (int)(VIDEO_GetRetraceRate() + 0.5f));
 
 Reference: [`VIDEO_GetRetraceRate`](api/video.md#video_getretracerate)
 
-[`VIDEO_GetAspectRatio`](api/video.md#video_getaspectratio) returns the shape of the picture, for [`guPerspective`](api/gu.md#guperspective).
+[`VIDEO_GetAspectRatio`](api/video.md#video_getaspectratio) returns the width of the image divided by its height, for [`guPerspective`](api/gu.md#guperspective).
 
 ## Use a low resolution
 

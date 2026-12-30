@@ -6,7 +6,7 @@ What is different from [Debugging in libogc](https://gamecube.guide/libogc/debug
 
 The address of the instruction that failed is called [`SRR0`](https://gamecube.guide/libogc/api/tuxedo-ppc-spr/). In libogc it is `PC`.
 
-The text is drawn over the picture that is on the TV. If the program crashes before it has started the video, there is no text, so start the video first.
+The text is drawn over the frame that is on the TV. If the program crashes before it has started the video, there is no text, so start the video first.
 
 ## Read messages from a console
 

@@ -6,7 +6,7 @@ libogc2 says that it is largely compatible with libogc 2.1.0 and older. libogc h
 
 ## Change the Makefile
 
-Change [the first line of the Makefile](getting-started.md#change-the-makefile), and run `make clean`. Never link a library that was built for the other one, because types have other sizes. Use packages named `libogc2-*`. The plain C libraries in `ppc-*`, such as zlib, work with both.
+Change [the first line of the Makefile](getting-started.md#change-the-makefile), and run `make clean`. Never link a library that was built for the other library, because types have other sizes. Use packages named `libogc2-*`. The plain C libraries in `ppc-*`, such as zlib, work with both.
 
 ## What the compiler finds
 

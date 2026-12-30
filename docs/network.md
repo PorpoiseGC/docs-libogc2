@@ -11,7 +11,7 @@ What is different from [Network in libogc](https://gamecube.guide/libogc/network
 +	if (if_config(ip, mask, gateway, true) < 0)
 ```
 
-This is the only change that the examples for libogc need.
+The examples for libogc need no other change.
 
 ## More adapters
 

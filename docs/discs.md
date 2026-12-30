@@ -4,6 +4,8 @@ What is different from [Discs in libogc](https://gamecube.guide/libogc/discs/): 
 
 ## Read raw data
 
+The function has another name:
+
 ```diff
 -	else if (DVD_ReadPrio(&command, sector, sizeof sector, 0, 2) < 0)
 +	else if (DVD_ReadAbsPrio(&command, sector, sizeof sector, 0, 2) < 0)

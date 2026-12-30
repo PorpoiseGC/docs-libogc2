@@ -4,12 +4,14 @@ What is different from [Saving in libogc](https://gamecube.guide/libogc/saving/)
 
 ## Name the work area
 
+The constant has another name:
+
 ```diff
 -static u8 work[CARD_WORKAREA_SIZE] ATTRIBUTE_ALIGN(32);
 +static u8 work[CARD_WORKAREA] ATTRIBUTE_ALIGN(32);
 ```
 
-This is the only change that the program [A counter that saves](https://gamecube.guide/libogc/sample-counter/) needs. Both libraries write the same file, so a save made with one works with the other.
+The name is the only change that the program [A counter that saves](https://gamecube.guide/libogc/sample-counter/) needs. Both libraries write the same file, so a save made with one works with the other.
 
 ## Find the free space
 
